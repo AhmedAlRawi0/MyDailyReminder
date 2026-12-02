@@ -5,13 +5,14 @@ Read this, then `CLAUDE.md`, `SPEC.md` and `DESIGN.md`. Update **Status** and **
 ## Status
 
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding.
+- **Arabic-only collection and translated-only filter** are implemented on iOS and Android. The shared database is **33,652,736 bytes** (33.7 MB), with **3,582 hadiths**. Search and topics support the filter and a temporary reveal. Arabic-only hadiths are available in Saved and through direct links. The daily pool remains 751 hadiths, including 527 with French translations.
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
 - **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. The Arabic Play listing title is also حديث اليوم.
 - **TestFlight**: version 1.0.0, builds 1 and 2 were uploaded on 1 December 2026. **Build 3**, with native iPad support, was uploaded on 2 December 2026. **The next iOS upload must be build 4.**
 - **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Privacy and support URLs are prepared in the metadata files. Remaining store work includes setting the URLs, screenshots, age rating, price, content rights, review notes and copyright.
 - **Android milestone 7 is implemented.** It has a native Compose app, a Kotlin port of the shared rules, a resizable Glance widget and an optional daily reminder. The Arabic launcher label is حديث اليوم. Android ships the same verified database and widget data, keeps all three languages installed for offline switching, and has no INTERNET permission.
 - **Tablet layouts** are implemented for both apps. iPad has native portrait and landscape support and an adaptive tab bar. Android uses a navigation rail in wider windows. Search and Saved can keep a reader beside the list, and Arabic and its translation can sit side by side where both fit. Narrow windows and large text use a single column.
-- **Checks** include 18 Kotlin test methods covering the shared vectors, 3 Android tests on the Pixel Tablet emulator, Android build and lint, and 59 iOS tests on the iPad Air simulator. Search retained the selected hadith when each tablet narrowed to a single pane. Saved also opened the reader alongside the list on both tablets.
+- **Checks for the Arabic-only milestone** cover source equality for all 3,582 hadiths, 35 Swift core tests, 20 Kotlin core tests, 63 iOS tests on each dedicated simulator, and six Android instrumented tests on each dedicated emulator. Android debug assembly and lint pass. Hadith 3057 was checked in the reader, search, Saved, copy and share in all three languages on both phones and both tablets. The checks covered both switch states in English and French and confirmed Arabic always shows the full collection.
 - **Pixel emulator smoke checks** covered French fallback, Arabic right-to-left layout, saved folders and notes, image sharing, adding and opening the launcher widget, and a daily reminder that fired and opened its hadith.
 - **Google Play Alpha** has signed version 1.0.0, version code 1, staged in Publishing overview. It has release notes and listing text in English, French and Arabic, four phone screenshots per language, the app icon and a shared feature graphic. Store category and contact information, the ages 13+ audience, no ads, unrestricted app access, and the government, financial and health declarations are saved. Play also marks Content ratings and Advertising ID as actioned.
 - **Google Play submission** still needs the public privacy policy URL and the final Data safety save. The No data collected or shared answer is saved as a draft. Alpha availability is Canada and the feedback email is saved. MyDailyHadith needs its own tester list for a separate audience. See `docs/STORE-SETUP.md`.
@@ -123,13 +124,12 @@ Agreed with the owner on 2 December 2026. One feature, in two parts:
 
 Build it on iOS and Android. Commit any work in progress first, so this change can be reviewed on its own.
 
-### Part A — done by Claude, 2 December 2026 (not committed)
+### Part A — source export, committed as `156ad4c`
 
 - **`data/source/hadeethenc-ar-v1.8.0.xlsx`.** HadeethEnc's Arabic export (updated 2026-10-14), downloaded by `python3 scripts/data/fetch.py exports ar`. The file is byte-identical to the download. The English (v1.25.0) and French (v1.17.0) exports were checked the same day and are still current.
 - **`scripts/data/xlsx.py`.** It reads the Arabic export's own layout (`AR_FIELDS`: `id, title, hadith_text, explanation, word_meanings, benefits, grade, takhrij, link`). It chooses the layout from the language in the header and stays strict for all three exports.
 - **`scripts/data/fetch.py`.** It now fetches `ar` with `en` and `fr`, and `exports ar` fetches one language.
 - **`data/README.md`.** It notes the new file.
-- **Not wired in yet.** `convert.py`, build-db and `verify.py` still ignore the Arabic export. The data build and `verify.py` still pass unchanged: 2,328 hadiths, 1,790 French.
 
 **What the Arabic export contains** (checked by script against the other exports and `data/topics/`):
 - 3,582 hadiths. They include every hadith in the English and French exports.
@@ -139,7 +139,7 @@ Build it on iOS and Android. Commit any work in progress first, so this change c
   - 271 are in the daily-pool topic, Virtues and Manners.
 - **Links** are `https://hadeethenc.com/ar/browse/hadith/<id>` for every Arabic-only hadith.
 - **Empty fields** among the Arabic-only hadiths: one has no benefits (65920). Every title, text, explanation, grade and takhrij is present.
-- **Grades.** Four grade values are not yet in `data/grade-classes.json`. The build fails until they are mapped:
+- **Grades.** Four grade values were newly mapped in `data/grade-classes.json`:
   - `حسن لشواهده`
   - `حسن لطرقه`
   - `صحيح وحديث جابر حسن`
@@ -149,7 +149,7 @@ Build it on iOS and Android. Commit any work in progress first, so this change c
   - **5457:** one vowel mark in the hadith text, `عِبَادُكَ` (Arabic export) against `عِبَادَكَ` (English and French exports).
   - **65065:** a different title vowelling, explanation and benefits, and a **different grade**. The Arabic export (October 2026) says `ضعيف` (weak). The English export (May 2026) says `صحيح`, with "Authentic hadith" in English. 65065 has no French translation.
 
-### Part B — Codex: bring the Arabic-only hadiths into both apps
+### Part B — Arabic-only collection, committed as `c34cd7c`
 
 Decisions taken, unless the owner changes them:
 - **Arabic text source.** Hadiths in the English export keep their Arabic from that export's `*_ar` columns, as now. The Arabic shown then matches the translation beside it. The Arabic export supplies only the 1,254 hadiths that are missing from the English export. 65065 is flagged for the owner (see Waiting on the owner).
@@ -178,7 +178,7 @@ Steps:
    - About lists the Arabic export's version.
    - Add shared vectors for the reference text and display rules of an Arabic-only hadith.
 
-### Part C — Codex: the "Translated hadiths only" setting
+### Part C — "Translated hadiths only", implemented on both platforms
 
 **Behaviour**
 - Settings › Reading has one switch, **"Translated hadiths only"**. It is **on by default** and appears only in the English and French interfaces. The Arabic interface always shows every hadith.
@@ -218,7 +218,10 @@ Steps:
 
 ## Next
 
-0. Build Parts B and C of the feature above. Part A, the data, is done.
+0. Check the new reading flow on a physical phone.
+   - In English and French, confirm **Translated hadiths only** starts on in Settings › Reading. Search for `3057`, tap **Show them**, and open the result. Check the Arabic text, the missing-translation note and the Arabic HadeethEnc link. Save it, copy with reference, and open the text and image share previews.
+   - Open `3057` from Saved with the switch on. Turn it off and search again. In French, also search for `1751` to check the labelled English fallback.
+   - In Arabic, confirm Reading omits the switch and search finds `3057`. Open it from Saved and check copy and sharing.
 1. Deploy the landing-site pages and verify https://mydailyreminder.ca/privacy publicly. Save that URL in Play Console, then reopen the Data safety draft and save the verified answer.
 2. Create or select a dedicated MyDailyHadith tester list and add the testers’ Play countries if they are outside Canada. Verify content rights and use Publishing overview to submit the staged changes. After approval, share the opt-in link. This account needs 12 testers opted in for 14 consecutive days before applying for production access.
 3. Keep the Android upload key and signing properties backed up securely. Build 1 is already in Play; the next Android upload uses version code 2. The current AAB was built with `cd android && ./gradlew :core:test :app:bundleRelease :app:lintRelease`.
@@ -228,9 +231,8 @@ Steps:
 
 - Confirm HadeethEnc's republishing terms before submission (both stores ask about third-party content rights).
 - Landing-site deployment for `mydailyreminder.ca/privacy` and `mydailyreminder.ca/support` before store submission.
-- Review `data/grade-classes.json`.
-- **Hadith 65065:** HadeethEnc's newer Arabic export grades it `ضعيف` (weak). The English export, which the app uses, grades it `صحيح` ("Authentic hadith"). Decide whether to keep it as the English export gives it, or leave it out until HadeethEnc updates the English export. Never change its fields. Hadith 5457 differs by one vowel mark only.
+- **Hadith 65065:** HadeethEnc's newer Arabic export grades it `ضعيف` (weak). The English export, which the app uses, grades it `صحيح` ("Authentic hadith"). The build uses the English export as supplied. The owner will decide how to handle the discrepancy in a future release. Hadith 5457 differs by one vowel mark only.
 - Whether to show `word_meanings` (definitions of difficult words) from the Arabic export, as a new reader section. It is not part of this feature.
-- Review the four new grade classes Codex drafts in `data/grade-classes.json`.
+- Review the four new grade classes in `data/grade-classes.json`.
 - Fluent review of the French and Arabic interface (`Shared/Localizable.xcstrings`) and store text (`fastlane/`).
 - Play Console service-account access is optional for automating later releases. The signed-in Console is available for this release.

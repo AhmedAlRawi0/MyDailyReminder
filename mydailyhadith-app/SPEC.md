@@ -31,29 +31,28 @@ A free app for iPhone, iPad and Android with three parts: a daily hadith on the 
 - Every displayed field of a hadith (title, text, explanation, benefits, grade, takhrij, in each language) is the source's cell, byte for byte. A test compares the app's database with the source files on every build and fails on any difference.
 - Nothing is written by the app or by a model: no summaries, paraphrases, machine translations, generated titles or added notes.
 - Nothing is cut. Where space is short (widgets, notifications, share images), the app chooses a hadith that fits whole, or shows something else (section 5).
-- Missing stays missing. A field the source leaves empty is not shown; a hadith with no French translation shows the English one, labelled as such (section 5.9).
+- Missing stays missing. A field the source leaves empty is not shown. A hadith with no French translation can show its labelled English translation if one exists. A hadith without either translation shows the source Arabic (section 5.9).
 - The only presentational changes allowed: square brackets that wrap a whole grade or takhrij field are dropped, line breaks in the source become line breaks (benefits become a list, one line per item), and search matches are highlighted.
 - Matching aids (normalised Arabic, grade classes, collection names, topic membership) live in separate index columns and tables. They are never displayed in place of the source text.
 - The user's own content (saved folders, notes) is stored apart from the hadith data and always labelled as theirs.
 
 ### 3.2 What the source provides
 
-HadeethEnc ("Encyclopedia of Translated Prophetic Hadiths", hadeethenc.com) publishes a spreadsheet per language. Checked on 1 December 2026:
+HadeethEnc ("Encyclopedia of Translated Prophetic Hadiths", hadeethenc.com) publishes a spreadsheet per language. Checked on 2 December 2026:
 
 | Export | Version | Last update | Hadiths |
 |---|---|---|---|
 | English | v1.25.0 | 2026-05-10 | 2,328 |
 | French | v1.17.0 | 2026-05-10 | 1,790 (every one also in English) |
+| Arabic | v1.8.0 | 2026-10-14 | 3,582 (1,254 Arabic-only) |
 
-Each row has: `id`, `title_ar`, `title`, `hadith_text_ar`, `hadith_text`, `explanation_ar`, `explanation`, `benefits_ar`, `benefits`, `grade_ar`, `takhrij_ar`, `grade`, `takhrij`, `lang`, `link`. The Arabic columns are identical across the two exports for every shared id (checked). English `benefits` is empty for 1,474 hadiths and French `benefits` for 1,486; Arabic `benefits_ar` is always present.
+The English and French rows contain Arabic and translated fields. For the 2,328 hadiths with an English translation, displayed Arabic comes from the English export's `*_ar` cells. The Arabic export contributes only the 1,254 remaining hadiths, including their source links. The pipeline omits the Arabic export's `word_meanings` column pending the owner's decision. It builds hadith 65065 from the English export as supplied.
 
-The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, January 2025, 2,174 hadiths); HadeethEnc has since corrected 108 Arabic texts and 114 English texts. The app uses the current exports. The backend is out of scope.
+**Topics** are HadeethEnc's own. The app indexes 493 topics under 7 roots (The Noble Qur'an and Qur'anic Sciences, The Hadith and Hadith Sciences, The Creed, Jurisprudence and Juristic Principles, Virtues and Manners, Da'wah and Hisbah, Seerah and History). Titles and memberships come from their public API (`/api/v1/categories/list`, `/api/v1/hadeeths/list`) and are bundled with the app.
 
-**Topics** are HadeethEnc's own: 452 categories under 7 roots (The Noble Qur'an and Qur'anic Sciences; The Hadith and Hadith Sciences; The Creed; Jurisprudence and Juristic Principles; Virtues and Manners; Da'wah and Hisbah; Seerah and History), with titles in each language, from their public API (`/api/v1/categories/list`, `/api/v1/hadeeths/list`). They are fetched once at data-build time, never by the app.
+**Grades** are displayed as supplied. For filtering, `data/grade-classes.json` maps each displayed Arabic grade to `authentic`, `good` or `detailed` (mixed or annotated). An unmapped grade fails the build. The four classes added for the Arabic-only export await owner review.
 
-**Grades** in `grade_ar` take about 45 distinct values: 2,099 are صحيح and 146 حسن, then a long tail of variants and scholarly notes, some multi-line and one that grades part of a narration ضعيف. Grades are displayed exactly as given. For filtering, `data/grade-classes.json` maps each distinct `grade_ar` value to one class: `authentic`, `good` or `detailed` (mixed or annotated). The owner reviews this file. A build with an unmapped value fails.
-
-**Collections** for filtering are detected from `takhrij_ar` by a fixed table (البخاري, مسلم, متفق عليه or عليها counted as both Bukhari and Muslim, أبو داود or أبي داود, الترمذي, النسائي, ابن ماجه, أحمد, مالك, الدارمي), matched as whole words after normalisation, with a leading و or ل allowed (وأحمد، لمسلم) and مالك ignored after بن. 52 hadiths match none; they appear only when no collection filter is set.
+**Collections** are detected from the displayed Arabic takhrij by a fixed table (البخاري, مسلم, متفق عليه or عليها counted as both Bukhari and Muslim, أبو داود or أبي داود, الترمذي, النسائي, ابن ماجه, أحمد, مالك, الدارمي). Matching uses whole words after normalisation, allows a leading و or ل (وأحمد، لمسلم), and ignores مالك after بن. Hadiths with no detected collection appear only when no collection filter is set.
 
 **Terms.** HadeethEnc's download terms reportedly allow republishing on condition of no modification and clear credit to HadeethEnc.com. This is not verified; the owner confirms it before release (section 10). Each export's header block ("PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION") is kept in the source files and shown in About.
 
@@ -144,13 +143,16 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 ### 5.8 Onboarding, Settings and About
 
 - **Onboarding:** one screen, shown until "Start" is tapped: what the app is, today's hadith title, the language (with a link to change it in the Settings app), the daily reminder, and a pointer to adding the widget.
-- **Settings** (a tab): language (shown in its own name, with "Change language" opening the Settings app); show the Arabic (not in the Arabic interface); hadith text size; appearance (System, Day, Night, applied to the whole app); daily reminder on/off and time; how to add the widget; About.
+- **Settings** is a tab with the language, Reading, appearance (System, Day, Night), reminder controls, widget help and About. Reading includes text size and, in the English and French interfaces, **Show the Arabic** and **Translated hadiths only**. The translated-only switch defaults to on, including for settings files saved before it was added.
 - **About:** what the app is; the source (HadeethEnc.com, each export's version and date, and its header notice word for word); the MyDailyReminder team with a link to mydailyreminder.ca; the privacy statement; the fonts with their licence texts (and Aref Ruqaa for the icon); the app version.
 
 ### 5.9 Languages
 
 - The interface is translated into English, French and Arabic; Arabic mirrors the layout.
-- **French content gaps:** 538 hadiths have no French translation. In the French interface they still appear in search, topics and Saved, showing the Arabic and the English translation under the heading "Traduction anglaise", with the line "La source ne propose pas encore de traduction française de ce hadith." Today and the widgets in French use only hadiths that have French.
+- **Arabic-only hadiths:** 1,254 hadiths have neither an English nor a French translation. They show the Arabic source even with **Show the Arabic** off. The English and French interfaces explain that the source has no translation yet. The Arabic interface shows these hadiths like any other.
+- **French content gaps:** 538 more hadiths have an English translation and no French translation. When shown in the French interface, they include the labelled English translation and a note that the source provides no French translation.
+- **Translated hadiths only** uses the exact interface language for search, topic lists and topic counts. When the filter hides matches, **Show them** reveals them for the current search or topic without changing the setting. Changing the search or its filters resets the override. Arabic always includes the full collection.
+- Saved and direct links can always open any hadith. Today, widgets and the reminder use the existing daily pool, which excludes Arabic-only hadiths. The French daily rotation includes only hadiths with a French translation.
 - **Changing language:** iOS uses the per-app language in the Settings app (the in-app switch opens it); Android 13 and later sets the per-app locale in the app, earlier versions follow the phone.
 - **Dates** are formatted by the phone's locale, so a locale whose calendar is Hijri (for example Arabic, Saudi Arabia) shows the Hijri date. The day boundary for the daily hadith is the local Gregorian date.
 - **Translations** of the interface (French and Arabic, in `Shared/Localizable.xcstrings`) were written without a fluent reviewer and need one before release.
@@ -200,12 +202,12 @@ mydailyhadith-app/
 
 ### 7.2 Data pipeline
 
-1. `scripts/data/fetch.py` (run by hand, only when updating): downloads the current English and French exports into `data/source/` with their version in the file name, and the topic tree and membership into `data/topics/`. Prints a summary of what changed since the last version (hadiths added, removed, fields changed) for the owner to approve before committing.
+1. `scripts/data/fetch.py` (run by hand, only when updating): downloads the current English, French and Arabic exports into `data/source/` with their version in the file name, and the topic tree and membership into `data/topics/`. Prints a summary of what changed since the last version (hadiths added, removed, fields changed) for the owner to approve before committing.
 2. `scripts/data/convert.py`: reads the xlsx files with the Python standard library only and writes `data/build/hadiths.json` with every cell copied verbatim.
 3. A Swift command-line tool, `tools/build-db` (macOS, a separate package that depends on `HadithCore`), builds `data/build/hadith.sqlite` from that JSON. It uses `HadithCore`'s normaliser for the index columns, so the index and the app normalise identically. It also updates `data/daily-order.json`, writes the widget pools (from milestone 3) and `MANIFEST.json` (source versions, counts, a SHA-256 of each language's displayed fields).
 4. `scripts/data/verify.py` reopens the xlsx files and the SQLite database and fails if any displayed field differs by a single byte, or if any source row is missing. It runs in CI and before every app build.
 
-The database is opened read-only by both apps. Display tables hold source fields only. The search index is a contentless FTS4 table (FTS4 because Android's built-in SQLite does not always include FTS5) over normalised text; it returns document ids (`hadith_id * 4 + language`, ar 0, en 1, fr 2) and never text. The first build is 27 MB (about 10 MB compressed).
+The database is opened read-only by both apps. Display tables hold source fields only. The search index is a contentless FTS4 table (FTS4 because Android's built-in SQLite does not always include FTS5) over normalised text; it returns document ids (`hadith_id * 4 + language`, ar 0, en 1, fr 2) and never text. The build with 3,582 hadiths is 33,652,736 bytes (33.7 MB).
 
 ### 7.3 iOS
 
@@ -266,5 +268,5 @@ Each milestone is one or more small pull requests, ends with all tests passing, 
 - **Source terms not yet confirmed.** Release waits on the owner's check (section 10).
 - **Data updates.** HadeethEnc corrects texts between versions. Each update goes through the fetch summary and the verify script, and the owner approves the diff.
 - **Search quality in Arabic.** Normalisation without stemming misses some word forms (prefixes such as ال، و، ب). v1 accepts this; prefix matching on the last word softens it. Stemming would be a later, tested addition to the index only.
-- **App size.** The database with its index is 27 MB (about 10 MB compressed in the download), measured in milestone 1.
+- **App size.** The database with its index is 33.7 MB. It is bundled for offline search on both platforms.
 - **Play closed-test requirement** may add two weeks before production.
