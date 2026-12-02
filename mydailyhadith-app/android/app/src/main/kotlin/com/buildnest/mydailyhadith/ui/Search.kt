@@ -1,0 +1,252 @@
+package com.buildnest.mydailyhadith.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import com.buildnest.mydailyhadith.R
+import com.buildnest.mydailyhadith.core.*
+import com.buildnest.mydailyhadith.data.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
+private data class SearchResults(val ids: List<Int>, val summaries: Map<Int, Map<ContentLanguage, Summary>>)
+
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@Composable
+internal fun SearchScreen(
+    db: HadithDatabase, language: ContentLanguage, text: String, onText: (String) -> Unit,
+    filters: SearchFilters, onFilters: (SearchFilters) -> Unit,
+    onTopic: (Int) -> Unit, onReader: (List<Int>, Int) -> Unit,
+) {
+    val query = remember(text) { SearchQuery.parse(text) }
+    val active = !query.isEmpty || filters.active
+    val focus = LocalFocusManager.current
+    var showFilters by remember { mutableStateOf(false) }
+    val topic = db.topics.firstOrNull { it.id == filters.topicId }
+    var results by remember(text, filters, language, db) { mutableStateOf<SearchResults?>(null) }
+    LaunchedEffect(db, language, query, filters) {
+        if (active) {
+            if (!query.isEmpty) delay(200)
+            results = withContext(Dispatchers.IO) {
+                val ids = db.search(query, language, filters)
+                SearchResults(ids, db.summaries(ids))
+            }
+        }
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(Spacing.space4),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space3),
+    ) {
+        item { Heading(stringResource(R.string.search), display = true) }
+        item {
+            OutlinedTextField(
+                value = text,
+                onValueChange = onText,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Label(stringResource(R.string.search_hadith), Type.caption) },
+                placeholder = { Label(stringResource(R.string.search_placeholder), Type.body, color = colors.inkMuted) },
+                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                trailingIcon = if (text.isNotEmpty()) {
+                    { IconButton({ onText("") }) { Icon(Icons.Outlined.Close, stringResource(R.string.clear)) } }
+                } else null,
+                singleLine = true,
+                shape = RoundedCornerShape(Radius.radiusSm),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colors.surfaceSunk, unfocusedContainerColor = colors.surfaceSunk,
+                ),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                AssistChip(
+                    onClick = { focus.clearFocus(); showFilters = true },
+                    label = { Label(stringResource(R.string.filters), Type.label, color = colors.lapis) },
+                )
+                for (grade in filters.grades) {
+                    ActiveFilter(gradeLabel(grade)) { onFilters(filters.copy(grades = filters.grades - grade)) }
+                }
+                for (collection in filters.collections) {
+                    ActiveFilter(collection.label(language)) { onFilters(filters.copy(collections = filters.collections - collection)) }
+                }
+                topic?.title(language)?.let { (title, _) ->
+                    ActiveFilter(title) { onFilters(filters.copy(topicId = null)) }
+                }
+            }
+        }
+        if (!active) {
+            item { Heading(stringResource(R.string.topics)) }
+            items(db.topics.filter { it.parentId == null }, key = { "topic-${it.id}" }) { TopicRow(it, language, onTopic) }
+        } else {
+            val found = results
+            if (found == null) item { CircularProgressIndicator() }
+            else {
+                val count = found.ids.size
+                item {
+                    val label = if (query.isEmpty) pluralStringResource(R.plurals.hadith_count, count, count)
+                    else pluralStringResource(R.plurals.hadith_query_count, count, count, text)
+                    Label(label, Type.caption, color = colors.inkMuted)
+                }
+                if (found.ids.isEmpty()) item { Label(stringResource(R.string.search_empty)) }
+                items(found.ids, key = { "result-$it" }) { id ->
+                    found.summaries[id]?.let { fields ->
+                        ResultRow(fields, language, query) {
+                            focus.clearFocus()
+                            onReader(found.ids, found.ids.indexOf(id))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showFilters) ModalBottomSheet(onDismissRequest = { showFilters = false }) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(Spacing.space4),
+            verticalArrangement = Arrangement.spacedBy(Spacing.space3),
+        ) {
+            Heading(stringResource(R.string.filters))
+            Heading(stringResource(R.string.grade))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                for (grade in listOf(GradeClass.authentic, GradeClass.good)) {
+                    val selected = grade in filters.grades
+                    FilterChoice(gradeLabel(grade), selected) {
+                        onFilters(filters.copy(grades = if (selected) filters.grades - grade else filters.grades + grade))
+                    }
+                }
+            }
+            Label(stringResource(R.string.detailed_grade_help), Type.caption, color = colors.inkMuted)
+            Heading(stringResource(R.string.collection))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                for (collection in HadithCollection.entries) {
+                    val selected = collection in filters.collections
+                    FilterChoice(collection.label(language), selected) {
+                        onFilters(filters.copy(collections = if (selected) filters.collections - collection else filters.collections + collection))
+                    }
+                }
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                if (filters.active) Quiet(stringResource(R.string.clear_filters), { onFilters(SearchFilters()) })
+                Button({ showFilters = false }) { Text(stringResource(R.string.done)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun gradeLabel(grade: GradeClass) = stringResource(when (grade) {
+    GradeClass.authentic -> R.string.authentic
+    GradeClass.good -> R.string.good
+    GradeClass.detailed -> R.string.detailed
+})
+
+@Composable
+private fun ActiveFilter(label: String, onRemove: () -> Unit) {
+    FilterChip(
+        selected = true, onClick = onRemove, label = { Text(label) },
+        trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.clear), Modifier.size(Size.daraSm)) },
+        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = colors.lapis, selectedLabelColor = colors.onLapis,
+            selectedTrailingIconColor = colors.onLapis),
+    )
+}
+
+@Composable
+private fun FilterChoice(label: String, selected: Boolean, change: () -> Unit) {
+    FilterChip(
+        selected = selected, onClick = change, label = { Text(label) },
+        leadingIcon = if (selected) ({ Icon(Icons.Outlined.Check, null, Modifier.size(Size.daraSm)) }) else null,
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = colors.lapis, selectedLabelColor = colors.onLapis,
+            selectedLeadingIconColor = colors.onLapis, containerColor = colors.surface,
+        ),
+    )
+}
+
+@Composable
+internal fun TopicRow(topic: Topic, language: ContentLanguage, onClick: (Int) -> Unit) {
+    topic.title(language)?.let { (title, lang) ->
+        CardPanel(Modifier.clickable { onClick(topic.id) }.semantics(mergeDescendants = true) {}, compact = true) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                Column(Modifier.weight(1f)) {
+                    Source(title, lang, Type.headline)
+                    Label(pluralStringResource(R.plurals.hadith_count, topic.count, topic.count), Type.caption, color = colors.inkMuted)
+                }
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = colors.lapis)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ResultRow(
+    fields: Map<ContentLanguage, Summary>, language: ContentLanguage, query: SearchQuery? = null,
+    onOpen: () -> Unit,
+) {
+    val ar = fields[ContentLanguage.ar]
+    val translation = fields.translation(language)
+    val source = translation?.fields ?: ar ?: return
+    val displayedLanguage = translation?.language ?: ContentLanguage.ar
+    CardPanel(Modifier.clickable(onClick = onOpen).semantics(mergeDescendants = true) {}, compact = true) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space2), verticalAlignment = Alignment.Top) {
+            Dara(small = true)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                Source(
+                    source.title, displayedLanguage,
+                    if (displayedLanguage == ContentLanguage.ar) Type.hadithArCompact else Type.hadithCompact,
+                    query = query,
+                )
+                if (translation?.isFallback == true) Label(stringResource(R.string.english_translation), Type.caption, color = colors.inkMuted)
+                if (language != ContentLanguage.ar && ar != null) Source(ar.title, ContentLanguage.ar, Type.hadithArCompact, query = query)
+                SourceLine(source.grade, source.takhrij, displayedLanguage)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun TopicScreen(
+    db: HadithDatabase, id: Int, language: ContentLanguage, onTopic: (Int) -> Unit,
+    onReader: (List<Int>, Int) -> Unit, onSearch: () -> Unit,
+) {
+    val topic = db.topics.firstOrNull { it.id == id } ?: return
+    val children = remember(db, id) { db.topics.filter { it.parentId == id } }
+    val results by produceState<SearchResults?>(null, db, id) {
+        value = withContext(Dispatchers.IO) { db.topicIds(id).let { SearchResults(it, db.summaries(it)) } }
+    }
+    LazyColumn(
+        Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.space4),
+        verticalArrangement = Arrangement.spacedBy(Spacing.space3),
+    ) {
+        item {
+            topic.title(language)?.let { (title, lang) -> Source(title, lang, Type.display) }
+            Quiet(stringResource(R.string.search_in_this_topic), onSearch)
+        }
+        if (children.isNotEmpty()) {
+            item { Heading(stringResource(R.string.subtopics)) }
+            items(children, key = { "topic-${it.id}" }) { TopicRow(it, language, onTopic) }
+        }
+        item { Heading(stringResource(R.string.hadiths)) }
+        val found = results
+        if (found == null) item { CircularProgressIndicator() }
+        else items(found.ids, key = { "result-$it" }) { hadith ->
+            found.summaries[hadith]?.let { ResultRow(it, language) { onReader(found.ids, found.ids.indexOf(hadith)) } }
+        }
+    }
+}

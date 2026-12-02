@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.MyDailyHadith" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#f7f5f0</item>
+        <item name="android:colorAccent">#233f8f</item>
+    </style>
+</resources>

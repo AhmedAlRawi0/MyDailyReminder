@@ -1,29 +1,10 @@
-MyDailyHadith gives you one authentic hadith each day, and the whole collection when you need evidence on a subject.
+Read a daily hadith with its source, or search the HadeethEnc collection offline.
 
-Every hadith appears exactly as published by HadeethEnc.com, the Encyclopedia of Translated Prophetic Hadiths: the Arabic text, its translation, the explanation, the benefits, its grade and who narrated it. Nothing is shortened, paraphrased or added.
+Read the Arabic text with its English or French translation where available. The reader includes the source’s explanation, benefits, grade and reference.
 
-TODAY
-• A new hadith every day, in Arabic with its translation
-• A home screen widget
-• An optional daily reminder at the time you choose
+• See the day’s hadith on your home screen and set an optional daily reminder.
+• Search more than 2,300 hadiths, browse topics, or look up a HadeethEnc number. Filter by grade and collection.
+• Save hadiths in folders, keep private notes, and share a hadith with its reference.
+• Use the app in Arabic, English or French with no ads, account or subscription. French readers see a labeled English translation where French is unavailable.
 
-FIND EVIDENCE
-• Search more than 2,300 hadiths in Arabic, English and French
-• Arabic search that ignores vowel marks and common spelling variants
-• Filter by grade and by collection: Bukhari, Muslim, Abu Dawud, At-Tirmidhi and more
-• Browse HadeethEnc's topics, from Creed to Virtues and Manners
-• Open a hadith by its HadeethEnc number
-
-READ AND KEEP
-• The full hadith with its explanation and benefits
-• Save hadiths into your own folders, with private notes
-• Copy a hadith with its reference, or share it as an image
-
-PRIVATE AND FREE
-• No ads, no account, no subscriptions
-• Works offline. The app sends nothing from your phone
-• In English, French and Arabic
-
-English translations for every hadith; French translations for most of them.
-
-Hadith content: HadeethEnc.com, used without modification.
+Source and translation versions: HadeethEnc.com (English v1.25.0 and French v1.17.0). The original Arabic text is included.

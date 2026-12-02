@@ -8,6 +8,7 @@ mydailyhadith-frontend/node_modules
 
 # production
 /build
+/mydailyhadith-frontend/build/
 
 # misc
 .DS_Store
@@ -23,4 +24,5 @@ yarn-error.log*
 __pycache__
 .idea
 .env
+.secrets/
 .vscode

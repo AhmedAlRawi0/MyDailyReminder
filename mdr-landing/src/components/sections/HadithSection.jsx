@@ -1,39 +1,27 @@
 import React from "react";
+import hadith from "../../data/featuredHadith.json";
 
-const HadithDisplay = () => {
+const { ar, en } = hadith;
+const removeOuterBrackets = (text) => text.replace(/^\[(.*)\]$/, "$1");
+
+export default function HadithDisplay() {
   return (
-    <div className="max-w-3xl mx-auto mt-12 space-y-6 bg-black/30 backdrop-blur-sm p-4 md:p-8 rounded-lg">
-      <div className="text-right">
-        <p
-          className="text-xl md:text-2xl text-white leading-relaxed font-['Amiri']"
-          dir="rtl"
-        >
-          عن ابن مسعود رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «نَضَّرَ اللهُ
-          امْرَأً سَمِع مِنَّا شيئا، فَبَلَّغَهُ كما سَمِعَهُ، فَرُبَّ مُبَلَّغٍ
-          أوْعَى مِن سَامِعٍ».
-        </p>
-        <p
-          className="text-xs md:text-sm text-gray-400 mt-2 font-['Amiri']"
-          dir="rtl"
-        >
-          [صحيح] - [رواه الترمذي وابن ماجه وأحمد]
-        </p>
+    <article className="featured-hadith" aria-labelledby="featured-title">
+      <header className="featured-header">
+        <span className="dara" aria-hidden="true" />
+        <h2 id="featured-title">From the hadith collection</h2>
+      </header>
+      <blockquote className="hadith-quote">
+        <p className="hadith-arabic" lang="ar" dir="rtl">{ar.text}</p>
+        <p className="hadith-translation" lang="en">{en.text}</p>
+      </blockquote>
+      <div className="hadith-source">
+        <span className="grade">{removeOuterBrackets(en.grade)}</span>
+        <span>{removeOuterBrackets(en.source)}</span>
       </div>
-
-      <div className="text-left border-t border-white/20 pt-6">
-        <p className="text-base md:text-lg text-white leading-relaxed font-['Amiri']">
-          'Abdullah ibn Mas'ūd (RA) reported: I heard the Prophet ﷺ say: "May
-          Allah brighten the person who hears something from us and conveys it
-          as he heard it, for perhaps the one to whom it is conveyed is more
-          mindful than the hearer."
-        </p>
-        <p className="text-xs md:text-sm text-gray-400 mt-2 font-['Amiri']">
-          [Authentic hadith] - [Narrated by At-Termedhy & Ibn Majah & Ahmad] -
-          [Sunan At-Termedhy - 2657]
-        </p>
-      </div>
-    </div>
+      <a className="source-link" href={en.link}>
+        HadeethEnc · {hadith.id} <span aria-hidden="true">↗</span>
+      </a>
+    </article>
   );
-};
-
-export default HadithDisplay;
+}

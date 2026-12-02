@@ -1,72 +1,23 @@
 import React from "react";
-import {
-  AuthenticIcon,
-  FreeIcon,
-  MultilingualIcon,
-  PersonalGrowthIcon,
-  RegularUpdatesIcon,
-  UserFriendlyIcon,
-} from "../Icons";
-import FeatureCard from "../ui/FeatureCard";
 
-const Features = () => (
-  <section id="features" className="py-20 bg-slate-700">
-    <div className="container mx-auto px-4">
-      <h2 className="text-2xl md:text-4xl font-bold text-center mb-12 text-white">
-        Key Features
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <FeatureCard
-          feature={{
-            icon: <FreeIcon />,
-            title: "100% Free",
-            description:
-              "Access all resources completely free of charge, making Islamic knowledge accessible to everyone",
-          }}
-        />
-        <FeatureCard
-          feature={{
-            icon: <AuthenticIcon />,
-            title: "Authentic Sources",
-            description:
-              "All content is verified from authentic Islamic sources and scholarly interpretations",
-          }}
-        />
-        <FeatureCard
-          feature={{
-            icon: <PersonalGrowthIcon />,
-            title: "Personal Growth",
-            description:
-              "Enhance your Islamic knowledge at your own pace for personal development and spiritual growth",
-          }}
-        />
-        <FeatureCard
-          feature={{
-            icon: <MultilingualIcon />,
-            title: "Multilingual Support",
-            description:
-              "Access content in multiple languages to better understand Islamic teachings",
-          }}
-        />
-        <FeatureCard
-          feature={{
-            icon: <UserFriendlyIcon />,
-            title: "User-Friendly Interface",
-            description:
-              "Easy-to-navigate platform designed for seamless learning experience",
-          }}
-        />
-        <FeatureCard
-          feature={{
-            icon: <RegularUpdatesIcon />,
-            title: "Regular Updates",
-            description:
-              "Continuously updated content to provide comprehensive Islamic knowledge",
-          }}
-        />
+export default function Features() {
+  return (
+    <section id="features" className="site-width site-section" aria-labelledby="features-title">
+      <h2 id="features-title" className="section-heading">What’s included</h2>
+      <div className="text-grid">
+        <article>
+          <h3>Read in your language</h3>
+          <p>Read the original Arabic alongside an English or French translation.</p>
+        </article>
+        <article>
+          <h3>Find the source</h3>
+          <p>Each hadith includes its attribution and grade. Each verse includes its surah and verse number.</p>
+        </article>
+        <article>
+          <h3>Display the daily reading</h3>
+          <p>Use <a href="#uses">mosque display mode</a> for larger text, fullscreen and auto-scroll.</p>
+        </article>
       </div>
-    </div>
-  </section>
-);
-
-export default Features;
+    </section>
+  );
+}

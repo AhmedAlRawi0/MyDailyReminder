@@ -7,7 +7,7 @@ The listing text for each language is in `fastlane/metadata/<locale>/` (App Stor
 ## Before you start: two things to settle
 
 1. **HadeethEnc's terms.** Both stores ask whether you have the rights to third-party content. Confirm HadeethEnc's republishing terms (their site's Terms and Policies, or ask through hadeethenc.com's contact page) before you answer "yes" at submission. Creating the records can go ahead.
-2. **Privacy policy and support pages.** Both stores need a privacy policy URL and Apple needs a support URL. The listing uses `https://mydailyreminder.ca/app/privacy` and `https://mydailyreminder.ca/app/support`. These pages don't exist yet. With your OK and the team's, the agent adds them to `mdr-landing` in a separate pull request. If the team prefers not to, the fallback is a small site on your Cloudflare account (as for Yourline), and the URLs in `fastlane/` change.
+2. **Privacy policy and support pages.** Both stores need a privacy policy URL and Apple needs a support URL. The pages are implemented in `mdr-landing` at `https://mydailyreminder.ca/privacy` and `https://mydailyreminder.ca/support`. Deploy the site before adding the URLs to the consoles.
 
 Support email used in the listings: `mydailyreminder24@gmail.com` (the team's public address). Change it if you want replies to come to you.
 
@@ -63,7 +63,7 @@ If Apple says the name is taken, try `MyDailyHadith: Daily Hadith` and tell the 
 
 ### A5. App Privacy (now)
 
-- Privacy Policy URL: `https://mydailyreminder.ca/app/privacy` (once the page exists).
+- Privacy Policy URL: `https://mydailyreminder.ca/privacy` (once the page exists).
 - **Data Collection: "No, we do not collect data from this app."** The app has no account, analytics, crash reporting, ads or network requests. Saved hadiths, notes and settings never leave the phone.
 - Then **Publish** the privacy answers.
 
@@ -117,6 +117,17 @@ Export compliance is answered in the build (`ITSAppUsesNonExemptEncryption = NO`
 
 ## Google Play
 
+### Current closed test handoff · December 2, 2026
+
+Build **1.0.0 (1)** is uploaded to Closed testing – Alpha and staged in [Publishing overview](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/publishing). It is awaiting submission for review. The listing includes copy and four phone screenshots in all three languages, the icon and the shared feature graphic. Release notes, category, public contacts, ages 13 and over, and the applicable app declarations are saved. The content rating and Advertising ID show as actioned.
+
+1. Deploy the privacy policy page and enter `https://mydailyreminder.ca/privacy` in [Privacy policy](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/privacy-policy).
+2. Open [Data safety](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/data-privacy-security). The draft answers that the app collects and shares no user data. Save it after the policy URL is live.
+3. Create or select a dedicated MyDailyHadith email list or Google Group in the [Alpha Testers tab](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/tracks/4700408544414940032?tab=testers). Canada is selected. Add countries for testers whose Play accounts are based elsewhere. The support email is already saved for feedback.
+4. Confirm that distribution meets [HadeethEnc’s republishing terms](https://hadeethenc.com/en/home), then submit the staged changes from Publishing overview. After approval, share the opt-in link. This account’s dashboard requires 12 testers continuously opted in for 14 days to apply for production access.
+
+The signed bundle is at `android/app/build/outputs/bundle/release/app-release.aab`. Gradle reads the upload key through ignored `android/keystore.properties` and the key is stored under the repository’s ignored `.secrets/`. Keep both backed up securely. The next upload uses version code 2. Existing service-account access is optional for future automation, since Play returned HTTP 403 for this app and the first bundle was uploaded in the signed-in Console.
+
 ### G1. Create the app (now) — Play Console > Create app
 
 | Field | Value |
@@ -148,7 +159,7 @@ Add **Release to production, exclude devices, and use Play App Signing** later, 
 
 Your account needs a closed test with **at least 12 testers opted in for 14 days in a row** before this app can go to production.
 
-- Reuse Yourline's testers: the same Google Group or email list can be attached to this app's closed test.
+- Use a dedicated email list or Google Group for the MyDailyHadith audience.
 - Testers need an Android phone; they join from the link Play Console gives once the closed test is live.
 
 ### G4. Store settings (now) — Grow users > Store presence > Store settings
@@ -167,10 +178,10 @@ The listing text (title, short and full description) for en-US, fr-FR and ar, pl
 
 | Declaration | Answer |
 |---|---|
-| Privacy policy | `https://mydailyreminder.ca/app/privacy` |
+| Privacy policy | `https://mydailyreminder.ca/privacy` |
 | Ads | No, the app does not contain ads |
 | App access | All functionality is available without special access |
-| Content rating | Category **Reference, News, or Educational**. Answer **No** to violence, sexuality, language, controlled substances, gambling, user interaction, sharing location and purchases. Email: the support email |
+| Content rating | Use **All Other App Types**. Answer the IARC questionnaire against the full bundled collection, including mentions of combat and physical punishment. Use the support email |
 | Target audience | **13–15, 16–17, 18 and over**. "Could the app unintentionally appeal to children?" No |
 | Data safety | **No** to "Does your app collect or share any of the required user data types?" (the agent can submit this through the uploader, as for Yourline) |
 | Advertising ID | No |
@@ -179,17 +190,9 @@ The listing text (title, short and full description) for en-US, fr-FR and ar, pl
 | Health | No |
 | News app | No |
 
-### G6. First builds (the agent does this)
+### G6. Android release builds
 
-1. The agent creates the upload key (kept in `.secrets/`, never committed), builds the bundle and uploads it to **Internal testing**.
-2. You: **Testing > Internal testing > Testers**, add your own Google account, and install from the **Join on Android** link.
-3. Then the closed test, the 14 days, and **Dashboard > Apply for production**, as for Yourline (`../quote-widget/docs/PLAY-SETUP.md`, step 6).
-
-### G7. What the agent needs back from you (Google)
-
-- [ ] G1 done.
-- [ ] G2 done: the service account has access to MyDailyHadith.
-- [ ] Which tester group to reuse.
+Run `./gradlew :core:test :app:bundleRelease :app:lintRelease` from `android/`. Upload the signed AAB to the intended track and check the version code before saving the release. Play’s Publishing overview shows changes that are still awaiting submission. The current closed test and the remaining steps are recorded above.
 
 ---
 

@@ -3,13 +3,13 @@
   "name": "MyDailyReminder",
   "icons": [
     {
-      "src": "KaabaLogo.png",
+      "src": "design/reminder-icon.png",
       "type": "image/png",
       "sizes": "192x192"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#f7f5f0",
+  "background_color": "#f7f5f0"
 }

@@ -1,22 +1,24 @@
 # Handoff — MyDailyHadith
 
-For the next agent (Codex) taking over from Claude on 1 December 2026. Read this, then `CLAUDE.md` (how to work; its rules apply to you), `SPEC.md` (what to build) and `DESIGN.md` (how it looks). Keep this file current: update **Status** and **Next** at the end of every session.
+Read this, then `CLAUDE.md`, `SPEC.md` and `DESIGN.md`. Update **Status** and **Next** at the end of every session.
 
 ## Status
 
-- **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding. 58 tests pass (33 in `HadithCore`, 25 app tests).
+- **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding.
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
-- **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. In milestone 7, use حديث اليوم as the Android app label in Arabic; the Play title in `fastlane/android/metadata/ar/title.txt` is set to it but not yet uploaded (Play may also refuse it).
-- **TestFlight**: version 1.0.0, build 1 (milestones 1–6) and **build 2** (adds the Arabic name حديث اليوم), both uploaded 1 December 2026 from the `hadith-app` branch. The owner adds testers in App Store Connect › TestFlight. **The next upload must be build 3.**
-- **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Not set yet: privacy policy, support and marketing URLs (pages don't exist), screenshots, age rating, price, content rights, review notes, copyright.
-- **Not started**: milestone 7 (Android), milestone 8 (release prep).
-- **Owner has tested on an iPhone 13 mini** up to milestone 5 and liked it; milestone 6 not yet confirmed on the phone.
+- **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. The Arabic Play listing title is also حديث اليوم.
+- **TestFlight**: version 1.0.0, build 1 (milestones 1–6) and **build 2** (adds the Arabic name حديث اليوم), both uploaded 1 December 2026 from the `hadith-app` branch. The owner confirmed TestFlight is done. **The next iOS upload must be build 3.**
+- **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Privacy and support URLs are prepared in the metadata files. Remaining store work includes setting the URLs, screenshots, age rating, price, content rights, review notes and copyright.
+- **Android milestone 7 is implemented.** It has a native Compose app, a Kotlin port of the shared rules, a resizable Glance widget and an optional daily reminder. The Arabic launcher label is حديث اليوم. Android ships the same verified database and widget data, keeps all three languages installed for offline switching, and has no INTERNET permission.
+- **Checks** include 18 Kotlin test methods covering all shared vectors, 3 Android emulator tests for SQLite language matching, Saudi calendar formatting and widget fit, Android build and lint, and 59 iOS tests (33 core and 26 app).
+- **Pixel emulator smoke checks** covered French fallback, Arabic right-to-left layout, saved folders and notes, image sharing, adding and opening the launcher widget, and a daily reminder that fired and opened its hadith.
+- **Google Play Alpha** has signed version 1.0.0, version code 1, staged in Publishing overview. It has release notes and listing text in English, French and Arabic, four phone screenshots per language, the app icon and a shared feature graphic. Store category and contact information, the ages 13+ audience, no ads, unrestricted app access, and the government, financial and health declarations are saved. Play also marks Content ratings and Advertising ID as actioned.
+- **Google Play submission** still needs the public privacy policy URL and the final Data safety save. The No data collected or shared answer is saved as a draft. Alpha availability is Canada and the feedback email is saved. MyDailyHadith needs its own tester list for a separate audience. See `docs/STORE-SETUP.md`.
+- **Web**: The landing site, privacy and support pages, and both readers use the mobile design tokens. The readers have a separate mosque display mode with fullscreen and auto-scroll at `/?display=1`. The existing Vercel frontend and shared Render API are the current production setup. A hosting migration is still a proposal.
 
 ## Git
 
-All work is on one branch, **`hadith-app`** (pushed to `origin`, `AhmedAlRawi0/MyDailyReminder`, and tracking it). It holds every milestone so far as separate commits on top of `main`; the earlier per-milestone branches were folded into it and deleted on 1 December 2026 at the owner's request. **`main` is untouched; no pull requests are open.** The repository belongs to the wider MyDailyReminder team; only change `mydailyhadith-app/` without asking.
-
-For new work, start a short-lived branch off `hadith-app` per milestone (for example `hadith-app-m7-android`; not `hadith-app/…`, which Git cannot create next to a branch named `hadith-app`), and merge it back into `hadith-app` when the owner has checked it.
+**`hadith-app`** tracks `origin/hadith-app` in `AhmedAlRawi0/MyDailyReminder`. It contains milestones 1–7 and the authorized web updates. The Android milestone was developed on a local branch and consolidated here on 2 December 2026. The repository belongs to the wider MyDailyReminder team. Ask the owner before changing files outside `mydailyhadith-app/`.
 
 Commit only when the owner asks; end commit messages with the attribution line the harness gives you. Ask before pushing or opening pull requests. Before any push, scan the commits for credentials (none of `.env`, `.secrets/`, key or issuer ids may appear).
 
@@ -30,7 +32,22 @@ xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=MyDailyHad
 cd HadithCore && swift test
 ```
 
-The widget target's pre-build step rebuilds the hadith database when inputs change and runs `scripts/data/verify.py` on every build (a clean environment via `env -i`, so Xcode's iOS SDK variables don't reach the macOS tools).
+Xcode and Gradle both call `scripts/data/build.sh`. It serializes access to generated data, rebuilds when inputs change and verifies every build against the source. Xcode runs it in a clean environment so its iOS SDK variables stay out of the macOS build tools.
+
+For Android, use the local Android 36 SDK and Android Studio's JDK. From `mydailyhadith-app/`:
+
+```sh
+export JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+cd android
+./gradlew :core:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+"$ANDROID_HOME/platform-tools/adb" -s emulator-5586 install -r app/build/outputs/apk/debug/app-debug.apk
+"$ANDROID_HOME/platform-tools/adb" -s emulator-5586 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+"$ANDROID_HOME/platform-tools/adb" -s emulator-5586 shell am instrument -w \
+  com.buildnest.mydailyhadith.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+The dedicated AVD is `MyDailyHadith_Pixel` (Pixel 9, Android 16). The session used console port 5586. Check it is free before starting another instance. The Android data build uses the macOS Swift toolchain. Regenerate Android strings from the app directory with `python3 scripts/i18n/android.py` after editing a translation catalog. Gradle checks generated strings before building.
 
 **TestFlight upload** (what produced build 1). Bump `CURRENT_PROJECT_VERSION` in `project.yml` first; builds 1 and 2 are taken.
 
@@ -50,7 +67,7 @@ xcodebuild -exportArchive -archivePath .build/MyDailyHadith.xcarchive \
 
 - Repository root `.env` (ASC key id and issuer, Play service-account path) and `.secrets/` (the `.p8` key and the Play JSON), copied from the owner's Yourline project. Git-ignored and also listed in `.git/info/exclude`. **Never print, copy, commit or send their contents.**
 - The App Store Connect API key works for REST calls (apps, bundle IDs, certificates, devices: all returned 200). **`xcodebuild -authenticationKeyPath` rejects it** ("Authentication failed"), so signing relies on the Xcode account. Store metadata uploads can use the REST API directly (Yourline's `../../quote-widget/scripts/store/asc.swift` shows how; port it).
-- App Store Connect: app record exists for `com.buildnest.mydailyhadith`; bundle IDs `com.buildnest.mydailyhadith` and `.widget`; App Group `group.com.buildnest.mydailyhadith`. Play Console: see `docs/STORE-SETUP.md` (the owner was creating the app; confirm the service account has access before uploading).
+- App Store Connect: app record exists for `com.buildnest.mydailyhadith`; bundle IDs `com.buildnest.mydailyhadith` and `.widget`; App Group `group.com.buildnest.mydailyhadith`. The existing Play service account returned HTTP 403 for MyDailyHadith. The first Android bundle was uploaded in the signed-in browser.
 
 ## The rule, and how it is enforced
 
@@ -68,7 +85,9 @@ Never modify or add to the ahadith (`CLAUDE.md` rule 1, `SPEC.md` 3.1). Enforced
 | `scripts/data/` | `fetch.py` (owner-run), `xlsx.py`, `convert.py`, `verify.py`, `build.sh` |
 | `tools/build-db/` | Swift (macOS) tool: SQLite DB, daily order, widget pools measured with CoreText |
 | `HadithCore/` | Foundation-only core: normaliser, daily order, collections, grade classes, display rules, search query/highlight/ranking, widget layouts and pick, saved library, reference text, share-image rule, settings |
-| `tests/vectors/core.json` | shared vectors from `scripts/vectors/generate_core.py` (independent Python reference). **The Kotlin port must pass these.** |
+| `tests/vectors/core.json` | shared vectors generated by the independent Python reference in `scripts/vectors/generate_core.py`. Both cores pass them |
+| `android/core/`, `android/app/` | Kotlin rules, Android SQLite and persistence, Compose screens, Glance widget, AlarmManager and WorkManager |
+| `scripts/i18n/android.py`, `scripts/i18n/android.json` | Android resource generator and Android-specific interface copy in the same three languages |
 | `App/`, `Widget/`, `Shared/` | iOS targets; tokens generated from `design/tokens.json` |
 | `Shared/Localizable.xcstrings` | 113 strings, en/fr/ar; sync with `scripts/i18n/sync.sh` |
 | `fastlane/` | store listing text (en/fr/ar) and Play icon; `docs/STORE-SETUP.md` for the owner |
@@ -90,23 +109,21 @@ Design system artifact (private to the owner): https://claude.ai/artifact/NxJSZu
 - Swift 6: top-level globals in `tools/build-db` are main-actor isolated (helpers are `@MainActor`); `#require` cannot wrap mutating calls; `isolated deinit` needs a newer runtime than iOS 17.
 - `String(localized:)` picks plural forms by `locale:` and wraps interpolations in bidi isolates (U+2068/2069).
 - Debug launch arguments for screenshots are listed in `CLAUDE.md` (`-MDHOpenHadith`, `-MDHSearch`, `-MDHOpenTopic`, `-MDHWidgetGallery`, `-MDHSeedSaved`, `-MDHTab`, `-MDHRenderShare`, `-MDHOnboarding`). They compile only in Debug.
-- Shared machine: use only the `MyDailyHadith_iPhone` simulator; never kill other processes or emulators (see `CLAUDE.md`).
+- Android framework SQLite binds `rawQuery` arguments as strings. Cast the language argument to INTEGER in the FTS document-ID expression, which has no column affinity.
+- Amiri has a large font-wide bounding box. Android widgets and share images measure actual rendered glyph bounds and leave enough room for the whole text. Android widget layout widths and candidate pools live in `WidgetLayout.androidLayouts` and share the Swift data pipeline.
+- Use only the dedicated `MyDailyHadith_iPhone` and `MyDailyHadith_Pixel` devices on the shared Mac (see `CLAUDE.md`).
 
 ## Next
 
-1. **Wait for the owner's TestFlight check** of build 1 (all of milestones 3–6 on the phone). Fix what they report first.
-2. **Milestone 7: Android** (SPEC 7.4, 13-style approach of Yourline in `../../quote-widget/android` and `docs/ANDROID.md` there):
-   - `android/core`: Kotlin port of `HadithCore`, passing every case in `tests/vectors/core.json` (normalise, dayNumber, dailyIndex, splitmix64, shuffle, updatedOrder, collections, unwrapped, isLongGrade, benefitLines, hasContent, dailyPick, widgetPick, reminderBody, searchQuery, highlight, rankOrder, referenceCopy). Count Unicode code points, not UTF-16 units.
-   - `android/app`: Compose screens mirroring iOS; ship `hadith.sqlite` and `widget-pool.json` as assets; FTS4 queries as in `App/Data/HadithDatabase.swift`; no INTERNET permission.
-   - Glance widget: Android widget sizes differ from iOS; decide its content width and add an Android `WidgetLayout` (and pools) through `tools/build-db`, measured the same way; keep "never cut".
-   - Strings: generate `strings.xml` (en, fr, ar) from `Shared/Localizable.xcstrings`, as Yourline's `android/strings/generate.py` does; fail on missing translations.
-   - Use the emulator rules in `CLAUDE.md` (a dedicated `MyDailyHadith_Pixel`, free console port).
-3. **Milestone 8: release prep**: screenshots in three languages (iPhone 6.9-inch, Play phone), listing text is already uploaded (re-run `scripts/store/asc_metadata.swift` after editing `fastlane/metadata/`), URLs once the pages exist, privacy answers, review notes (`docs/STORE-SETUP.md` A8), Play internal test then closed test (12 testers, 14 days).
+1. Deploy the landing-site pages and verify https://mydailyreminder.ca/privacy publicly. Save that URL in Play Console, then reopen the Data safety draft and save the verified answer.
+2. Create or select a dedicated MyDailyHadith tester list and add the testers’ Play countries if they are outside Canada. Verify content rights and use Publishing overview to submit the staged changes. After approval, share the opt-in link. This account needs 12 testers opted in for 14 consecutive days before applying for production access.
+3. Keep the Android upload key and signing properties backed up securely. Build 1 is already in Play; the next Android upload uses version code 2. The current AAB was built with `cd android && ./gradlew :core:test :app:bundleRelease :app:lintRelease`.
+4. For iOS production preparation, complete the store screenshots and any remaining App Store Connect requirements. App Store listing text is already uploaded.
 
 ## Waiting on the owner
 
 - Confirm HadeethEnc's republishing terms before submission (both stores ask about third-party content rights).
-- Privacy and support pages: proposed at `mydailyreminder.ca/app/privacy` and `/app/support` (needs the team's OK for `mdr-landing`), or a Cloudflare page as for Yourline. Required before submission.
+- Landing-site deployment for `mydailyreminder.ca/privacy` and `mydailyreminder.ca/support` before store submission.
 - Review `data/grade-classes.json`.
 - Fluent review of the French and Arabic interface (`Shared/Localizable.xcstrings`) and store text (`fastlane/`).
-- Play Console: app created and the service account given access.
+- Play Console service-account access is optional for automating later releases. The signed-in Console is available for this release.

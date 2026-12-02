@@ -1,24 +1,31 @@
 import { useEffect } from 'react';
 import moment from 'moment-timezone';
 
-const useAutoRefresh = (timeZone, action, language) => { // Accept timeZone, action and language as parameters
-    useEffect(() => {
-        const now = moment.tz(timeZone); // Get current time
-        const nextMidnight = moment.tz(timeZone).endOf('day').add(1, 'second'); // Calculate milliseconds until the next 12 AM
-        const timeToMidnight = nextMidnight.diff(now);
+export default function useAutoRefresh(timeZone, action) {
+  useEffect(() => {
+    if (!action) return undefined;
 
-        const timer = setTimeout(async () => { // Set a timeout to refresh the page at 12 AM
-            try {
-                const data = await action(language); // Call desired action here
-                console.log('Action called successfully:', data);
-                window.location.reload(); // Reload the page after calling the action
-            } catch (error) {
-                console.error(error.message); // Log error if fetching Hadeeth fails
-            }
-        }, timeToMidnight);
+    let active = true;
+    let timer;
+    function schedule() {
+      const now = moment.tz(timeZone);
+      const nextMidnight = now.clone().add(1, 'day').startOf('day');
 
-        return () => clearTimeout(timer);
-    }, [timeZone, action, language]);
-};
+      timer = setTimeout(async () => {
+        try {
+          await action();
+        } catch (error) {
+          console.error(error.message);
+        } finally {
+          if (active) schedule();
+        }
+      }, nextMidnight.diff(now));
+    }
 
-export default useAutoRefresh;
+    schedule();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [timeZone, action]);
+}

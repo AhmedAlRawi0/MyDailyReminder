@@ -61,3 +61,25 @@ public struct WidgetLayout: Sendable, Equatable {
         }
     }
 }
+
+extension WidgetLayout {
+    /// Conservative content widths and line budgets for Glance. Android also checks the actual
+    /// pixel bounds with StaticLayout before rendering a candidate.
+    public static func androidLayouts(interface language: ContentLanguage) -> [(String, WidgetLayout)] {
+        let arabicUI = language == .ar
+        return [
+            ("androidSmall", .init(kind: .small, width: 120,
+                arabic: arabicUI ? .init(font: amiri, size: 17, lineHeight: 28, maxLines: 2) : nil,
+                translation: arabicUI ? nil : .init(font: literata, size: 13, lineHeight: 17, maxLines: 3),
+                footer: nil)),
+            ("androidMedium", .init(kind: .medium, width: 204,
+                arabic: arabicUI ? .init(font: amiri, size: 19, lineHeight: 34, maxLines: 2) : nil,
+                translation: arabicUI ? nil : .init(font: literata, size: 15, lineHeight: 21, maxLines: 3),
+                footer: caption)),
+            ("androidLarge", .init(kind: .large, width: 204,
+                arabic: .init(font: amiri, size: 19, lineHeight: 34, maxLines: arabicUI ? 5 : 3),
+                translation: arabicUI ? nil : .init(font: literata, size: 16, lineHeight: 24, maxLines: 4),
+                footer: .init(font: readex, size: 13, lineHeight: 18, maxLines: 2))),
+        ]
+    }
+}

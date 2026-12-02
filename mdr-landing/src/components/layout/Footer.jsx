@@ -1,113 +1,37 @@
-import React, { useEffect } from "react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
-import AboutPage from "../../pages/AboutPage";
-import LandingPage from "../../pages/LandingPage";
-import TermsPage from "../../pages/TermsPage";
-import { scrollToTop } from "../../utils/scrollUtils";
-import { GitHubIcon } from "../Icons";
+import React from "react";
+import { Link } from "react-router-dom";
 
-const Footer = () => {
-  const location = useLocation();
-
-  // Scroll to top when route changes
-  useEffect(() => {
-    scrollToTop();
-  }, [location.pathname]);
-
+export default function Footer() {
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/terms" element={<TermsPage />} />
-      </Routes>
-
-      <footer className="bg-slate-900 text-white py-8">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
-            <div>
-              <h3 className="text-lg font-semibold mb-4 text-emerald-400">
-                Services
-              </h3>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="https://verse.mydailyreminder.ca"
-                    className="hover:text-emerald-400 transition"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    MyDailyVerse
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://hadith.mydailyreminder.ca"
-                    className="hover:text-emerald-400 transition"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    MyDailyHadith
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-4 text-emerald-400">
-                Legal
-              </h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link
-                    to="/about"
-                    className="hover:text-emerald-400 transition"
-                    onClick={scrollToTop}
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/terms"
-                    className="hover:text-emerald-400 transition"
-                    onClick={scrollToTop}
-                  >
-                    Terms & Conditions
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold mb-4 text-emerald-400">
-                Contribute
-              </h3>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="https://github.com/AhmedAlRawi0/MyDailyReminder"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-emerald-400 transition flex items-center gap-2"
-                  >
-                    <GitHubIcon className="w-5 h-5" />
-                    <span>GitHub Repository</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="text-center mt-8 pt-8 border-t border-slate-800">
-            <p className="text-gray-400">
-              © {new Date().getFullYear()} MyDailyReminder. All rights reserved.
-            </p>
-          </div>
+    <footer className="site-footer">
+      <div className="site-width">
+        <div className="footer-grid">
+          <Link className="brand" to="/">
+            <img src="/design/reminder-icon.png" alt="" width="40" height="40" loading="lazy" />
+            <span>MyDaily<span className="brand-accent">Reminder</span></span>
+          </Link>
+          <nav aria-label="Read">
+            <h2>Read</h2>
+            <a href="https://hadith.mydailyreminder.ca">MyDailyHadith</a>
+            <a href="https://verse.mydailyreminder.ca">MyDailyVerse</a>
+            <Link to="/#subscribe">Daily emails</Link>
+          </nav>
+          <nav aria-label="About and help">
+            <h2>About and help</h2>
+            <Link to="/about">About us</Link>
+            <Link to="/support">App support</Link>
+            <Link to="/privacy">App privacy policy</Link>
+            <Link to="/terms">Terms and conditions</Link>
+          </nav>
+          <nav aria-label="Get in touch">
+            <h2>Get in touch</h2>
+            <a href="mailto:mydailyreminder24@gmail.com">Email us</a>
+            <a href="https://github.com/AhmedAlRawi0/MyDailyReminder">GitHub</a>
+            <a href="https://www.linkedin.com/company/mydailyreminder">LinkedIn</a>
+          </nav>
         </div>
-      </footer>
-    </>
+        <p className="footer-note">© {new Date().getFullYear()} MyDailyReminder</p>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

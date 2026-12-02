@@ -125,7 +125,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 ### 5.6 Widgets
 
 - **iOS:** small, medium and large home screen widgets; a rectangular Lock Screen widget. (An inline Lock Screen widget was dropped in milestone 3: only 4 of the 751 daily hadiths fit its single line, and the system would cut the rest.)
-- **Android:** a resizable home screen widget (Glance).
+- **Android:** a resizable Glance home screen widget with small, medium and large content layouts. The shared build premeasures Android candidate pools, and the widget checks available space and glyph bounds before drawing the complete titles and source line.
 - **Content** (DESIGN.md, Widget), set at fixed sizes:
   - Small: the dara and the title in the interface language. A glance; the grade does not fit beside it.
   - Medium: the title in the interface language, then the dara, the grade, and " · takhrij" when the whole line fits.
@@ -133,7 +133,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
   - Lock Screen: the title only.
 - **Widget pools:** `tools/build-db` measures every daily-pool title with the bundled fonts (CoreText), at the content widths of the smallest supported iPhone (iPhone SE) and the line limits in `HadithCore`'s `WidgetLayout`, and writes `data/build/widget-pool.json`. A hadith enters a size's pool only when its titles and grade fit whole. First build (English): small 123, medium 426, large 523, Lock Screen 178 of 751; Arabic and French in `MANIFEST`. `AppTests` re-measures every pooled title with the phone's own text layout at full width.
 - **Which hadith:** today's hadith when it is in that size's pool; otherwise the pooled hadith at the day's position in that pool (`WidgetPick`), so every size still changes daily. The text is never shrunk below `caption` or cut.
-- Refresh at local midnight (a week of entries per timeline). Tapping opens the reader on that hadith.
+- iOS refreshes at local midnight with a week of entries per timeline. Android schedules a refresh at local midnight through an inexact alarm and refreshes when the app opens. Tapping opens the reader on the displayed hadith.
 
 ### 5.7 Daily reminder
 
@@ -253,7 +253,7 @@ Each milestone is one or more small pull requests, ends with all tests passing, 
 
 1. **Daily pool:** "Virtues and Manners" and its subtopics, as in 5.1.
 2. **Store text:** subtitle, keywords and descriptions in `fastlane/metadata/` and `fastlane/android/metadata/`, pending fluent review.
-3. **Collaboration:** About credits the MyDailyReminder team and links to mydailyreminder.ca. The privacy and support pages live on mydailyreminder.ca (`/app/privacy`, `/app/support`), added to `mdr-landing` in a separate pull request with the team's agreement.
+3. **Collaboration:** About credits the MyDailyReminder team and links to mydailyreminder.ca. The privacy and support pages live on mydailyreminder.ca (`/privacy`, `/support`) and are implemented in `mdr-landing`.
 
 ## 12. Risks
 

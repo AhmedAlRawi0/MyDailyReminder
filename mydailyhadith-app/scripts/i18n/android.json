@@ -1,0 +1,33 @@
+{
+  "about_privacy": {
+    "en": "MyDailyHadith uses no accounts and collects or shares no data with the developer. The app makes no network requests and uses no ads or analytics. Saved hadiths, folders, notes and reminder preferences are kept in private storage on this device until you remove them or clear the app’s storage. Uninstalling the app deletes them. Notes are excluded from shares. When you open a link or share a hadith, the app you choose handles that action under its own policy. Privacy questions: mydailyreminder24@gmail.com.",
+    "fr": "MyDailyHadith fonctionne sans compte et ne collecte ni ne transmet de données à l’éditeur. L’application ne se connecte pas à Internet et ne contient ni publicité ni outil d’analyse. Vos hadiths enregistrés, dossiers, notes et préférences de rappel restent dans l’espace privé de l’application sur votre appareil jusqu’à leur suppression ou l’effacement de cet espace. Désinstaller l’application les supprime également. Les notes sont exclues des partages. Lorsque vous ouvrez un lien ou partagez un hadith, l’application choisie applique sa propre politique. Pour toute question sur la confidentialité : mydailyreminder24@gmail.com.",
+    "ar": "يعمل حديث اليوم من دون حساب ولا يجمع أي بيانات أو يشاركها مع المطوّر. لا يتصل التطبيق بالإنترنت ولا يتضمن إعلانات أو أدوات تحليل. تبقى الأحاديث المحفوظة والمجلدات والملاحظات وإعدادات التذكير في مساحة التخزين الخاصة بالتطبيق على جهازك حتى تحذفها أو تمسح بيانات التطبيق. تُحذف أيضًا عند إلغاء تثبيت التطبيق. لا تُضمَّن الملاحظات في المشاركات. عند فتح رابط أو مشاركة حديث، يتولى التطبيق الذي تختاره هذه العملية وفقًا لسياسته. للاستفسار عن الخصوصية: mydailyreminder24@gmail.com."
+  },
+  "privacy_policy": {
+    "en": "Privacy policy",
+    "fr": "Politique de confidentialité",
+    "ar": "سياسة الخصوصية"
+  },
+  "language_help": {
+    "en": "On Android 13 and later, you can choose a language for this app. Earlier versions follow your device language.",
+    "fr": "À partir d’Android 13, vous pouvez choisir la langue de cette application. Les versions précédentes utilisent la langue de votre appareil.",
+    "ar": "في أندرويد 13 والإصدارات الأحدث، يمكنك اختيار لغة لهذا التطبيق. أما الإصدارات الأقدم فتستخدم لغة جهازك."
+  },
+  "onboarding_widget": {
+    "en": "Add the widget to your Home screen to see the day’s hadith there.",
+    "fr": "Ajoutez le widget à votre écran d’accueil pour y lire le hadith du jour.",
+    "ar": "أضف الأداة إلى الشاشة الرئيسية لتقرأ فيها حديث اليوم."
+  },
+  "widget_instructions": {
+    "en": "Touch and hold an empty area of the Home screen. Open Widgets, find MyDailyHadith, and drag its widget to the Home screen.",
+    "fr": "Appuyez longuement sur un espace vide de l’écran d’accueil. Ouvrez Widgets, recherchez MyDailyHadith et faites glisser son widget sur l’écran d’accueil.",
+    "ar": "اضغط مطولًا على مساحة فارغة من الشاشة الرئيسية. افتح الأدوات، وابحث عن حديث اليوم، واسحب أداته إلى الشاشة الرئيسية."
+  },
+  "follow_device_language": {"en": "Use device language", "fr": "Utiliser la langue de l’appareil", "ar": "استخدام لغة الجهاز"},
+  "back": {"en": "Back", "fr": "Retour", "ar": "رجوع"},
+  "move_up": {"en": "Move up", "fr": "Déplacer vers le haut", "ar": "نقل إلى أعلى"},
+  "move_down": {"en": "Move down", "fr": "Déplacer vers le bas", "ar": "نقل إلى أسفل"},
+  "save_failed": {"en": "The change could not be saved", "fr": "La modification n’a pas pu être enregistrée", "ar": "تعذّر حفظ التغيير"},
+  "share_image_failed": {"en": "The image could not be shared", "fr": "L’image n’a pas pu être partagée", "ar": "تعذّرت مشاركة الصورة"}
+}

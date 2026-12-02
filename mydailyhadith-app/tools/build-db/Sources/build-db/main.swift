@@ -205,8 +205,8 @@ var poolSummary: [String] = []
 for language in ContentLanguage.allCases {
     let langOrder = order.filter { language != .fr || byID[$0]?.fr != nil }
     var pools: [String: [PoolEntry]] = [:]
-    for kind in WidgetKind.allCases {
-        let layout = WidgetLayout.layout(kind, interface: language)
+    let iOS = WidgetKind.allCases.map { ($0.rawValue, WidgetLayout.layout($0, interface: language)) }
+    for (name, layout) in iOS + WidgetLayout.androidLayouts(interface: language) {
         var entries: [PoolEntry] = []
         for id in langOrder {
             let h = byID[id]!
@@ -223,9 +223,9 @@ for language in ContentLanguage.allCases {
             }
             entries.append(PoolEntry(id: id, takhrij: withTakhrij))
         }
-        guard !entries.isEmpty else { fail("widget pool \(language.rawValue)/\(kind.rawValue) is empty") }
-        pools[kind.rawValue] = entries
-        poolSummary.append("\(language.rawValue)/\(kind.rawValue) \(entries.count)")
+        guard !entries.isEmpty else { fail("widget pool \(language.rawValue)/\(name) is empty") }
+        pools[name] = entries
+        poolSummary.append("\(language.rawValue)/\(name) \(entries.count)")
     }
     languagePools[language.rawValue] = LanguagePools(order: langOrder, pools: pools)
 }
@@ -269,6 +269,8 @@ let manifest: [String: Any] = [
                "gradeClasses": Dictionary(grouping: gradeClassOf.values, by: \.rawValue).mapValues(\.count)],
     "sha256": ["ar": digest("ar"), "en": digest("en"), "fr": digest("fr")],
     "databaseBytes": size,
+    "databaseSHA256": SHA256.hash(data: try Data(contentsOf: dbURL, options: .mappedIfSafe))
+        .map { String(format: "%02x", $0) }.joined(),
 ]
 do {
     let data = try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys])

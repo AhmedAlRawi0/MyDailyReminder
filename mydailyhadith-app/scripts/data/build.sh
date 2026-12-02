@@ -1,13 +1,29 @@
 #!/bin/sh
-# Builds data/build/hadith.sqlite when any of its inputs changed, then verifies it against the
-# source (SPEC 7.2). Xcode runs this before every app build, with a clean environment.
+# Both native builds share these generated files. Verify the source on every build.
 set -eu
 cd "$(dirname "$0")/../.."
-db=data/build/hadith.sqlite
-if [ ! -f "$db" ] || [ -n "$(find data/source data/topics data/grade-classes.json data/daily-pool.json \
-        scripts/data tools/build-db/Sources HadithCore/Sources App/Fonts -newer "$db" -print 2>/dev/null | head -1)" ]; then
-    echo "Building hadith data"
-    python3 scripts/data/convert.py
-    swift run --package-path tools/build-db build-db
-fi
-python3 scripts/data/verify.py
+exec python3 - <<'PY'
+import fcntl
+import subprocess
+import sys
+from pathlib import Path
+
+build = Path("data/build")
+build.mkdir(exist_ok=True)
+inputs = [
+    Path("data/source"), Path("data/topics"), Path("data/grade-classes.json"), Path("data/daily-pool.json"),
+    Path("data/daily-order.json"), Path("scripts/data"), Path("tools/build-db/Sources"),
+    Path("tools/build-db/Package.swift"), Path("HadithCore/Sources"), Path("HadithCore/Package.swift"),
+    Path("App/Fonts"),
+]
+outputs = [build / name for name in ("hadith.sqlite", "widget-pool.json", "MANIFEST.json")]
+with (build / "build.lock").open("a") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    inputs = (file for path in inputs for file in (path.rglob("*") if path.is_dir() else [path]))
+    newest_input = max(file.stat().st_mtime_ns for file in inputs if file.is_file() and file.suffix != ".pyc")
+    if not all(path.is_file() for path in outputs) or outputs[-1].stat().st_mtime_ns < newest_input:
+        print("Building hadith data", flush=True)
+        subprocess.run([sys.executable, "scripts/data/convert.py"], check=True)
+        subprocess.run(["swift", "run", "--package-path", "tools/build-db", "build-db"], check=True)
+    subprocess.run([sys.executable, "scripts/data/verify.py"], check=True)
+PY

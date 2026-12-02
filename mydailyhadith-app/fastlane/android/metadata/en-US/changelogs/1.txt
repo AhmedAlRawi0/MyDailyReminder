@@ -1,0 +1,1 @@
+First Android closed test. Read the daily hadith offline, search and browse topics, save hadiths in folders, and try the home screen widget and optional reminders.

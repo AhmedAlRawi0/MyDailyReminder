@@ -1,0 +1,9 @@
+MyDailyHadith Privacy Policy
+
+MyDailyHadith is published by Buildnest in collaboration with the MyDailyReminder team. For privacy questions, email mydailyreminder24@gmail.com.
+
+The app works offline and uses no account. Buildnest does not collect, receive, sell or share personal information through the app. The app makes no network requests and uses no advertising, analytics or crash-reporting services.
+
+Saved hadiths, folders, notes and settings, including any reminder time you choose, are stored in the app's private storage on your device. The app uses those settings to deliver optional local reminders. Clearing the app's storage or uninstalling the app deletes the locally stored information. You can also remove individual saved items, folders or notes in the app.
+
+If you open an external source link or share a hadith, your browser or selected app handles that action under its own privacy policy. MyDailyHadith keeps private notes out of the content it prepares for sharing. If you email support, the support team receives the information you choose to send and uses it to respond.

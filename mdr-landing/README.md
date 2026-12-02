@@ -2,6 +2,10 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+The three web apps use the MyDailyHadith design tokens. Run `python3 scripts/sync-design.py`
+from this directory after changing the mobile tokens or the shared reader in
+`mydailyhadith-frontend`. Use `--check` to verify the checked-in copies.
+
 ## Available Scripts
 
 In the project directory, you can run:

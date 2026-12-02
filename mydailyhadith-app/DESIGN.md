@@ -8,7 +8,7 @@ Units: `px` in the token file means points on iOS and dp on Android; font sizes 
 
 ## 1. Identity
 
-**Name.** MyDailyHadith, in every language.
+**Name.** MyDailyHadith in English and French. حديث اليوم in the Arabic interface and under the launcher icon.
 
 **Promise.** Authentic hadith, every one exactly as it was received, with its source.
 

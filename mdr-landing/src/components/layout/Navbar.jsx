@@ -1,85 +1,34 @@
-import React, { memo, useState } from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-const Navbar = memo(function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const navLinks = [
-    { id: "journey", label: "Journey" },
-    { id: "services", label: "Services" },
-    { id: "features", label: "Features" },
-    { id: "uses", label: "Uses" },
-    { id: "subscribe", label: "Subscribe" },
-    { id: "connect", label: "Connect" },
-  ];
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
 
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <img
-                src="/KaabaLogo.png"
-                alt="MyDailyReminder Logo"
-                className="h-8 w-8"
-              />
-              <div className="text-xl md:text-2xl font-bold">
-                MyDaily<span className="text-emerald-600">Reminder</span>
-              </div>
-            </div>
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-gray-700 hover:text-emerald-500"
-              aria-label="Toggle menu"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                {isMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-          {/* Navigation links */}
-          <div
-            className={`${
-              isMenuOpen ? "block" : "hidden"
-            } md:block mt-4 md:mt-0`}
-          >
-            <div className="flex flex-col md:flex-row md:space-x-8 space-y-2 md:space-y-0">
-              {navLinks.map((link) => (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  className="text-lg font-semibold text-gray-700 hover:text-emerald-500 transition"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+    <header className="site-header">
+      <div className="site-width site-header-inner">
+        <Link to="/" className="brand" onClick={close}>
+          <img src="/design/reminder-icon.png" alt="" width="40" height="40" />
+          <span>MyDaily<span className="brand-accent">Reminder</span></span>
+        </Link>
+        <button
+          className="menu-button button button-secondary"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? "Close menu" : "Menu"}
+        </button>
+        <nav id="site-nav" aria-label="Main navigation" className={menuOpen ? "site-nav is-open" : "site-nav"}>
+          <Link to="/#services" onClick={close}>Read</Link>
+          <Link to="/#uses" onClick={close}>Displays</Link>
+          <Link to="/about" onClick={close}>About</Link>
+          <Link to="/support" onClick={close}>Support</Link>
+          <Link to="/#subscribe" className="button button-secondary" onClick={close}>Get daily emails</Link>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
-});
-
-export default Navbar;
+}

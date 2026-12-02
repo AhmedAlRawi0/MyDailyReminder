@@ -1,6 +1,4 @@
-import AOS from "aos";
-import "aos/dist/aos.css";
-import React, { useEffect } from "react";
+import React from "react";
 import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
 import Features from "../components/sections/Features";
@@ -9,29 +7,18 @@ import Partners from "../components/sections/Partners";
 import Services from "../components/sections/Services";
 import Subscribe from "../components/sections/Subscribe";
 import UseCases from "../components/sections/UseCases";
-import WorkInProgressHint from "../components/ui/WorkInProgressHint";
 
-const LandingPage = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-    });
-  }, []);
-
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <main id="content" tabIndex={-1}>
       <Hero />
-      <About />
       <Services />
+      <Subscribe />
+      <About />
       <Features />
       <UseCases />
       <Partners />
-      <Subscribe />
       <Contact />
-      <WorkInProgressHint />
-    </div>
+    </main>
   );
-};
-
-export default LandingPage;
+}

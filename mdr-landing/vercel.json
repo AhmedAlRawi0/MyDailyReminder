@@ -10,5 +10,23 @@
             "destination": "https://verse.mydailyreminder.ca",
             "permanent": true
         }
+    ],
+    "rewrites": [
+        {
+            "source": "/privacy",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/support",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/about",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/terms",
+            "destination": "/index.html"
+        }
     ]
 }

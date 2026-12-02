@@ -1,29 +1,10 @@
-MyDailyHadith vous offre un hadith authentique chaque jour, et toute la collection lorsque vous cherchez une preuve sur un sujet.
+Lisez chaque jour un hadith avec sa source ou consultez la collection HadeethEnc hors ligne.
 
-Chaque hadith est présenté exactement tel que publié par HadeethEnc.com, l’Encyclopédie des hadiths prophétiques traduits : le texte arabe, sa traduction, l’explication, les enseignements, son degré d’authenticité et sa source. Rien n’est abrégé, reformulé ni ajouté.
+Le lecteur présente le texte arabe et sa traduction française ou anglaise, ainsi que l’explication, les enseignements, le degré d’authenticité et la référence fournis par la source.
 
-AUJOURD’HUI
-• Un nouveau hadith chaque jour, en arabe avec sa traduction
-• Un widget pour l’écran d’accueil
-• Un rappel quotidien facultatif, à l’heure de votre choix
+• Affichez le hadith du jour sur votre écran d’accueil et programmez un rappel facultatif.
+• Recherchez parmi plus de 2 300 hadiths, parcourez les thèmes ou saisissez un numéro HadeethEnc. Filtrez par degré d’authenticité ou par recueil.
+• Enregistrez vos hadiths dans des dossiers, gardez des notes privées et partagez un hadith avec sa référence.
+• Utilisez l’application en français, en anglais ou en arabe, sans publicité, compte ni abonnement. Quand le français manque, la traduction anglaise est signalée.
 
-TROUVER UNE PREUVE
-• Recherchez parmi plus de 2 300 hadiths en arabe, en français et en anglais
-• Une recherche en arabe qui ignore les voyelles et les variantes d’écriture courantes
-• Filtrez par degré d’authenticité et par recueil : Al-Bukhârî, Muslim, Abû Dâwud, At-Tirmidhî et d’autres
-• Parcourez les thèmes de HadeethEnc, du Credo aux Vertus et bonnes manières
-• Ouvrez un hadith par son numéro HadeethEnc
-
-LIRE ET CONSERVER
-• Le hadith complet avec son explication et ses enseignements
-• Enregistrez des hadiths dans vos propres dossiers, avec des notes privées
-• Copiez un hadith avec sa référence, ou partagez-le en image
-
-PRIVÉ ET GRATUIT
-• Sans publicité, sans compte, sans abonnement
-• Fonctionne hors ligne. L’application n’envoie rien depuis votre téléphone
-• En français, en anglais et en arabe
-
-Traduction française pour la plupart des hadiths ; les autres sont présentés avec leur traduction anglaise.
-
-Contenu des hadiths : HadeethEnc.com, utilisé sans modification.
+Source et versions des traductions : HadeethEnc.com (français v1.17.0 et anglais v1.25.0). Le texte arabe original est inclus.
