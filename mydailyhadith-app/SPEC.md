@@ -1,0 +1,254 @@
+# MyDailyHadith — Product Spec (v1, iOS and Android)
+
+This spec is the source of truth for what gets built. `CLAUDE.md` covers how. `DESIGN.md` covers the identity and design system.
+
+## 1. Product in one paragraph
+
+A free iPhone and Android app with three parts: a daily hadith on the home screen (widgets and an optional daily reminder), a search for finding evidence on a subject, and a reader that shows each hadith in full with its explanation, benefits, grade and source. Every hadith comes from HadeethEnc and is shown exactly as received, in Arabic, English and French. No account, no server, no ads, no data collection; nothing leaves the phone.
+
+## 2. Decisions already made
+
+| Topic | Decision |
+|---|---|
+| Name | MyDailyHadith, in every language and store |
+| Platforms | iOS and Android, both native, in this folder (`mydailyhadith-app/`) |
+| Owner | Built and published by the owner on their own Apple and Google developer accounts, in collaboration with the MyDailyReminder team |
+| Price | Free. No purchases, no ads, no subscriptions |
+| Backend | None. The app makes no network requests. Links to HadeethEnc open in the browser |
+| Content | HadeethEnc's published exports only, shown unchanged (section 3) |
+| Languages | Interface and content in English, French and Arabic |
+| Build tools | Xcode 27 and the iOS 27 SDK, which App Store uploads require |
+| Minimum OS | iOS 17 (pending owner confirmation); Android 8 (API 26), targeting Android 16 (API 36) |
+| Identifiers | iOS `com.buildnest.mydailyhadith`, widget `com.buildnest.mydailyhadith.widget`, App Group `group.com.buildnest.mydailyhadith`, Android `com.buildnest.mydailyhadith`. Store setup: `docs/STORE-SETUP.md` |
+| Architecture | Same as Yourline (`../../quote-widget`): a tested core with no UI (Swift package and its Kotlin port, held together by shared test vectors), thin app and widget targets |
+
+## 3. The source and the rule
+
+### 3.1 The rule
+
+**Nothing is modified or added to the ahadith. Only what the source provides is used.** In practice:
+
+- Every displayed field of a hadith (title, text, explanation, benefits, grade, takhrij, in each language) is the source's cell, byte for byte. A test compares the app's database with the source files on every build and fails on any difference.
+- Nothing is written by the app or by a model: no summaries, paraphrases, machine translations, generated titles or added notes.
+- Nothing is cut. Where space is short (widgets, notifications, share images), the app chooses a hadith that fits whole, or shows something else (section 5).
+- Missing stays missing. A field the source leaves empty is not shown; a hadith with no French translation shows the English one, labelled as such (section 5.9).
+- The only presentational changes allowed: square brackets that wrap a whole grade or takhrij field are dropped, line breaks in the source become line breaks (benefits become a list, one line per item), and search matches are highlighted.
+- Matching aids (normalised Arabic, grade classes, collection names, topic membership) live in separate index columns and tables. They are never displayed in place of the source text.
+- The user's own content (saved folders, notes) is stored apart from the hadith data and always labelled as theirs.
+
+### 3.2 What the source provides
+
+HadeethEnc ("Encyclopedia of Translated Prophetic Hadiths", hadeethenc.com) publishes a spreadsheet per language. Checked on 1 December 2026:
+
+| Export | Version | Last update | Hadiths |
+|---|---|---|---|
+| English | v1.25.0 | 2026-05-10 | 2,328 |
+| French | v1.17.0 | 2026-05-10 | 1,790 (every one also in English) |
+
+Each row has: `id`, `title_ar`, `title`, `hadith_text_ar`, `hadith_text`, `explanation_ar`, `explanation`, `benefits_ar`, `benefits`, `grade_ar`, `takhrij_ar`, `grade`, `takhrij`, `lang`, `link`. The Arabic columns are identical across the two exports for every shared id (checked). English `benefits` is empty for 1,474 hadiths and French `benefits` for 1,486; Arabic `benefits_ar` is always present.
+
+The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, January 2025, 2,174 hadiths); HadeethEnc has since corrected 108 Arabic texts and 114 English texts. The app uses the current exports. The backend is out of scope.
+
+**Topics** are HadeethEnc's own: 452 categories under 7 roots (The Noble Qur'an and Qur'anic Sciences; The Hadith and Hadith Sciences; The Creed; Jurisprudence and Juristic Principles; Virtues and Manners; Da'wah and Hisbah; Seerah and History), with titles in each language, from their public API (`/api/v1/categories/list`, `/api/v1/hadeeths/list`). They are fetched once at data-build time, never by the app.
+
+**Grades** in `grade_ar` take about 45 distinct values: 2,099 are صحيح and 146 حسن, then a long tail of variants and scholarly notes, some multi-line and one that grades part of a narration ضعيف. Grades are displayed exactly as given. For filtering, `data/grade-classes.json` maps each distinct `grade_ar` value to one class: `authentic`, `good` or `detailed` (mixed or annotated). The owner reviews this file. A build with an unmapped value fails.
+
+**Collections** for filtering are detected from `takhrij_ar` by a fixed table (البخاري, مسلم, متفق عليه counted as both Bukhari and Muslim, أبو داود, الترمذي, النسائي, ابن ماجه, أحمد, مالك, الدارمي). 52 hadiths match none; they appear only when no collection filter is set.
+
+**Terms.** HadeethEnc's download terms reportedly allow republishing on condition of no modification and clear credit to HadeethEnc.com. This is not verified; the owner confirms it before release (section 10). Each export's header block ("PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION") is kept in the source files and shown in About.
+
+## 4. Constraints that shape the design
+
+1. **No network.** All hadiths, topics and indexes ship inside the app. New HadeethEnc versions arrive as app updates.
+2. **Widgets have tight limits.** They read a small, prebuilt widget pool bundled with them and compute today's hadith from the date, so they keep working on days the app is not opened.
+3. **Long texts.** The longest hadith runs to 18,000 characters and some explanations to 26,000. The reader handles any length; small surfaces choose what fits instead of cutting.
+4. **Arabic is right to left and fully vowelled.** Arabic text needs tall line height and search that ignores tashkeel.
+5. **Three-way language mix.** An English or French interface shows Arabic beside the translation; the Arabic interface shows Arabic only.
+
+## 5. Features
+
+### 5.1 Today
+
+- One hadith per day for each language, the same for every user on the same date, in local time.
+- **Daily pool:** hadiths under HadeethEnc's "Virtues and Manners" root (751 at last count) that exist in the interface language. The owner may widen this (section 11).
+- **Order:** `data/daily-order.json` (committed) holds one shuffled order of the pool for all languages; each language uses the entries it has. Day *n* since 1 January 2027 (local date; earlier dates count backwards) shows entry *n* mod that language's pool size. The data build keeps the existing order, drops hadiths that left the pool, and appends new ones in shuffled order (SplitMix64, seed 20270101, Fisher–Yates), so the order already shown does not change.
+- **Card:** the dara and the date, the Arabic text, the translation (except in the Arabic interface), the source line (grade, takhrij, HadeethEnc link), then Save, Copy with reference and Share. Tapping the text opens the reader.
+- **Next hadith** and **Previous** step through the daily order without changing what the widget shows.
+
+### 5.2 Reader
+
+- Sections in this order: the hadith in Arabic, the translation, the source line, the explanation, the benefits, the topics it belongs to (tappable), and Open on HadeethEnc.
+- In English and French each section shows the Arabic then the translation; a setting hides the Arabic. In the Arabic interface only the Arabic columns show.
+- A section whose source field is empty is left out.
+- Text size control for the hadith faces, 80% to 200%, remembered.
+- Swiping or the Next and Previous controls move through the current list (today's order, search results, a topic, or a saved folder).
+
+### 5.3 Find evidence: search and topics
+
+- **Search** covers titles, hadith text, explanations, benefits and takhrij, in Arabic and in the interface language.
+- **Arabic matching** ignores tashkeel and tatweel, and treats أ إ آ ٱ ا as one letter, ة ه as one, and ى ي as one. Latin matching ignores case and accents. The normalisation lives in `HadithCore` and is applied to the index at build time and to the query at search time.
+- Several words match hadiths containing all of them; quotes match a phrase; the last word also matches as a prefix ("chari" finds "charity").
+- **Ranking:** title matches first, then hadith text, then explanation and benefits, then takhrij; ties by the daily order.
+- **HadeethEnc number:** typing a number opens that hadith if it exists, so a citation can be followed.
+- **Filters:** grade class (Authentic, Good; `detailed` hadiths appear only with no grade filter), collection, and topic. Filters combine with or without a query.
+- **Results:** the count with the query ("69 hadiths mention "mercy""), then result rows (DESIGN.md: ResultRow): the dara, the title with matches highlighted, the Arabic title, the source line. Rows open the reader.
+- **Empty state:** "No hadith matches these words. Try fewer words, another spelling, or remove a filter."
+- **Topics:** a browse view of HadeethEnc's 7 roots, then their subtopics, then the hadiths in each, with counts. Topic titles come from HadeethEnc in the interface language.
+
+### 5.4 Saved
+
+- **Save** adds a hadith to Saved in one tap; tapping again removes it.
+- **Folders:** the user can create named folders ("Evidence on kindness to parents") and file a saved hadith in any number of them. Folders can be renamed, reordered and deleted (deleting a folder keeps the hadiths in Saved).
+- **Notes:** a short private note per saved hadith, shown under "Your note" in the reader, visually apart from the hadith. Notes are never included in copies or shares in v1.
+- Stored on the device only.
+
+### 5.5 Copy and share
+
+- **Copy with reference** copies plain text in this form, in the interface language (Arabic lines only in the Arabic interface):
+
+  ```
+  <hadith_text_ar>
+
+  <hadith_text>
+
+  <grade> — <takhrij>
+  HadeethEnc.com: <link>
+  ```
+
+  The format is a `HadithCore` function with tests.
+- **Share as image** renders the hadith card (DESIGN.md) with "MyDailyHadith" and "HadeethEnc.com" at the foot. It is offered only when the whole text fits the image at a readable size; otherwise only text sharing is offered. The fit rule is in `HadithCore`.
+- **Share link** shares the hadith's HadeethEnc link.
+
+### 5.6 Widgets
+
+- **iOS:** small, medium and large home screen widgets; rectangular and inline Lock Screen widgets.
+- **Android:** a resizable home screen widget (Glance).
+- Content as in DESIGN.md (Widgets): the dara, the Arabic title, the translated title, and the grade (small) or the source line (medium, large).
+- **Widget pool:** the data build writes, per language and size, the hadiths from the daily pool whose titles fit that size whole, with limits measured for each language and size and stored in `HadithCore`. Today's widget shows today's hadith if it is in that size's pool, otherwise the most recent day's hadith that is.
+- Refresh at local midnight. Tapping opens the reader on that hadith.
+
+### 5.7 Daily reminder
+
+- Optional and off until the user turns it on (in onboarding or Settings), at a time they choose (default 07:00).
+- The notification reads "Today's hadith" with the day's title as its body when the title is at most 110 characters; otherwise only "Today's hadith". Tapping opens the reader.
+- Scheduled on the device. iOS: the next 30 days of local notifications are scheduled each time the app opens. Android: an inexact daily alarm that builds the notification when it fires; asks for the notification permission on Android 13 and later.
+
+### 5.8 Onboarding, Settings and About
+
+- **Onboarding:** one screen: choose the language, see today's hadith, optionally turn on the daily reminder, a pointer to adding the widget. Skippable.
+- **Settings:** language; show Arabic with the translation; hadith text size; appearance (system, Day, Night); daily reminder on/off and time; how to add the widget.
+- **About:** what the app is, the source (HadeethEnc.com, each export's header block and version), the fonts and their licences, the privacy statement, app version and data version.
+
+### 5.9 Languages
+
+- The interface is translated into English, French and Arabic; Arabic mirrors the layout.
+- **French content gaps:** 538 hadiths have no French translation. In the French interface they still appear in search, topics and Saved, showing the Arabic and the English translation under the heading "Traduction anglaise", with the line "La source ne propose pas encore de traduction française de ce hadith." Today and the widgets in French use only hadiths that have French.
+- **Changing language:** iOS uses the per-app language in the Settings app (the in-app switch opens it); Android 13 and later sets the per-app locale in the app, earlier versions follow the phone.
+
+### 5.10 Privacy
+
+- No network requests, analytics, crash reporters, accounts or ads. The Android manifest has no INTERNET permission.
+- App Store privacy label and Play data safety: no data collected.
+- Saved hadiths, notes and settings stay on the device; deleting the app deletes them.
+
+## 6. Out of scope for v1
+
+Any server or sync (iCloud, accounts). Daily Quran verses (MyDailyVerse). Languages beyond English, French and Arabic. Audio. Search by meaning or any language model. Including notes in shares. iPad- and tablet-specific layouts. Apple Watch and Wear OS. Interactive widget buttons. Email subscription. Hijri dates.
+
+## 7. Technical design
+
+### 7.1 Folder layout
+
+```
+mydailyhadith-app/
+  SPEC.md  DESIGN.md  CLAUDE.md
+  design/tokens.json         Design tokens (source of truth, from the design system)
+  data/
+    source/                  HadeethEnc exports as downloaded (xlsx), never edited
+    topics/                  HadeethEnc topic tree and membership, as fetched (JSON)
+    grade-classes.json       grade_ar value -> authentic | good | detailed (owner-reviewed)
+    build/                   Generated: hadith.sqlite, widget-pool.<lang>.json, MANIFEST.json
+  HadithCore/                Swift package, Foundation only: models, normalisation, daily pick,
+                             search query building and ranking, filters, copy format, fit rules,
+                             saved store, settings store
+  tools/build-db/            Swift package (macOS): builds the SQLite database with HadithCore
+  App/  Widget/  Shared/     iOS targets (SwiftUI, WidgetKit), XcodeGen project.yml
+  android/core/              Kotlin port of HadithCore, plain Kotlin
+  android/app/               Compose app, Glance widget
+  tests/vectors/             Shared test vectors for both cores
+  scripts/data/              Fetch, convert, verify and build the data
+  scripts/design/            Generates Swift and Kotlin token files from design/tokens.json
+  scripts/store/  scripts/play/   Store metadata and upload tools (ported from Yourline)
+  fastlane/                  Store listing text and screenshots per language
+```
+
+### 7.2 Data pipeline
+
+1. `scripts/data/fetch.py` (run by hand, only when updating): downloads the current English and French exports into `data/source/` with their version in the file name, and the topic tree and membership into `data/topics/`. Prints a summary of what changed since the last version (hadiths added, removed, fields changed) for the owner to approve before committing.
+2. `scripts/data/convert.py`: reads the xlsx files with the Python standard library only and writes `data/build/hadiths.json` with every cell copied verbatim.
+3. A Swift command-line tool, `tools/build-db` (macOS, a separate package that depends on `HadithCore`), builds `data/build/hadith.sqlite` from that JSON. It uses `HadithCore`'s normaliser for the index columns, so the index and the app normalise identically. It also updates `data/daily-order.json`, writes the widget pools (from milestone 3) and `MANIFEST.json` (source versions, counts, a SHA-256 of each language's displayed fields).
+4. `scripts/data/verify.py` reopens the xlsx files and the SQLite database and fails if any displayed field differs by a single byte, or if any source row is missing. It runs in CI and before every app build.
+
+The database is opened read-only by both apps. Display tables hold source fields only; index tables (FTS4, chosen because Android's built-in SQLite does not always include FTS5) hold normalised text and are never displayed.
+
+### 7.3 iOS
+
+- Swift 6, SwiftUI, WidgetKit, App Intents (widget configuration only), UserNotifications. XcodeGen. No third-party dependencies.
+- Targets: `App`, `WidgetExtension`, and the `HadithCore` package.
+- Storage: Saved, folders, notes and settings are Codable JSON files in the App Group container, through `HadithCore` stores; writes are atomic. The widget reads only its bundled pool and the settings file (language, appearance).
+- Fonts bundled: Amiri, Literata, Readex Pro (SIL Open Font License), scaled with Dynamic Type.
+
+### 7.4 Android
+
+- Kotlin, Jetpack Compose, Glance, WorkManager and AlarmManager. AndroidX and JetBrains Kotlin libraries only.
+- `android/core` is the Kotlin port of `HadithCore`; both pass `tests/vectors/`.
+- The same `hadith.sqlite` and widget pools ship as assets. Saved data and settings in app-private JSON files.
+- No INTERNET permission.
+
+### 7.5 Shared test vectors
+
+`tests/vectors/core.json` holds cases both cores must pass: Arabic and Latin normalisation, query parsing, daily pick for given dates, grade class lookup, collection detection, copy-with-reference output, widget and share-image fit decisions.
+
+## 8. Build and release
+
+- Development on the owner's Mac. Each milestone builds and passes all tests locally before its pull request.
+- **Store access:** the App Store Connect API key and the Google Play service account from Yourline, referenced from the repository root `.env` with key files in `.secrets/`. Both are git-ignored and excluded locally; never committed, printed or copied elsewhere. The store tools read `.env` from the repository root.
+- iOS builds are archived and uploaded by the owner from Xcode; metadata and screenshots go up through the App Store Connect API.
+- Android: internal test, then a closed test if Play requires it for this app (12 testers for 14 days on personal accounts), then production. Bundles and listings go up with the Play uploader ported from Yourline.
+- Store listings in English (en-US), French (fr-FR) and Arabic (ar-SA / ar), with screenshots in each language.
+
+## 9. Milestones
+
+Each milestone is one or more small pull requests, ends with all tests passing, and is checked by the owner on a phone before the next begins.
+
+1. **Data.** Fetch and commit the current exports and topics; converter; `HadithCore` normaliser with shared vectors; `build-db`; verify script; grade-class table drafted for owner review.
+2. **iOS skeleton, Today and reader.** XcodeGen project, tokens generated from `design/tokens.json`, fonts, Today and reader screens in English.
+3. **Widgets and daily reminder** on iOS.
+4. **Search and topics** on iOS: search, filters, topic browsing, number lookup.
+5. **Saved, copy and share** on iOS: Saved, folders, notes, copy with reference, share as image.
+6. **Languages and accessibility:** French and Arabic interface, right-to-left pass, Dynamic Type and VoiceOver pass, onboarding, Settings and About.
+7. **Android:** `android/core` port passing the vectors, then every screen and the widget.
+8. **Release prep:** store listings and screenshots in three languages, privacy labels, review notes, TestFlight and Play internal test.
+
+## 10. What only the owner can do
+
+- Confirm HadeethEnc's terms for republishing in an app, ideally in writing through hadeethenc.com's contact page.
+- Create the App Store Connect app record and the Play Console app; give the iOS bundle ID and Android package name (proposed: `com.buildnest.mydailyhadith`); create the App Group (proposed: `group.com.buildnest.mydailyhadith`).
+- Grant the Yourline Play service account access to the new app in Play Console.
+- Review `data/grade-classes.json` and the daily pool.
+- Archive and upload iOS builds; test each build on a real iPhone and Android phone.
+- Have fluent readers review the French and Arabic interface text and store listings.
+
+## 11. Decisions on the first open questions (1 December 2026)
+
+1. **Daily pool:** "Virtues and Manners" and its subtopics, as in 5.1.
+2. **Store text:** subtitle, keywords and descriptions in `fastlane/metadata/` and `fastlane/android/metadata/`, pending fluent review.
+3. **Collaboration:** About credits the MyDailyReminder team and links to mydailyreminder.ca. The privacy and support pages live on mydailyreminder.ca (`/app/privacy`, `/app/support`), added to `mdr-landing` in a separate pull request with the team's agreement.
+
+## 12. Risks
+
+- **Source terms not yet confirmed.** Release waits on the owner's check (section 10).
+- **Data updates.** HadeethEnc corrects texts between versions. Each update goes through the fetch summary and the verify script, and the owner approves the diff.
+- **Search quality in Arabic.** Normalisation without stemming misses some word forms (prefixes such as ال، و، ب). v1 accepts this; prefix matching on the last word softens it. Stemming would be a later, tested addition to the index only.
+- **App size.** The database with indexes is expected to be 30 to 40 MB. Measure in milestone 1; compress the index if needed.
+- **Play closed-test requirement** may add two weeks before production.
