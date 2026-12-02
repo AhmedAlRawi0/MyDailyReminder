@@ -1212,6 +1212,481 @@
    "out": null
   }
  ],
+ "searchQuery": [
+  {
+   "in": "mercy",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "mercy"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "mercy*",
+   "matchTitle": "title:mercy*"
+  },
+  {
+   "in": "show mercy",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "show"
+     ],
+     [
+      "word",
+      "mercy"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "show mercy*",
+   "matchTitle": "title:show title:mercy*"
+  },
+  {
+   "in": "\"show mercy\"",
+   "out": {
+    "terms": [
+     [
+      "phrase",
+      [
+       "show",
+       "mercy"
+      ]
+     ]
+    ],
+    "prefixLast": false,
+    "number": null
+   },
+   "match": "\"show mercy\"",
+   "matchTitle": "\"show mercy\" title:show title:mercy"
+  },
+  {
+   "in": "«بر الوالدين» صدقة",
+   "out": {
+    "terms": [
+     [
+      "phrase",
+      [
+       "بر",
+       "الوالدين"
+      ]
+     ],
+     [
+      "word",
+      "صدقه"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "\"بر الوالدين\" صدقه*",
+   "matchTitle": "\"بر الوالدين\" title:بر title:الوالدين title:صدقه*"
+  },
+  {
+   "in": "5346",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "5346"
+     ]
+    ],
+    "prefixLast": true,
+    "number": 5346
+   },
+   "match": "5346*",
+   "matchTitle": "title:5346*"
+  },
+  {
+   "in": "٥٣٤٦",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "5346"
+     ]
+    ],
+    "prefixLast": true,
+    "number": 5346
+   },
+   "match": "5346*",
+   "matchTitle": "title:5346*"
+  },
+  {
+   "in": "a",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "a"
+     ]
+    ],
+    "prefixLast": false,
+    "number": null
+   },
+   "match": "a",
+   "matchTitle": "title:a"
+  },
+  {
+   "in": "\"unclosed quote",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "unclosed"
+     ],
+     [
+      "word",
+      "quote"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "unclosed quote*",
+   "matchTitle": "title:unclosed title:quote*"
+  },
+  {
+   "in": "\"\"",
+   "out": {
+    "terms": [],
+    "prefixLast": false,
+    "number": null
+   },
+   "match": null,
+   "matchTitle": null
+  },
+  {
+   "in": "  ",
+   "out": {
+    "terms": [],
+    "prefixLast": false,
+    "number": null
+   },
+   "match": null,
+   "matchTitle": null
+  },
+  {
+   "in": "OR NOT",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "or"
+     ],
+     [
+      "word",
+      "not"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "or not*",
+   "matchTitle": "title:or title:not*"
+  },
+  {
+   "in": "Prophète \"Allah\"",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "prophete"
+     ],
+     [
+      "word",
+      "allah"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "prophete allah*",
+   "matchTitle": "title:prophete title:allah*"
+  },
+  {
+   "in": "charity",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "charity"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "charity*",
+   "matchTitle": "title:charity*"
+  },
+  {
+   "in": "rahma",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "rahma"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "rahma*",
+   "matchTitle": "title:rahma*"
+  },
+  {
+   "in": "رحمة",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "رحمه"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "رحمه*",
+   "matchTitle": "title:رحمه*"
+  },
+  {
+   "in": "الصلاة",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "الصلاه"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "الصلاه*",
+   "matchTitle": "title:الصلاه*"
+  },
+  {
+   "in": "kind parents",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "kind"
+     ],
+     [
+      "word",
+      "parents"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "kind parents*",
+   "matchTitle": "title:kind title:parents*"
+  },
+  {
+   "in": "Allah",
+   "out": {
+    "terms": [
+     [
+      "word",
+      "allah"
+     ]
+    ],
+    "prefixLast": true,
+    "number": null
+   },
+   "match": "allah*",
+   "matchTitle": "title:allah*"
+  }
+ ],
+ "highlight": [
+  {
+   "text": "I was taken to perform pilgrimage with the Messenger of Allah (may Allah’s peace and blessings be upon him) in the Farewell Pilgrimage, when I was seven years old.",
+   "query": "allah",
+   "ranges": [
+    [
+     56,
+     61
+    ],
+    [
+     67,
+     72
+    ]
+   ]
+  },
+  {
+   "text": "The Messenger of Allah (may Allah’s peace and blessings be upon him) performed Hajj on the back of a camel, and the same mount was carrying his baggage as well.",
+   "query": "allah",
+   "ranges": [
+    [
+     17,
+     22
+    ],
+    [
+     28,
+     33
+    ]
+   ]
+  },
+  {
+   "text": "Observing Ribāt (guarding the Muslim frontiers in the cause of Allah) for a day and a night is better than fasting and standing for night prayer for a whole month. If a person dies (while performing Ribāt), he will receive the reward for his righteous deeds perpetually, will receive his provision, and will be saved from the trials of the grave",
+   "query": "allah",
+   "ranges": [
+    [
+     63,
+     68
+    ]
+   ]
+  },
+  {
+   "text": "Wash her three times, or five times, or more if you find that necessary. Wash her with water and Sidr (ground lote leaves), add camphor—or a pinch of camphor—to water in the last time, and let me know when you finish",
+   "query": "the prophet",
+   "ranges": [
+    [
+     170,
+     173
+    ]
+   ]
+  },
+  {
+   "text": "I was taken to perform pilgrimage with the Messenger of Allah (may Allah’s peace and blessings be upon him) in the Farewell Pilgrimage, when I was seven years old.",
+   "query": "the prophet",
+   "ranges": [
+    [
+     39,
+     42
+    ],
+    [
+     111,
+     114
+    ]
+   ]
+  },
+  {
+   "text": "The Messenger of Allah (may Allah’s peace and blessings be upon him) performed Hajj on the back of a camel, and the same mount was carrying his baggage as well.",
+   "query": "the prophet",
+   "ranges": [
+    [
+     0,
+     3
+    ],
+    [
+     87,
+     90
+    ],
+    [
+     112,
+     115
+    ]
+   ]
+  },
+  {
+   "text": "حجَّ بي مع رسول الله صلى الله عليه وسلم في حجة الوداع، وأنا ابن سبع سنين",
+   "query": "الله",
+   "ranges": [
+    [
+     16,
+     20
+    ],
+    [
+     25,
+     29
+    ]
+   ]
+  },
+  {
+   "text": "أن رسول الله صلى الله عليه وسلم حَج على رَحل وكانت زاملته",
+   "query": "الله",
+   "ranges": [
+    [
+     8,
+     12
+    ],
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  {
+   "text": "كان النبي صلى الله عليه وسلم يعتكف في كل رمضان عشرة أيام، فلما كان العام الذي قبض فيه اعتكف عشرين يوما",
+   "query": "الله",
+   "ranges": [
+    [
+     14,
+     18
+    ]
+   ]
+  },
+  {
+   "text": "حجَّ بي مع رسول الله صلى الله عليه وسلم في حجة الوداع، وأنا ابن سبع سنين",
+   "query": "صلي",
+   "ranges": [
+    [
+     21,
+     24
+    ]
+   ]
+  },
+  {
+   "text": "أن رسول الله صلى الله عليه وسلم حَج على رَحل وكانت زاملته",
+   "query": "صلي",
+   "ranges": [
+    [
+     13,
+     16
+    ]
+   ]
+  },
+  {
+   "text": "كان النبي صلى الله عليه وسلم يعتكف في كل رمضان عشرة أيام، فلما كان العام الذي قبض فيه اعتكف عشرين يوما",
+   "query": "صلي",
+   "ranges": [
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  {
+   "text": "ﷺ said",
+   "query": "صلي",
+   "ranges": [
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "rankOrder": [
+  {
+   "ranks": {
+    "10": 1,
+    "20": 0,
+    "30": 1,
+    "40": 0,
+    "50": 4
+   },
+   "dailyPosition": {
+    "30": 2,
+    "10": 5,
+    "40": 9
+   },
+   "out": [
+    40,
+    20,
+    30,
+    10,
+    50
+   ]
+  }
+ ],
  "splitmix64": [
   {
    "seed": 20270101,

@@ -85,6 +85,67 @@ final class HadithDatabase {
         rows("SELECT value FROM meta WHERE key = ?", arguments: [.text(key)]) { text($0, 0) }.first ?? nil
     }
 
+    // MARK: Search and topics (SPEC 5.3)
+
+    /// Hadith ids whose index rows in the given languages match an FTS4 expression.
+    func searchIDs(_ expression: String, languages: [ContentLanguage]) -> Set<Int> {
+        let codes = languages.map { String(Self.languageCode($0)) }.joined(separator: ",")
+        return Set(rows("SELECT docid FROM search WHERE search MATCH ? AND docid % 4 IN (\(codes))",
+                        arguments: [.text(expression)]) { int($0, 0) / 4 })
+    }
+
+    static func languageCode(_ l: ContentLanguage) -> Int {
+        switch l { case .ar: 0; case .en: 1; case .fr: 2 }
+    }
+
+    func exists(_ id: Int) -> Bool {
+        !rows("SELECT 1 FROM hadith WHERE id = ?", [id]) { int($0, 0) }.isEmpty
+    }
+
+    func allIDs() -> [Int] { rows("SELECT id FROM hadith ORDER BY id") { int($0, 0) } }
+
+    func ids(gradeClasses: Set<GradeClass>) -> Set<Int> {
+        let list = gradeClasses.map { "'\($0.rawValue)'" }.joined(separator: ",")  // enum raw values only
+        return Set(rows("SELECT id FROM hadith WHERE grade_class IN (\(list))") { int($0, 0) })
+    }
+
+    func ids(collections: Set<HadithCollection>) -> Set<Int> {
+        let list = collections.map { "'\($0.rawValue)'" }.joined(separator: ",")  // enum raw values only
+        return Set(rows("SELECT hadith_id FROM hadith_collection WHERE collection IN (\(list))") { int($0, 0) })
+    }
+
+    /// Hadiths a topic lists; HadeethEnc's lists already include its subtopics' hadiths.
+    func ids(topic: Int) -> [Int] {
+        rows("SELECT hadith_id FROM hadith_topic WHERE topic_id = ? ORDER BY hadith_id", [topic]) { int($0, 0) }
+    }
+
+    func topicTree() -> [TopicNode] {
+        rows("""
+            SELECT t.id, t.parent_id, t.title_ar, t.title_en, t.title_fr, COUNT(ht.hadith_id)
+            FROM topic t JOIN hadith_topic ht ON ht.topic_id = t.id GROUP BY t.id ORDER BY t.id
+            """) { s in
+            TopicNode(topic: Topic(id: int(s, 0), titles: [.ar: text(s, 2), .en: text(s, 3), .fr: text(s, 4)].compactMapValues { $0 }),
+                      parentID: sqlite3_column_type(s, 1) == SQLITE_NULL ? nil : int(s, 1), count: int(s, 5))
+        }
+    }
+
+    /// Titles, grades and takhrij for result rows, without the long fields.
+    func summaries(_ ids: [Int], languages: [ContentLanguage]) -> [Int: HadithSummary] {
+        var out: [Int: HadithSummary] = [:]
+        let langs = languages.map { "'\($0.rawValue)'" }.joined(separator: ",")
+        for chunk in stride(from: 0, to: ids.count, by: 500).map({ Array(ids[$0..<min($0 + 500, ids.count)]) }) {
+            let list = chunk.map(String.init).joined(separator: ",")  // integers only
+            for (id, lang, f) in rows("""
+                SELECT hadith_id, lang, title, grade, takhrij FROM hadith_text
+                WHERE hadith_id IN (\(list)) AND lang IN (\(langs))
+                """, []) { s in (int(s, 0), text(s, 1) ?? "", SummaryFields(title: text(s, 2) ?? "", grade: text(s, 3) ?? "", takhrij: text(s, 4) ?? "")) } {
+                guard let l = ContentLanguage(rawValue: lang) else { continue }
+                out[id, default: HadithSummary(id: id, fields: [:])].fields[l] = f
+            }
+        }
+        return out
+    }
+
     // MARK: SQLite helpers
 
     enum Argument { case int(Int), text(String) }
@@ -130,5 +191,36 @@ struct Topic: Identifiable, Equatable {
             if let t = titles[l], DisplayText.hasContent(t) { return (t, l) }
         }
         return nil
+    }
+}
+
+/// A topic in HadeethEnc's tree, with how many hadiths it lists.
+struct TopicNode: Identifiable, Equatable {
+    let topic: Topic
+    let parentID: Int?
+    let count: Int
+    var id: Int { topic.id }
+}
+
+/// The source's title, grade and takhrij in one language, for a result row.
+struct SummaryFields: Equatable {
+    let title: String
+    let grade: String
+    let takhrij: String
+}
+
+struct HadithSummary: Identifiable, Equatable {
+    let id: Int
+    var fields: [ContentLanguage: SummaryFields]
+
+    /// As `HadithRecord.translation(for:)`: none in Arabic, English when French is missing.
+    func translation(for interface: ContentLanguage) -> (fields: SummaryFields, language: ContentLanguage, isFallback: Bool)? {
+        switch interface {
+        case .ar: return nil
+        case .en: return fields[.en].map { ($0, .en, false) }
+        case .fr:
+            if let fr = fields[.fr] { return (fr, .fr, false) }
+            return fields[.en].map { ($0, .en, true) }
+        }
     }
 }

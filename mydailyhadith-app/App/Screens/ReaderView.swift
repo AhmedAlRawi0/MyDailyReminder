@@ -164,13 +164,16 @@ private struct ReaderPage: View {
 
     @ViewBuilder
     private func topics(_ id: Int) -> some View {
-        let titles = model.topics(of: id).compactMap { $0.title(for: model.interfaceLanguage) }
-        if !titles.isEmpty {
+        let topics = model.topics(of: id).compactMap { t in t.title(for: model.interfaceLanguage).map { (t.id, $0) } }
+        if !topics.isEmpty {
             VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                 SectionHeading("Topics")
                 FlowLayout(spacing: MDHSpacing.space2) {
-                    ForEach(Array(titles.enumerated()), id: \.offset) { _, t in
-                        TopicTag(text: t.text, language: t.language)
+                    ForEach(topics, id: \.0) { topicID, title in
+                        NavigationLink(value: AppRoute.topic(topicID)) {
+                            TopicTag(text: title.text, language: title.language)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }

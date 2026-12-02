@@ -3,7 +3,9 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
-    @State private var path: [ReaderRoute] = []
+    @State private var tab: AppTab = .today
+    @State private var todayPath: [AppRoute] = []
+    @State private var searchPath: [AppRoute] = []
 
     var body: some View {
         Group {
@@ -16,7 +18,7 @@ struct RootView: View {
             #endif
         }
         .tint(MDHColor.lapis)
-        .modifier(RootLifecycle(path: $path))
+        .modifier(RootLifecycle(tab: $tab, todayPath: $todayPath))
     }
 
     @ViewBuilder private var content: some View {
@@ -25,15 +27,29 @@ struct RootView: View {
                 ContentUnavailableView("The hadiths could not be loaded", systemImage: "exclamationmark.triangle",
                                        description: Text(verbatim: error))
             } else {
-                NavigationStack(path: $path) {
-                    TodayView()
-                        .navigationDestination(for: ReaderRoute.self) { ReaderView(route: $0) }
+                TabView(selection: $tab) {
+                    NavigationStack(path: $todayPath) {
+                        TodayView().appDestinations(searchPath: $searchPath, tab: $tab)
+                    }
+                    .tabItem { Label("Today", systemImage: "sun.horizon") }
+                    .tag(AppTab.today)
+
+                    NavigationStack(path: $searchPath) {
+                        SearchView().appDestinations(searchPath: $searchPath, tab: $tab)
+                    }
+                    .tabItem { Label("Search", systemImage: "magnifyingglass") }
+                    .tag(AppTab.search)
                 }
                 #if DEBUG
-                // Debug builds only: `-MDHOpenHadith <id>` opens the reader on that hadith, for screenshots.
+                // Debug builds only, for screenshots: `-MDHOpenHadith <id>` opens the reader on a hadith;
+                // `-MDHSearch <text>` opens Search with that text; `-MDHOpenTopic <id>` opens a topic.
                 .onAppear {
-                    let id = UserDefaults.standard.integer(forKey: "MDHOpenHadith")
-                    if id > 0, path.isEmpty { path.append(ReaderRoute(ids: [id], index: 0)) }
+                    let d = UserDefaults.standard
+                    let id = d.integer(forKey: "MDHOpenHadith")
+                    if id > 0, todayPath.isEmpty { todayPath.append(.reader(ReaderRoute(ids: [id], index: 0))) }
+                    if let text = d.string(forKey: "MDHSearch") { tab = .search; model.search?.text = text; model.search?.run() }
+                    let topic = d.integer(forKey: "MDHOpenTopic")
+                    if topic > 0 { tab = .search; searchPath = [.topic(topic)] }
                 }
                 #endif
             }
@@ -45,7 +61,8 @@ struct RootView: View {
 private struct RootLifecycle: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
-    @Binding var path: [ReaderRoute]
+    @Binding var tab: AppTab
+    @Binding var todayPath: [AppRoute]
 
     func body(content: Content) -> some View {
         content
@@ -70,12 +87,33 @@ private struct RootLifecycle: ViewModifier {
     }
 
     private func open(_ id: Int) {
-        path = [model.route(toHadith: id)]
+        tab = .today
+        todayPath = [model.route(toHadith: id)]
     }
+}
+
+enum AppTab: Hashable { case today, search }
+
+/// Where a navigation stack can go: the reader, or a HadeethEnc topic.
+enum AppRoute: Hashable {
+    case reader(ReaderRoute)
+    case topic(Int)
 }
 
 /// Opens the reader on one hadith of a list it can swipe through.
 struct ReaderRoute: Hashable {
     let ids: [Int]
     let index: Int
+}
+
+extension View {
+    /// The destinations every tab's stack can push.
+    func appDestinations(searchPath: Binding<[AppRoute]>, tab: Binding<AppTab>) -> some View {
+        navigationDestination(for: AppRoute.self) { route in
+            switch route {
+            case .reader(let r): ReaderView(route: r)
+            case .topic(let id): TopicView(topicID: id, searchPath: searchPath, tab: tab)
+            }
+        }
+    }
 }

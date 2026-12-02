@@ -67,8 +67,8 @@ struct TodayView: View {
         Calendar.current.date(byAdding: .day, value: offset, to: .now) ?? .now
     }
 
-    private func route(to id: Int) -> ReaderRoute {
+    private func route(to id: Int) -> AppRoute {
         let ids = model.dailyPick.order
-        return ReaderRoute(ids: ids, index: ids.firstIndex(of: id) ?? 0)
+        return .reader(ReaderRoute(ids: ids, index: ids.firstIndex(of: id) ?? 0))
     }
 }

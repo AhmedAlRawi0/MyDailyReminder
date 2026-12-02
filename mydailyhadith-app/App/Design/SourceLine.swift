@@ -4,13 +4,24 @@ import SwiftUI
 /// Grade badge and takhrij, as the source words them (DESIGN.md 7, SourceLine). The only change is
 /// dropping square brackets that wrap the whole field. A long or multi-line grade becomes a note.
 struct SourceLine: View {
-    let fields: HadithFields
+    let gradeField: String
+    let takhrijField: String
     let language: ContentLanguage
 
+    init(grade: String, takhrij: String, language: ContentLanguage) {
+        gradeField = grade
+        takhrijField = takhrij
+        self.language = language
+    }
+
+    init(fields: HadithFields, language: ContentLanguage) {
+        self.init(grade: fields.grade, takhrij: fields.takhrij, language: language)
+    }
+
     var body: some View {
-        let grade = DisplayText.unwrapped(fields.grade)
-        let takhrij = DisplayText.unwrapped(fields.takhrij)
-        let long = DisplayText.isLongGrade(fields.grade)
+        let grade = DisplayText.unwrapped(gradeField)
+        let takhrij = DisplayText.unwrapped(takhrijField)
+        let long = DisplayText.isLongGrade(gradeField)
         VStack(alignment: .leading, spacing: MDHSpacing.space2) {
             FlowLayout(spacing: MDHSpacing.space2) {
                 if !long, DisplayText.hasContent(grade) {

@@ -88,12 +88,14 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 - **Search** covers titles, hadith text, explanations, benefits and takhrij, in Arabic and in the interface language.
 - **Arabic matching** ignores tashkeel and tatweel, and treats أ إ آ ٱ ا as one letter, ة ه as one, and ى ي as one; hamza on a seat (ؤ ئ) matches the bare seat (و ي). Arabic-Indic digits match ASCII digits. Latin matching ignores case and accents. The normalisation lives in `HadithCore` (`TextNormalizer`) and is applied to the index at build time and to the query at search time.
 - Several words match hadiths containing all of them; quotes match a phrase; the last word also matches as a prefix ("chari" finds "charity").
-- **Ranking:** title matches first, then hadith text, then explanation and benefits, then takhrij; ties by the daily order.
+- **Ranking:** title matches first, then hadith text, then explanation and benefits, then takhrij, then words spread across fields; ties by the daily order, then the HadeethEnc number. FTS4's standard syntax cannot limit a phrase to one field, so a phrase ranks by its words appearing in the field.
+- **Known effect of letter folding:** treating ة and ه as one letter means, for example, رحمة (mercy) also finds رحمه (his kin). The spec accepts this for recall; quoted phrases narrow it.
 - **HadeethEnc number:** typing a number opens that hadith if it exists, so a citation can be followed.
-- **Filters:** grade class (Authentic, Good; `detailed` hadiths appear only with no grade filter), collection, and topic. Filters combine with or without a query.
+- **Filters:** grade class (Authentic, Good; `detailed` hadiths appear only with no grade filter), collection, and topic, set in a Filters sheet and shown as removable chips under the field. Within a group, any selected value matches; across groups, all must. Filters combine with or without a query. Collection labels use each collection's most common spelling in that language's takhrij (the source is not consistent, e.g. "Abu Daoud" and "Abu Dāwūd"). A topic filter is set from a topic page ("Search in this topic").
 - **Results:** the count with the query ("69 hadiths mention "mercy""), then result rows (DESIGN.md: ResultRow): the dara, the title with matches highlighted, the Arabic title, the source line. Rows open the reader.
 - **Empty state:** "No hadith matches these words. Try fewer words, another spelling, or remove a filter."
-- **Topics:** a browse view of HadeethEnc's 7 roots, then their subtopics, then the hadiths in each, with counts. Topic titles come from HadeethEnc in the interface language.
+- **Topics:** shown on the Search tab when nothing is typed: HadeethEnc's 7 roots, then their subtopics, then the hadiths in each (by HadeethEnc number), with counts. Topic titles come from HadeethEnc in the interface language; a topic with no title in that language shows its English, then Arabic, title. The reader's topic tags open these pages.
+- **Navigation:** a tab bar with Today and Search (Saved and Settings join in milestones 5 and 6).
 
 ### 5.4 Saved
 

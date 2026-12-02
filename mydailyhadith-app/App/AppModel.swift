@@ -15,6 +15,11 @@ final class AppModel {
     let interfaceLanguage: ContentLanguage = InterfaceLanguage.current
 
     @ObservationIgnored private var database: HadithDatabase?
+    /// Search state, shared so the reader's topic tags and topic pages can set its filters.
+    private(set) var search: SearchModel?
+    /// Position of each hadith in the daily order, for ranking search results.
+    @ObservationIgnored private(set) var dailyPositions: [Int: Int] = [:]
+    @ObservationIgnored private var topicNodes: [TopicNode]?
     @ObservationIgnored private let settingsStore: SettingsStore
     @ObservationIgnored private var cache: [Int: HadithRecord] = [:]
     @ObservationIgnored private var topicCache: [Int: [Topic]] = [:]
@@ -28,10 +33,33 @@ final class AppModel {
             database = db
             let french = db.frenchIDs()
             let language = interfaceLanguage
-            dailyPick = DailyPick(order: db.dailyOrder(), available: { language != .fr || french.contains($0) })
+            let order = db.dailyOrder()
+            dailyPick = DailyPick(order: order, available: { language != .fr || french.contains($0) })
+            dailyPositions = Dictionary(uniqueKeysWithValues: order.enumerated().map { ($0.element, $0.offset) })
         } catch {
             loadError = String(describing: error)
         }
+        if let database { search = SearchModel(app: self, database: database) }
+    }
+
+    // MARK: Topics
+
+    /// HadeethEnc's topic tree, loaded once.
+    var topics: [TopicNode] {
+        if let t = topicNodes { return t }
+        let t = database?.topicTree() ?? []
+        topicNodes = t
+        return t
+    }
+
+    func topic(_ id: Int) -> TopicNode? { topics.first { $0.id == id } }
+
+    func subtopics(of id: Int?) -> [TopicNode] { topics.filter { $0.parentID == id } }
+
+    func hadithIDs(inTopic id: Int) -> [Int] { database?.ids(topic: id) ?? [] }
+
+    func summaries(_ ids: [Int]) -> [Int: HadithSummary] {
+        database?.summaries(ids, languages: ContentLanguage.allCases) ?? [:]
     }
 
     /// Days since 1 January 2027 for the device's local date.
@@ -77,9 +105,9 @@ final class AppModel {
     }
 
     /// Route to the reader for a hadith opened from the widget or a notification.
-    func route(toHadith id: Int) -> ReaderRoute {
+    func route(toHadith id: Int) -> AppRoute {
         let ids = dailyPick.order
-        if let i = ids.firstIndex(of: id) { return ReaderRoute(ids: ids, index: i) }
-        return ReaderRoute(ids: [id], index: 0)
+        if let i = ids.firstIndex(of: id) { return .reader(ReaderRoute(ids: ids, index: i)) }
+        return .reader(ReaderRoute(ids: [id], index: 0))
     }
 }

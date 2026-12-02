@@ -120,7 +120,7 @@ Each has a preview and guidelines in the design system artifact. App code builds
 | `HadithCard` | Today: one hadith in full | Dara and date, Arabic, translation, source line, then Save, Copy with reference, Share above a `hairline`. Grows with the text; never clamped. Read as one element. |
 | `SourceLine` | Grade badge and takhrij | Badge: `label`, `lapis` on `lapis-tint`. Takhrij: `caption`, `ink-muted`, wraps freely. A grade with line breaks or over 40 characters is set as a `caption` block in `ink-muted` below the badge row, not squeezed into the badge. |
 | `SearchField` | The way into search | `surface-sunk`, `edge` border, `radius-sm`, at least `target-min` tall; Clear appears once there is text. |
-| `FilterChip` | Grade, collection and topic filters | Idle: `surface`, `edge` border, `ink`. Selected: `lapis` fill, `on-lapis` text. Wrap, never scroll sideways. Labels from the source. |
+| `FilterChip` | Grade, collection and topic filters | Idle: `surface`, `edge` border, `ink`. Selected: `lapis` fill, `on-lapis` text and a checkmark, announced as selected. Wrap, never scroll sideways. Labels from the source. |
 | `ResultRow` | One search result | `dara-sm`, the full title with matches in `gold-tint`, the Arabic title, the source line. `surface`, `hairline`, `radius-md`. |
 | `Button` | Actions | Primary `lapis` (at most one per screen), secondary `surface` with `edge`, quiet `lapis` text, danger `danger` text. Pressed darkens, focus 2px `lapis` ring offset 2, disabled 45% opacity. Stack at accessibility sizes. |
 | `LanguageSwitch` | العربية, English, Français | Each option written in its own language. Selected: `surface` with `lapis` text and `edge` outline on the `surface-sunk` track. |

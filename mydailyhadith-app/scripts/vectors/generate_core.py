@@ -194,6 +194,78 @@ def reminder_body(title):
     return title if has_content(title) and len(title) <= 110 else None
 
 
+# ---------- reference: search (SPEC 5.3) ----------
+QUOTES = set('"\u201c\u201d\u00ab\u00bb')
+
+
+def parse_query(raw):
+    segments, inside, cur = [], False, []
+    for ch in raw:
+        if ch in QUOTES:
+            segments.append(("phrase" if inside else "words", "".join(cur)))
+            cur, inside = [], not inside
+        else:
+            cur.append(ch)
+    segments.append(("words", "".join(cur)))  # an unclosed quote counts as plain words
+    terms = []
+    for kind, text in segments:
+        words = normalize(text).split()
+        if kind == "words" or len(words) == 1:
+            terms += [["word", w] for w in words]
+        elif words:
+            terms.append(["phrase", words])
+    flat = normalize(raw).split()
+    number = int(flat[0]) if len(flat) == 1 and flat[0].isdigit() and flat[0].isascii() and len(flat[0]) <= 9 else None
+    prefix = bool(terms) and terms[-1][0] == "word" and len(terms[-1][1]) >= 2
+    return {"terms": terms, "prefixLast": prefix, "number": number}
+
+
+def match_expression(q, column=None):
+    parts, n = [], len(q["terms"])
+    for i, (kind, value) in enumerate(q["terms"]):
+        star = "*" if i == n - 1 and q["prefixLast"] else ""
+        col = f"{column}:" if column else ""
+        if kind == "word":
+            parts.append(f"{col}{value}{star}")
+        else:
+            parts.append('"' + " ".join(value) + '"')
+            if column:
+                parts += [f"{col}{w}" for w in value]
+    return " ".join(parts) or None
+
+
+def is_word_char(ch):
+    return unicodedata.category(ch)[0] in "LNM" or ch == "\u0640"
+
+
+def highlight(text, q):
+    exact, prefix = set(), None
+    n = len(q["terms"])
+    for i, (kind, value) in enumerate(q["terms"]):
+        if kind == "phrase":
+            exact.update(value)
+        elif i == n - 1 and q["prefixLast"]:
+            prefix = value
+        else:
+            exact.add(value)
+    ranges, start = [], None
+    for i, ch in enumerate(list(text) + [" "]):
+        if i < len(text) and is_word_char(ch):
+            if start is None:
+                start = i
+        elif start is not None:
+            tokens = normalize(text[start:i]).split()
+            if any(t in exact or (prefix and t.startswith(prefix)) for t in tokens):
+                ranges.append([start, i])
+            start = None
+    return ranges
+
+
+def rank_order(ranks, daily_position):
+    big = 1 << 40
+    return sorted(ranks, key=lambda i: (ranks[i], daily_position.get(i, big), i))
+
+
 def main():
     for given, want in HAND:
         got = normalize(given)
@@ -255,6 +327,45 @@ def main():
     near = sorted(titles, key=lambda t: abs(len(t) - 110))[:6]
     vectors["reminderBody"] = [{"in": t, "out": reminder_body(t)} for t in near + ["", " ", titles[0]]]
     assert any(v["out"] is None for v in vectors["reminderBody"]) and any(v["out"] for v in vectors["reminderBody"])
+    # Search: hand-written expectations for the tricky cases, then real titles for highlighting.
+    hand_queries = {
+        "mercy": {"terms": [["word", "mercy"]], "prefixLast": True, "number": None},
+        "show mercy": {"terms": [["word", "show"], ["word", "mercy"]], "prefixLast": True, "number": None},
+        '"show mercy"': {"terms": [["phrase", ["show", "mercy"]]], "prefixLast": False, "number": None},
+        "«بر الوالدين» صدقة": {"terms": [["phrase", ["بر", "الوالدين"]], ["word", "صدقه"]], "prefixLast": True, "number": None},
+        "5346": {"terms": [["word", "5346"]], "prefixLast": True, "number": 5346},
+        "٥٣٤٦": {"terms": [["word", "5346"]], "prefixLast": True, "number": 5346},
+        "a": {"terms": [["word", "a"]], "prefixLast": False, "number": None},
+        '"unclosed quote': {"terms": [["word", "unclosed"], ["word", "quote"]], "prefixLast": True, "number": None},
+        '""': {"terms": [], "prefixLast": False, "number": None},
+        "  ": {"terms": [], "prefixLast": False, "number": None},
+        "OR NOT": {"terms": [["word", "or"], ["word", "not"]], "prefixLast": True, "number": None},
+        'Prophète "Allah"': {"terms": [["word", "prophete"], ["word", "allah"]], "prefixLast": True, "number": None},
+    }
+    for raw, want in hand_queries.items():
+        assert parse_query(raw) == want, (raw, parse_query(raw), want)
+    assert match_expression(parse_query("show merc")) == "show merc*"
+    assert match_expression(parse_query('"show mercy" people'), "title") == '"show mercy" title:show title:mercy title:people*'
+    queries = list(hand_queries) + ["charity", "rahma", "رحمة", "الصلاة", "kind parents", "Allah"]
+    vectors["searchQuery"] = [{"in": q, "out": parse_query(q), "match": match_expression(parse_query(q)),
+                               "matchTitle": match_expression(parse_query(q), "title")} for q in queries]
+    titles = [h["en"]["title"] for h in data[:40]] + [h["ar"]["title"] for h in data[:40]]
+    hl = []
+    for q in ["mercy", "allah", "the prophet", "رحمه", "الله", "صلي", "char"]:
+        pq = parse_query(q)
+        for t in titles:
+            r = highlight(t, pq)
+            if r:
+                hl.append({"text": t, "query": q, "ranges": r})
+                if sum(1 for v in hl if v["query"] == q) >= 3:
+                    break
+    hl.append({"text": "ﷺ said", "query": "صلي", "ranges": [[0, 1]]})
+    assert highlight("ﷺ said", parse_query("صلي")) == [[0, 1]]
+    assert highlight("The Prophet’s mercy", parse_query("prophet")) == [[4, 11]]
+    vectors["highlight"] = hl
+    vectors["rankOrder"] = [{"ranks": {"10": 1, "20": 0, "30": 1, "40": 0, "50": 4}, "dailyPosition": {"30": 2, "10": 5, "40": 9},
+                             "out": rank_order({10: 1, 20: 0, 30: 1, 40: 0, 50: 4}, {30: 2, 10: 5, 40: 9})}]
+    assert vectors["rankOrder"][0]["out"] == [40, 20, 30, 10, 50]
     rng = SplitMix64(20270101)
     vectors["splitmix64"] = [{"seed": 20270101, "first": [str(rng.next()) for _ in range(5)]}]
     os.makedirs(os.path.join(APP, "tests", "vectors"), exist_ok=True)
