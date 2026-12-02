@@ -6,18 +6,16 @@ For the next agent (Codex) taking over from Claude on 1 December 2026. Read this
 
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding. 58 tests pass (33 in `HadithCore`, 25 app tests).
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
-- **TestFlight**: version 1.0.0, build 1, uploaded 1 December 2026 from the `hadith-app/m6-languages` branch. The owner adds testers in App Store Connect › TestFlight.
+- **TestFlight**: version 1.0.0, build 1, uploaded 1 December 2026 from what is now the `hadith-app` branch. The owner adds testers in App Store Connect › TestFlight.
 - **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Not set yet: privacy policy, support and marketing URLs (pages don't exist), screenshots, age rating, price, content rights, review notes, copyright.
 - **Not started**: milestone 7 (Android), milestone 8 (release prep).
 - **Owner has tested on an iPhone 13 mini** up to milestone 5 and liked it; milestone 6 not yet confirmed on the phone.
 
 ## Git
 
-All work is on a chain of branches, each on top of the previous one, **pushed to `origin` (GitHub) on 1 December 2026**, each tracking its remote. **`main` is untouched; no pull requests are open.** The repository belongs to the wider MyDailyReminder team (`AhmedAlRawi0/MyDailyReminder`); only change `mydailyhadith-app/` without asking.
+All work is on one branch, **`hadith-app`** (pushed to `origin`, `AhmedAlRawi0/MyDailyReminder`, and tracking it). It holds every milestone so far as separate commits on top of `main`; the earlier per-milestone branches were folded into it and deleted on 1 December 2026 at the owner's request. **`main` is untouched; no pull requests are open.** The repository belongs to the wider MyDailyReminder team; only change `mydailyhadith-app/` without asking.
 
-```
-main ─ hadith-app/spec ─ m1-data ─ m2-ios ─ m3-widgets ─ m4-search ─ m5-saved ─ m6-languages (current)
-```
+For new work, start a short-lived branch off `hadith-app` per milestone (for example `hadith-app-m7-android`; not `hadith-app/…`, which Git cannot create next to a branch named `hadith-app`), and merge it back into `hadith-app` when the owner has checked it.
 
 Commit only when the owner asks; end commit messages with the attribution line the harness gives you. Ask before pushing or opening pull requests. Before any push, scan the commits for credentials (none of `.env`, `.secrets/`, key or issuer ids may appear).
 
