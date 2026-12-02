@@ -7,18 +7,19 @@ For the next agent (Codex) taking over from Claude on 1 December 2026. Read this
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding. 58 tests pass (33 in `HadithCore`, 25 app tests).
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
 - **TestFlight**: version 1.0.0, build 1, uploaded 1 December 2026 from the `hadith-app/m6-languages` branch. The owner adds testers in App Store Connect › TestFlight.
+- **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Not set yet: privacy policy, support and marketing URLs (pages don't exist), screenshots, age rating, price, content rights, review notes, copyright.
 - **Not started**: milestone 7 (Android), milestone 8 (release prep).
 - **Owner has tested on an iPhone 13 mini** up to milestone 5 and liked it; milestone 6 not yet confirmed on the phone.
 
 ## Git
 
-All work is on a chain of local branches, each on top of the previous one. **Nothing is pushed and `main` is untouched.** The repository belongs to the wider MyDailyReminder team (`AhmedAlRawi0/MyDailyReminder`); only change `mydailyhadith-app/` without asking.
+All work is on a chain of branches, each on top of the previous one, **pushed to `origin` (GitHub) on 1 December 2026**, each tracking its remote. **`main` is untouched; no pull requests are open.** The repository belongs to the wider MyDailyReminder team (`AhmedAlRawi0/MyDailyReminder`); only change `mydailyhadith-app/` without asking.
 
 ```
 main ─ hadith-app/spec ─ m1-data ─ m2-ios ─ m3-widgets ─ m4-search ─ m5-saved ─ m6-languages (current)
 ```
 
-Commit only when the owner asks; end commit messages with the attribution line the harness gives you. Ask before pushing or opening pull requests.
+Commit only when the owner asks; end commit messages with the attribution line the harness gives you. Ask before pushing or opening pull requests. Before any push, scan the commits for credentials (none of `.env`, `.secrets/`, key or issuer ids may appear).
 
 ## Build, test, ship
 
@@ -101,7 +102,7 @@ Design system artifact (private to the owner): https://claude.ai/artifact/NxJSZu
    - Glance widget: Android widget sizes differ from iOS; decide its content width and add an Android `WidgetLayout` (and pools) through `tools/build-db`, measured the same way; keep "never cut".
    - Strings: generate `strings.xml` (en, fr, ar) from `Shared/Localizable.xcstrings`, as Yourline's `android/strings/generate.py` does; fail on missing translations.
    - Use the emulator rules in `CLAUDE.md` (a dedicated `MyDailyHadith_Pixel`, free console port).
-3. **Milestone 8: release prep**: screenshots in three languages (iPhone 6.9-inch, Play phone), upload listing text from `fastlane/` via the REST API, privacy answers, review notes (`docs/STORE-SETUP.md` A8), Play internal test then closed test (12 testers, 14 days).
+3. **Milestone 8: release prep**: screenshots in three languages (iPhone 6.9-inch, Play phone), listing text is already uploaded (re-run `scripts/store/asc_metadata.swift` after editing `fastlane/metadata/`), URLs once the pages exist, privacy answers, review notes (`docs/STORE-SETUP.md` A8), Play internal test then closed test (12 testers, 14 days).
 
 ## Waiting on the owner
 

@@ -35,6 +35,7 @@ The owner's Mac runs other projects and agents at the same time.
 | Update the source data (owner-approved only) | `python3 scripts/data/fetch.py`, review its summary, then build the data |
 | Regenerate shared test vectors | `python3 scripts/vectors/generate_core.py` (after building the data) |
 | Core tests | `cd HadithCore && swift test` |
+| App Store listing text | `swift scripts/store/asc_metadata.swift` (plan), then `--apply` |
 | Generate tokens | `python3 scripts/design/generate.py` |
 | Pull new interface strings into the catalog (after a simulator build) | `scripts/i18n/sync.sh`, then translate the keys it lists |
 | Run in another language (simulator) | `... launch ... -AppleLanguages "(ar)" -AppleLocale ar_SA` (or `(fr)`, `fr_FR`); `-MDHOnboarding NO` skips the welcome |
