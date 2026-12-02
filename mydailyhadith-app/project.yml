@@ -1,0 +1,105 @@
+name: MyDailyHadith
+
+options:
+  developmentLanguage: en
+  bundleIdPrefix: com.buildnest
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEVELOPMENT_TEAM: AU8UT6NCV4
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+
+packages:
+  HadithCore:
+    path: HadithCore
+
+targets:
+  App:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "**/README.md"
+      - Shared
+      - path: data/build/hadith.sqlite
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: HadithCore
+    preBuildScripts:
+      - name: Build and verify hadith data
+        basedOnDependencyAnalysis: false
+        script: |
+          # A clean environment: Xcode's iOS SDK variables must not reach the macOS data tools.
+          env -i HOME="$HOME" PATH="/usr/bin:/bin:/usr/sbin:/sbin" /bin/sh "$PROJECT_DIR/scripts/data/build.sh"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.buildnest.mydailyhadith
+        PRODUCT_NAME: MyDailyHadith
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: lapis
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: MyDailyHadith
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [en, fr, ar]
+        UIAppFonts:
+          - Amiri-Regular.ttf
+          - Amiri-Bold.ttf
+          - Literata-12pt-Regular.ttf
+          - Literata-12pt-Medium.ttf
+          - ReadexPro-Regular.ttf
+          - ReadexPro-Medium.ttf
+          - ReadexPro-SemiBold.ttf
+        UILaunchScreen:
+          UIColorName: paper
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+
+  AppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - AppTests
+    dependencies:
+      - target: App
+      - package: HadithCore
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        # The App target's product is MyDailyHadith.app, not App.app.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MyDailyHadith.app/MyDailyHadith
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+        AppTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AppTests
+        - package: HadithCore/HadithCoreTests
+    archive:
+      config: Release

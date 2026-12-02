@@ -20,7 +20,7 @@ public struct SourceHadith: Codable, Sendable {
 }
 
 /// One language's fields. `link` is absent for Arabic, which the exports do not link.
-public struct HadithFields: Codable, Sendable {
+public struct HadithFields: Codable, Sendable, Equatable {
     public let title: String
     public let hadithText: String
     public let explanation: String
@@ -28,6 +28,17 @@ public struct HadithFields: Codable, Sendable {
     public let grade: String
     public let takhrij: String
     public let link: String?
+
+    public init(title: String, hadithText: String, explanation: String, benefits: String,
+                grade: String, takhrij: String, link: String?) {
+        self.title = title
+        self.hadithText = hadithText
+        self.explanation = explanation
+        self.benefits = benefits
+        self.grade = grade
+        self.takhrij = takhrij
+        self.link = link
+    }
 
     enum CodingKeys: String, CodingKey {
         case title, explanation, benefits, grade, takhrij, link

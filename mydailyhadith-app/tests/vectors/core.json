@@ -644,6 +644,414 @@
    ]
   }
  ],
+ "unwrapped": [
+  {
+   "in": "[Authentic hadith]",
+   "out": "Authentic hadith"
+  },
+  {
+   "in": "Authentic hadith",
+   "out": "Authentic hadith"
+  },
+  {
+   "in": "[a] and [b]",
+   "out": "[a] and [b]"
+  },
+  {
+   "in": "[[x]]",
+   "out": "[x]"
+  },
+  {
+   "in": "[x",
+   "out": "[x"
+  },
+  {
+   "in": "x]",
+   "out": "x]"
+  },
+  {
+   "in": "[]",
+   "out": ""
+  },
+  {
+   "in": "[",
+   "out": "["
+  },
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "[a]b]",
+   "out": "[a]b]"
+  },
+  {
+   "in": "Authentic for being narrated by another companion",
+   "out": "Authentic for being narrated by another companion"
+  },
+  {
+   "in": "Authentic hadith",
+   "out": "Authentic hadith"
+  },
+  {
+   "in": "Authentique.",
+   "out": "Authentique."
+  },
+  {
+   "in": "Bon.",
+   "out": "Bon."
+  },
+  {
+   "in": "Good hadith",
+   "out": "Good hadith"
+  },
+  {
+   "in": "Its chain of narrators is Sahih/Authentic.",
+   "out": "Its chain of narrators is Sahih/Authentic."
+  },
+  {
+   "in": "[Al-Albaani reported from Ibn Taymiyyah that it is Sahih/Authentic, but he left no comment on it]",
+   "out": "Al-Albaani reported from Ibn Taymiyyah that it is Sahih/Authentic, but he left no comment on it"
+  },
+  {
+   "in": "[Al-Albânî rapporte son authenticité d'Ibn Taymiyyah, et n'y a ajouté aucun commentaire]",
+   "out": "Al-Albânî rapporte son authenticité d'Ibn Taymiyyah, et n'y a ajouté aucun commentaire"
+  },
+  {
+   "in": "[An-Nawawi said: It is a Hasan (sound) Hadīth]",
+   "out": "An-Nawawi said: It is a Hasan (sound) Hadīth"
+  },
+  {
+   "in": "[An-Nawawi said: This is an authentic Hadīth]",
+   "out": "An-Nawawi said: This is an authentic Hadīth"
+  },
+  {
+   "in": "[An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith authentique. \"]",
+   "out": "An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith authentique. \""
+  },
+  {
+   "in": "[An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith bon. \"]",
+   "out": "An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith bon. \""
+  },
+  {
+   "in": "Narrated by Abu Daoud",
+   "out": "Narrated by Abu Daoud"
+  },
+  {
+   "in": "Narrated by At-Termedhy",
+   "out": "Narrated by At-Termedhy"
+  },
+  {
+   "in": "Narrated by Bukhari",
+   "out": "Narrated by Bukhari"
+  },
+  {
+   "in": "Narrated by Bukhari & Muslim",
+   "out": "Narrated by Bukhari & Muslim"
+  },
+  {
+   "in": "Narrated by Ibn Hebban",
+   "out": "Narrated by Ibn Hebban"
+  },
+  {
+   "in": "Narrated by Ibn Majah",
+   "out": "Narrated by Ibn Majah"
+  }
+ ],
+ "isLongGrade": [
+  {
+   "in": "Authentic for being narrated by another companion",
+   "out": true
+  },
+  {
+   "in": "Its chain of narrators is Sahih/Authentic.",
+   "out": true
+  },
+  {
+   "in": "[Al-Albaani reported from Ibn Taymiyyah that it is Sahih/Authentic, but he left no comment on it]",
+   "out": true
+  },
+  {
+   "in": "[Al-Albânî rapporte son authenticité d'Ibn Taymiyyah, et n'y a ajouté aucun commentaire]",
+   "out": true
+  },
+  {
+   "in": "[An-Nawawi said: It is a Hasan (sound) Hadīth]",
+   "out": true
+  },
+  {
+   "in": "[An-Nawawi said: This is an authentic Hadīth]",
+   "out": true
+  },
+  {
+   "in": "[An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith authentique. \"]",
+   "out": true
+  },
+  {
+   "in": "[An-Nawawî (qu'Allah lui fasse miséricorde) a dit : \" Hadith bon. \"]",
+   "out": true
+  },
+  {
+   "in": "Authentic hadith",
+   "out": false
+  },
+  {
+   "in": "Authentique.",
+   "out": false
+  },
+  {
+   "in": "Bon.",
+   "out": false
+  },
+  {
+   "in": "Good hadith",
+   "out": false
+  },
+  {
+   "in": "[At-Tirmidhî a dit : \" Hadith bon. \"]",
+   "out": false
+  },
+  {
+   "in": "[Authentic by Another chain of narrators]",
+   "out": false
+  },
+  {
+   "in": "[Authentic hadith]",
+   "out": false
+  },
+  {
+   "in": "[Authentic]",
+   "out": false
+  }
+ ],
+ "benefitLines": [
+  {
+   "in": "The washing of a deceased Muslim is obligatory, and it is a communal duty.\nA woman is only to be washed by women, and a man only by men—except in the cases of a wife with her husband and a female slave with her master, for each of them may wash the other.\nThe washing should be done three times; if that is not sufficient, then five times; and if still not sufficient, more may be added as needed, according to what is beneficial and necessary. Afterward, if any impurities come out of the body, the place from which the filth exits should be sealed.\nThe one performing the washing should make the number of washings odd—three, five, or seven.\nAs-Sindi said: This Hadīth indicates that there is no fixed number of washings for the deceased; rather, what is required is cleanliness, but the odd number should be observed.\nLote leaves should be used with the water, because they cleanse and firm up the body of the deceased.\nThe deceased should be perfumed during the final washing, so that the scent is not washed away by water. The perfume should be camphor, because—in addition to its pleasant fragrance—it firms up the body and helps prevent it from decaying quickly.\nThe washing should begin with the honored parts of the body, namely, the right sides and the body parts required in ablution.\nIt is recommended to comb the hair of a deceased woman, braid it into three plaits, and place them behind her.\nIt is permissible to cooperate in washing the deceased, but none should be present except those who are needed.\nSeeking blessings through the belongings of the Prophet (ﷺ), such as his clothing, is permissible—but this is something unique to him and does not extend to other scholars or righteous people, because such matters are based on religious texts. The Companions never practiced this with anyone other than him, for doing so with others would lead to Shirk (polytheism) and be a source of trial for the one whom people seek blessing through.\nIt is permissible to delegate a trustworthy person to carry out a task he has been entrusted with, provided he is qualified for such delegation.",
+   "out": [
+    "The washing of a deceased Muslim is obligatory, and it is a communal duty.",
+    "A woman is only to be washed by women, and a man only by men—except in the cases of a wife with her husband and a female slave with her master, for each of them may wash the other.",
+    "The washing should be done three times; if that is not sufficient, then five times; and if still not sufficient, more may be added as needed, according to what is beneficial and necessary. Afterward, if any impurities come out of the body, the place from which the filth exits should be sealed.",
+    "The one performing the washing should make the number of washings odd—three, five, or seven.",
+    "As-Sindi said: This Hadīth indicates that there is no fixed number of washings for the deceased; rather, what is required is cleanliness, but the odd number should be observed.",
+    "Lote leaves should be used with the water, because they cleanse and firm up the body of the deceased.",
+    "The deceased should be perfumed during the final washing, so that the scent is not washed away by water. The perfume should be camphor, because—in addition to its pleasant fragrance—it firms up the body and helps prevent it from decaying quickly.",
+    "The washing should begin with the honored parts of the body, namely, the right sides and the body parts required in ablution.",
+    "It is recommended to comb the hair of a deceased woman, braid it into three plaits, and place them behind her.",
+    "It is permissible to cooperate in washing the deceased, but none should be present except those who are needed.",
+    "Seeking blessings through the belongings of the Prophet (ﷺ), such as his clothing, is permissible—but this is something unique to him and does not extend to other scholars or righteous people, because such matters are based on religious texts. The Companions never practiced this with anyone other than him, for doing so with others would lead to Shirk (polytheism) and be a source of trial for the one whom people seek blessing through.",
+    "It is permissible to delegate a trustworthy person to carry out a task he has been entrusted with, provided he is qualified for such delegation."
+   ]
+  },
+  {
+   "in": "Merit of performing ‘Umrah during the month of Ramadan.\n‘Umrah in Ramadan is equivalent to Hajj in terms of reward, not in discharging the obligation of Hajj.\nThe reward of deeds increases according to the increase in the excellence of the times in which they are performed. This applies to the deeds performed in Ramadan.",
+   "out": [
+    "Merit of performing ‘Umrah during the month of Ramadan.",
+    "‘Umrah in Ramadan is equivalent to Hajj in terms of reward, not in discharging the obligation of Hajj.",
+    "The reward of deeds increases according to the increase in the excellence of the times in which they are performed. This applies to the deeds performed in Ramadan."
+   ]
+  },
+  {
+   "in": "Although sinning is always prohibited, its prohibition becomes more emphatic during Hajj with respect to its rituals.\nEvery human being is born free from faults and sins; so, he is not responsible for the sins of others.",
+   "out": [
+    "Although sinning is always prohibited, its prohibition becomes more emphatic during Hajj with respect to its rituals.",
+    "Every human being is born free from faults and sins; so, he is not responsible for the sins of others."
+   ]
+  },
+  {
+   "in": "وجوب غسل الميت المسلم، وأنه فرض كفاية.\nالمرأة لا يغسلها إلا النساء، والرجل لا يغسله إلا الرجال، إلا ما استثنى من المرأة مع زوجها، والأمَة مع سيدها، فلكل منهما غسل صاحبه.\nيكون الغسل بثلاث غسلات، فإن لم يكفِ، فخمس، فإن لم يكفِ، زِيدَ على ذلك، بحسب المصلحة والحاجة، وبعد ذلك إن كان ثَمَّ شيء من النجاسات خرج من الجسد، سُدَّ المحل الذي يخرج منه الأذى.\nيقطع الغاسل غسلاته على وتر، ثلاثٍ، أو خمسٍ، أو سبعٍ.\nقال السندي: يدل الحديث على أنه لا تحديد في غسل الميت بل المطلوب التنظيف لكن لا بد من مراعاة الإيتار.\nيكون مع الماء سِدر؛ لأنه يُنَقي، ويُصلب جسد الميت.\nيُطَيَّبَ الميت مع آخر غسلاته، لئلا يذهب الماءُ، ويكون الطيب من كافور، لأنه -مع طيب رائحته- يشد الجسد، فلا يسرع إليه الفساد.\nالبداءة بغسل الأعضاء الشريفة، وهي: الميامن، وأعضاء الوضوء.\nاستحباب تسريح شعر الميتة وضفره ثلاث ضفائر، وجعله خلف الميتة.\nجواز التعاون في غسل الميت لكن لا يحضر إلا من يحتاج إليه.\nالتبرك بآثار النبي صلى الله عليه وسلم كملابسه، وهذا شيء خاصٌّ به، فلا يتعدَّاه إلى غيره من العلماء والصالحين؛ لأن هذه الأشياء توقيفية، والصحابة لم يعملوها مع غيره قط؛ ولأنه مع غيره وسيلة للشرك وفتنة لمن تُبرك به.\nجواز تفويض الشخص الأمين في العمل بما أؤتمن عليه إذا كان أهلًا للتفويض.",
+   "out": [
+    "وجوب غسل الميت المسلم، وأنه فرض كفاية.",
+    "المرأة لا يغسلها إلا النساء، والرجل لا يغسله إلا الرجال، إلا ما استثنى من المرأة مع زوجها، والأمَة مع سيدها، فلكل منهما غسل صاحبه.",
+    "يكون الغسل بثلاث غسلات، فإن لم يكفِ، فخمس، فإن لم يكفِ، زِيدَ على ذلك، بحسب المصلحة والحاجة، وبعد ذلك إن كان ثَمَّ شيء من النجاسات خرج من الجسد، سُدَّ المحل الذي يخرج منه الأذى.",
+    "يقطع الغاسل غسلاته على وتر، ثلاثٍ، أو خمسٍ، أو سبعٍ.",
+    "قال السندي: يدل الحديث على أنه لا تحديد في غسل الميت بل المطلوب التنظيف لكن لا بد من مراعاة الإيتار.",
+    "يكون مع الماء سِدر؛ لأنه يُنَقي، ويُصلب جسد الميت.",
+    "يُطَيَّبَ الميت مع آخر غسلاته، لئلا يذهب الماءُ، ويكون الطيب من كافور، لأنه -مع طيب رائحته- يشد الجسد، فلا يسرع إليه الفساد.",
+    "البداءة بغسل الأعضاء الشريفة، وهي: الميامن، وأعضاء الوضوء.",
+    "استحباب تسريح شعر الميتة وضفره ثلاث ضفائر، وجعله خلف الميتة.",
+    "جواز التعاون في غسل الميت لكن لا يحضر إلا من يحتاج إليه.",
+    "التبرك بآثار النبي صلى الله عليه وسلم كملابسه، وهذا شيء خاصٌّ به، فلا يتعدَّاه إلى غيره من العلماء والصالحين؛ لأن هذه الأشياء توقيفية، والصحابة لم يعملوها مع غيره قط؛ ولأنه مع غيره وسيلة للشرك وفتنة لمن تُبرك به.",
+    "جواز تفويض الشخص الأمين في العمل بما أؤتمن عليه إذا كان أهلًا للتفويض."
+   ]
+  },
+  {
+   "in": "جواز حجِّ الصبي قبل البلوغ؛ ليتعود على الطاعة ويَألَفَهَا.\nتَدْرِيبُ الأبناء على أداء العبادات.\nكِتَابةُ الأجر للصبي والولي على أداء الحج وإن كان تطوعًا.",
+   "out": [
+    "جواز حجِّ الصبي قبل البلوغ؛ ليتعود على الطاعة ويَألَفَهَا.",
+    "تَدْرِيبُ الأبناء على أداء العبادات.",
+    "كِتَابةُ الأجر للصبي والولي على أداء الحج وإن كان تطوعًا."
+   ]
+  },
+  {
+   "in": "تَوَاضُعُ النبيِّ -عليه الصلاة والسلام- وتقلله من الدنيا وزهده فيها.\nهدي النبي -عليه الصلاة والسلام- في أداء العبادات، ومن ذلك الحج.\nجَوَازُ الرُّكُوب في الحج.",
+   "out": [
+    "تَوَاضُعُ النبيِّ -عليه الصلاة والسلام- وتقلله من الدنيا وزهده فيها.",
+    "هدي النبي -عليه الصلاة والسلام- في أداء العبادات، ومن ذلك الحج.",
+    "جَوَازُ الرُّكُوب في الحج."
+   ]
+  },
+  {
+   "in": "",
+   "out": []
+  },
+  {
+   "in": "\n\n",
+   "out": []
+  },
+  {
+   "in": "a\n\nb\n",
+   "out": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "in": "  \nc",
+   "out": [
+    "c"
+   ]
+  },
+  {
+   "in": "a\r\nb",
+   "out": [
+    "a\r",
+    "b"
+   ]
+  }
+ ],
+ "hasContent": [
+  {
+   "in": "",
+   "out": false
+  },
+  {
+   "in": " ",
+   "out": false
+  },
+  {
+   "in": " \n\t",
+   "out": false
+  },
+  {
+   "in": "x",
+   "out": true
+  },
+  {
+   "in": " x ",
+   "out": true
+  }
+ ],
+ "dailyPick": {
+  "order": [
+   4709,
+   5384,
+   5488,
+   6163,
+   5905,
+   3728,
+   3602,
+   5351,
+   8895,
+   3367,
+   58120,
+   5840,
+   3345,
+   3718,
+   65054,
+   65821,
+   66537,
+   3383,
+   6177,
+   5807,
+   3502,
+   3492,
+   6047,
+   8344,
+   3552,
+   6005,
+   3466,
+   5458,
+   4706,
+   3350,
+   3474,
+   65114,
+   66515,
+   65124,
+   58261,
+   5219,
+   5374,
+   3703,
+   8896,
+   8898
+  ],
+  "available": [
+   3350,
+   3466,
+   3474,
+   3492,
+   3502,
+   3728,
+   4706,
+   4709,
+   5219,
+   5351,
+   5374,
+   5384,
+   5458,
+   5807,
+   5905,
+   6005,
+   6047,
+   6163,
+   6177,
+   8895,
+   8896,
+   8898,
+   58120,
+   58261,
+   65054,
+   65124,
+   66515,
+   66537
+  ],
+  "cases": [
+   {
+    "day": 0,
+    "all": 4709,
+    "available": 4709
+   },
+   {
+    "day": 1,
+    "all": 5384,
+    "available": 5384
+   },
+   {
+    "day": 39,
+    "all": 8898,
+    "available": 5807
+   },
+   {
+    "day": 40,
+    "all": 4709,
+    "available": 3502
+   },
+   {
+    "day": -1,
+    "all": 8898,
+    "available": 8898
+   },
+   {
+    "day": 1000,
+    "all": 4709,
+    "available": 3474
+   },
+   {
+    "day": -9863,
+    "all": 3383,
+    "available": 66515
+   }
+  ]
+ },
  "splitmix64": [
   {
    "seed": 20270101,

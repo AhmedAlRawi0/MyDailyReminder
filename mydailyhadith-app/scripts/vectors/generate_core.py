@@ -147,6 +147,42 @@ def collections(takhrij_ar):
     return [c for c in ORDER if c in found]
 
 
+# ---------- reference: display rules (SPEC 3.1, DESIGN.md SourceLine) ----------
+BLANK = {" ", "\t", "\n", "\r", " "}
+
+
+def unwrapped(field):
+    if len(field) < 2 or field[0] != "[" or field[-1] != "]":
+        return field
+    depth = 0
+    for ch in field[1:-1]:
+        if ch == "[":
+            depth += 1
+        if ch == "]":
+            depth -= 1
+            if depth < 0:
+                return field
+    return field[1:-1] if depth == 0 else field
+
+
+def is_long_grade(grade):
+    shown = unwrapped(grade)
+    return "\n" in shown or len(shown) > 40  # len counts code points, like unicodeScalars.count
+
+
+def has_content(field):
+    return not all(ch in BLANK for ch in field)
+
+
+def benefit_lines(benefits):
+    return [line for line in benefits.split("\n") if line and has_content(line)]
+
+
+def daily_pick(order, available, day):
+    kept = [i for i in order if i in available]
+    return kept[day % len(kept)] if kept else None
+
+
 def main():
     for given, want in HAND:
         got = normalize(given)
@@ -177,6 +213,26 @@ def main():
         ],
         "collections": [{"takhrij_ar": t, "out": collections(t)} for t in picks]
                        + [{"takhrij_ar": "رواه البخاري من حديث أنس بن مالك", "out": ["bukhari"]}],
+    }
+    # Display rules: hand cases plus real grade, takhrij and benefits fields, copied by script.
+    grades = sorted({h[l]["grade"] for h in data for l in ("ar", "en") } | {h["fr"]["grade"] for h in data if h["fr"]})
+    takhrijs = sorted({h["en"]["takhrij"] for h in data})
+    hand_unwrap = ["[Authentic hadith]", "Authentic hadith", "[a] and [b]", "[[x]]", "[x", "x]", "[]", "[", "", "[a]b]"]
+    vectors["unwrapped"] = [{"in": s, "out": unwrapped(s)} for s in hand_unwrap + grades[:12] + takhrijs[:6]]
+    assert unwrapped("[a] and [b]") == "[a] and [b]" and unwrapped("[[x]]") == "[x]" and unwrapped("[]") == ""
+    vectors["isLongGrade"] = [{"in": g, "out": is_long_grade(g)} for g in grades if is_long_grade(g)][:8] \
+        + [{"in": g, "out": is_long_grade(g)} for g in grades if not is_long_grade(g)][:8]
+    benefits = [h["en"]["benefits"] for h in data if h["en"]["benefits"]][:3] + [h["ar"]["benefits"] for h in data][:3]
+    vectors["benefitLines"] = [{"in": b, "out": benefit_lines(b)} for b in benefits] \
+        + [{"in": s, "out": benefit_lines(s)} for s in ["", "\n\n", "a\n\nb\n", "  \nc", "a\r\nb"]]
+    vectors["hasContent"] = [{"in": s, "out": has_content(s)} for s in ["", " ", " \n\t", "x", " x "]]
+    fr_ids = {h["id"] for h in data if h["fr"]}
+    order = json.load(open(os.path.join(APP, "data", "daily-order.json")))["order"][:40]
+    vectors["dailyPick"] = {
+        "order": order,
+        "available": sorted(i for i in order if i in fr_ids),
+        "cases": [{"day": d, "all": daily_pick(order, set(order), d), "available": daily_pick(order, fr_ids, d)}
+                  for d in [0, 1, 39, 40, -1, 1000, -9863]],
     }
     rng = SplitMix64(20270101)
     vectors["splitmix64"] = [{"seed": 20270101, "first": [str(rng.next()) for _ in range(5)]}]
