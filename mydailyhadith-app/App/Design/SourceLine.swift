@@ -48,3 +48,19 @@ struct SourceLine: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+/// Where the source has no French translation, the English one is shown under this note (SPEC 5.9).
+struct TranslationFallbackNote: View {
+    var compact = false
+
+    var body: some View {
+        if compact {
+            Text("English translation").mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+        } else {
+            VStack(alignment: .leading, spacing: MDHSpacing.space1) {
+                Text("English translation").mdhText(.label).foregroundStyle(MDHColor.inkMuted)
+                Text("The source has no French translation of this hadith yet.").mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+            }
+        }
+    }
+}

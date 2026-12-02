@@ -13,9 +13,16 @@ enum AppGroup {
     static var settingsStore: SettingsStore { SettingsStore(directory: directory) }
 }
 
-/// The interface language. English until milestone 6, which follows the app's language.
+/// The interface language (SPEC 5.9): the app's own language, as iOS resolves it from the
+/// per-app language in the Settings app or the phone's languages. Anything else falls back to English.
 enum InterfaceLanguage {
-    static var current: ContentLanguage { .en }
+    static var current: ContentLanguage {
+        switch Bundle.main.preferredLocalizations.first.map({ String($0.prefix(2)) }) {
+        case "ar": .ar
+        case "fr": .fr
+        default: .en
+        }
+    }
 }
 
 /// Links into the app: the widget and notifications open the reader on a hadith.

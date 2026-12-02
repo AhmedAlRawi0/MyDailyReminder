@@ -98,6 +98,15 @@ final class AppModel {
         return scale
     }
 
+    // MARK: About
+
+    func sourceMeta(_ key: String) -> String? { database?.meta(key) }
+
+    var appVersion: String {
+        let info = Bundle.main.infoDictionary ?? [:]
+        return "\(info["CFBundleShortVersionString"] as? String ?? "?") (\(info["CFBundleVersion"] as? String ?? "?"))"
+    }
+
     // MARK: Topics
 
     /// HadeethEnc's topic tree, loaded once.

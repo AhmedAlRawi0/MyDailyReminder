@@ -7,6 +7,8 @@ struct RootView: View {
     @State private var todayPath: [AppRoute] = []
     @State private var searchPath: [AppRoute] = []
     @State private var savedPath: [AppRoute] = []
+    /// Debug screenshots only: set when Start is tapped, so a forced onboarding can still close.
+    @State private var startedThisRun = false
 
     var body: some View {
         Group {
@@ -19,7 +21,26 @@ struct RootView: View {
             #endif
         }
         .tint(MDHColor.lapis)
+        .preferredColorScheme(colorScheme)
         .modifier(RootLifecycle(tab: $tab, todayPath: $todayPath))
+    }
+
+    private var colorScheme: ColorScheme? {
+        switch model.settings.appearance {
+        case .system: nil
+        case .day: .light
+        case .night: .dark
+        }
+    }
+
+    private var showsOnboarding: Bool {
+        #if DEBUG
+        // Screenshots: `-MDHOnboarding YES` shows it until Start is tapped; `-MDHOnboarding NO` skips it.
+        if UserDefaults.standard.object(forKey: "MDHOnboarding") != nil {
+            return UserDefaults.standard.bool(forKey: "MDHOnboarding") && !startedThisRun
+        }
+        #endif
+        return !model.settings.onboardingCompleted
     }
 
     @ViewBuilder private var content: some View {
@@ -46,7 +67,13 @@ struct RootView: View {
                     }
                     .tabItem { Label("Saved", systemImage: "bookmark") }
                     .tag(AppTab.saved)
+
+                    NavigationStack { SettingsView() }
+                        .tabItem { Label("Settings", systemImage: "gearshape") }
+                        .tag(AppTab.settings)
                 }
+                .fullScreenCover(isPresented: Binding(get: { showsOnboarding }, set: { _ in })) { OnboardingView() }
+                .onChange(of: model.settings.onboardingCompleted) { _, done in if done { startedThisRun = true } }
                 .overlay(alignment: .top) { Toast() }
                 #if DEBUG
                 // Debug builds only, for screenshots: `-MDHOpenHadith <id>` opens the reader on a hadith;
@@ -66,6 +93,7 @@ struct RootView: View {
                         }
                     }
                     if d.string(forKey: "MDHTab") == "saved" { tab = .saved }
+                    if d.string(forKey: "MDHTab") == "settings" { tab = .settings }
                     // `-MDHRenderShare <id>` writes that hadith's share image to Documents/share-<id>.png.
                     let share = d.integer(forKey: "MDHRenderShare")
                     if share > 0, let r = model.hadith(share), let scale = model.shareImageScale(for: r),
@@ -115,7 +143,7 @@ private struct RootLifecycle: ViewModifier {
     }
 }
 
-enum AppTab: Hashable { case today, search, saved }
+enum AppTab: Hashable { case today, search, saved, settings }
 
 /// Where a navigation stack can go: the reader, or a HadeethEnc topic.
 enum AppRoute: Hashable {

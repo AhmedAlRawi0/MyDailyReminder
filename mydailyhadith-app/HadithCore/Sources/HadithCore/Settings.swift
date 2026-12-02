@@ -10,16 +10,27 @@ public struct Settings: Codable, Equatable, Sendable {
     public var reminderEnabled: Bool
     /// Minutes after local midnight; 07:00 by default.
     public var reminderMinutes: Int
+    /// System, Day or Night (SPEC 5.8).
+    public var appearance: Appearance
+    /// The one-screen onboarding has been seen (SPEC 5.8).
+    public var onboardingCompleted: Bool
+
+    public enum Appearance: String, Codable, Sendable, CaseIterable {
+        case system, day, night
+    }
 
     public static let textScaleRange: ClosedRange<Double> = 0.8...2.0
     public static let textScaleStep = 0.1
-    public static let `default` = Settings(textScale: 1.0, showArabic: true, reminderEnabled: false, reminderMinutes: 7 * 60)
+    public static let `default` = Settings(textScale: 1.0, showArabic: true)
 
-    public init(textScale: Double, showArabic: Bool, reminderEnabled: Bool = false, reminderMinutes: Int = 7 * 60) {
+    public init(textScale: Double, showArabic: Bool, reminderEnabled: Bool = false, reminderMinutes: Int = 7 * 60,
+                appearance: Appearance = .system, onboardingCompleted: Bool = false) {
         self.textScale = Self.clampedScale(textScale)
         self.showArabic = showArabic
         self.reminderEnabled = reminderEnabled
         self.reminderMinutes = min(max(reminderMinutes, 0), 24 * 60 - 1)
+        self.appearance = appearance
+        self.onboardingCompleted = onboardingCompleted
     }
 
     public init(from decoder: Decoder) throws {
@@ -28,12 +39,15 @@ public struct Settings: Codable, Equatable, Sendable {
         self.init(textScale: (try? c.decode(Double.self, forKey: .textScale)) ?? d.textScale,
                   showArabic: (try? c.decode(Bool.self, forKey: .showArabic)) ?? d.showArabic,
                   reminderEnabled: (try? c.decode(Bool.self, forKey: .reminderEnabled)) ?? d.reminderEnabled,
-                  reminderMinutes: (try? c.decode(Int.self, forKey: .reminderMinutes)) ?? d.reminderMinutes)
+                  reminderMinutes: (try? c.decode(Int.self, forKey: .reminderMinutes)) ?? d.reminderMinutes,
+                  appearance: (try? c.decode(Appearance.self, forKey: .appearance)) ?? d.appearance,
+                  onboardingCompleted: (try? c.decode(Bool.self, forKey: .onboardingCompleted)) ?? d.onboardingCompleted)
     }
 
     /// The same settings with every value clamped to its range.
     public func normalized() -> Settings {
-        Settings(textScale: textScale, showArabic: showArabic, reminderEnabled: reminderEnabled, reminderMinutes: reminderMinutes)
+        Settings(textScale: textScale, showArabic: showArabic, reminderEnabled: reminderEnabled, reminderMinutes: reminderMinutes,
+                 appearance: appearance, onboardingCompleted: onboardingCompleted)
     }
 
     /// Rounds to the step and clamps to the range, so stepping never drifts.

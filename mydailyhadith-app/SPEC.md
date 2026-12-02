@@ -143,16 +143,17 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 
 ### 5.8 Onboarding, Settings and About
 
-- **Until milestone 6**, the reminder is set from a bell on the Today screen; it moves into Settings then.
-- **Onboarding:** one screen: choose the language, see today's hadith, optionally turn on the daily reminder, a pointer to adding the widget. Skippable.
-- **Settings:** language; show Arabic with the translation; hadith text size; appearance (system, Day, Night); daily reminder on/off and time; how to add the widget.
-- **About:** what the app is, the source (HadeethEnc.com, each export's header block and version), the fonts and their licences, the privacy statement, app version and data version.
+- **Onboarding:** one screen, shown until "Start" is tapped: what the app is, today's hadith title, the language (with a link to change it in the Settings app), the daily reminder, and a pointer to adding the widget.
+- **Settings** (a tab): language (shown in its own name, with "Change language" opening the Settings app); show the Arabic (not in the Arabic interface); hadith text size; appearance (System, Day, Night, applied to the whole app); daily reminder on/off and time; how to add the widget; About.
+- **About:** what the app is; the source (HadeethEnc.com, each export's version and date, and its header notice word for word); the MyDailyReminder team with a link to mydailyreminder.ca; the privacy statement; the fonts with their licence texts (and Aref Ruqaa for the icon); the app version.
 
 ### 5.9 Languages
 
 - The interface is translated into English, French and Arabic; Arabic mirrors the layout.
 - **French content gaps:** 538 hadiths have no French translation. In the French interface they still appear in search, topics and Saved, showing the Arabic and the English translation under the heading "Traduction anglaise", with the line "La source ne propose pas encore de traduction française de ce hadith." Today and the widgets in French use only hadiths that have French.
 - **Changing language:** iOS uses the per-app language in the Settings app (the in-app switch opens it); Android 13 and later sets the per-app locale in the app, earlier versions follow the phone.
+- **Dates** are formatted by the phone's locale, so a locale whose calendar is Hijri (for example Arabic, Saudi Arabia) shows the Hijri date. The day boundary for the daily hadith is the local Gregorian date.
+- **Translations** of the interface (French and Arabic, in `Shared/Localizable.xcstrings`) were written without a fluent reviewer and need one before release.
 
 ### 5.10 Privacy
 

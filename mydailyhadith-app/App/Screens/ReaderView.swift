@@ -99,6 +99,7 @@ private struct ReaderPage: View {
                 }
                 if let arabic { ArabicText(arabic.hadithText, style: .hadithAr, scale: scale) }
                 if let translation {
+                    if translation.isFallback { TranslationFallbackNote() }
                     SourceText(translation.fields.hadithText, language: translation.language)
                         .mdhText(.hadith, scale: scale)
                         .foregroundStyle(MDHColor.ink)

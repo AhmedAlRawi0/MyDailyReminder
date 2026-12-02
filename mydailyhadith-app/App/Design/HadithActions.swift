@@ -13,7 +13,7 @@ struct HadithActions: View {
             Button {
                 model.updateSaved { $0.toggle(record.id) }
             } label: {
-                ActionLabel(title: isSaved ? "Saved" : "Save", systemImage: isSaved ? "bookmark.fill" : "bookmark")
+                ActionLabel(title: isSaved ? "Saved.action" : "Save", systemImage: isSaved ? "bookmark.fill" : "bookmark")
             }
             .accessibilityLabel(Text(isSaved ? "Remove from Saved" : "Save"))
 

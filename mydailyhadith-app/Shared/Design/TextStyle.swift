@@ -32,6 +32,7 @@ private struct MDHTextModifier: ViewModifier {
     let scale: CGFloat
     let latinTracking: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     func body(content: Content) -> some View {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
@@ -42,7 +43,8 @@ private struct MDHTextModifier: ViewModifier {
         return content
             .font(.custom(style.fontName, fixedSize: pointSize))
             .lineSpacing(max(0, target - natural))
-            .tracking(latinTracking ? style.trackingEm * pointSize : 0)
+            // No letter spacing on Arabic (DESIGN.md 5): it breaks the joins between letters.
+            .tracking(latinTracking && locale.language.languageCode?.identifier != "ar" ? style.trackingEm * pointSize : 0)
     }
 }
 

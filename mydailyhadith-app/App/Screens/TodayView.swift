@@ -6,27 +6,16 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     /// Days away from today; stepping does not change what the widget shows.
     @State private var offset = 0
-    @State private var showsReminder = false
 
     var body: some View {
         let day = model.dayNumber + offset
         ScrollView {
             VStack(alignment: .leading, spacing: MDHSpacing.space5) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Today")
-                        .mdhText(.display)
-                        .foregroundStyle(MDHColor.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    Button { showsReminder = true } label: {
-                        Label("Daily reminder", systemImage: model.settings.reminderEnabled ? "bell.fill" : "bell")
-                            .labelStyle(.iconOnly)
-                            .font(.title3)
-                            .frame(minWidth: MDHSize.targetMin, minHeight: MDHSize.targetMin)
-                    }
-                    .tint(MDHColor.lapis)
-                }
-                .padding(.top, MDHSpacing.space4)
+                Text("Today")
+                    .mdhText(.display)
+                    .foregroundStyle(MDHColor.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, MDHSpacing.space4)
 
                 if let id = model.dailyPick.hadithID(dayNumber: day), let record = model.hadith(id) {
                     HadithCard(record: record, date: date(for: offset), isToday: offset == 0, route: route(to: id))
@@ -52,10 +41,7 @@ struct TodayView: View {
         }
         .background(MDHColor.paper)
         .toolbar(.hidden, for: .navigationBar)
-        .sheet(isPresented: $showsReminder) { ReminderSheet() }
-        #if DEBUG
-        .onAppear { if UserDefaults.standard.bool(forKey: "MDHShowReminder") { showsReminder = true } }  // screenshots
-        #endif
+
         .onChange(of: model.dayNumber) { offset = 0 }
     }
 

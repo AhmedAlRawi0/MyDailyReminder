@@ -36,6 +36,8 @@ The owner's Mac runs other projects and agents at the same time.
 | Regenerate shared test vectors | `python3 scripts/vectors/generate_core.py` (after building the data) |
 | Core tests | `cd HadithCore && swift test` |
 | Generate tokens | `python3 scripts/design/generate.py` |
+| Pull new interface strings into the catalog (after a simulator build) | `scripts/i18n/sync.sh`, then translate the keys it lists |
+| Run in another language (simulator) | `... launch ... -AppleLanguages "(ar)" -AppleLocale ar_SA` (or `(fr)`, `fr_FR`); `-MDHOnboarding NO` skips the welcome |
 | Redraw the app icon | `swift scripts/design/make_icon.swift` |
 | Widget gallery, worst cases at iPhone SE sizes (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHWidgetGallery YES -MDHGalleryLanguage en` (or `ar`, `fr`) |
 | Open Search with a query, or a topic (debug builds) | `... launch ... -MDHSearch mercy`, `... -MDHOpenTopic 5` |
@@ -53,7 +55,7 @@ These commands are added as each milestone builds them.
 - Swift 6 with strict concurrency, SwiftUI only, built with Xcode 27 and the iOS 27 SDK, iOS 17 minimum. Kotlin with Compose, minimum API 26.
 - Logic goes in `HadithCore` and `android/core`, tested directly. App and widget targets stay thin.
 - The database is opened read-only. User data (Saved, folders, notes, settings) is Codable JSON in the App Group container (Android: app-private files), through core store types, written atomically.
-- Every user-facing string is translatable into English, French and Arabic, with no sentences built from fragments. iOS strings in `Shared/Localizable.xcstrings`; Android strings generated from the same catalog. A missing translation fails the build.
+- Every user-facing string is translatable into English, French and Arabic, with no sentences built from fragments. iOS strings in `Shared/Localizable.xcstrings` (one catalog for the app and the widget); Android strings will be generated from the same catalog. `LocalizationTests` fails on a missing or stale translation. When one English word needs two translations (the Saved tab and the Saved state of the button), give it its own key with an English value (`Saved.action`). Counts use plural variations; Arabic has all six forms.
 - Check every layout in Arabic (`-AppleLanguages "(ar)"` on iOS). Use leading and trailing, and mirrored directional icons.
 - Dynamic Type, Android font scale, VoiceOver and TalkBack labels on every screen and widget from the start.
 - UI uses the design tokens and components in `DESIGN.md`. No raw colours, font sizes or spacing in screens or widgets.
