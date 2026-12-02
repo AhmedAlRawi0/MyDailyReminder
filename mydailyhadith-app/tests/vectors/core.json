@@ -1686,6 +1686,177 @@
    ]
   }
  ],
+ "translationFilter": [
+  {
+   "language": "en",
+   "settings": {},
+   "required": "en",
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": [
+    1751,
+    5439
+   ],
+   "out": [
+    5439,
+    1751
+   ],
+   "hiddenCount": 1
+  },
+  {
+   "language": "en",
+   "settings": {
+    "translatedHadithsOnly": true
+   },
+   "required": "en",
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": [
+    1751,
+    5439
+   ],
+   "out": [
+    5439,
+    1751
+   ],
+   "hiddenCount": 1
+  },
+  {
+   "language": "en",
+   "settings": {
+    "translatedHadithsOnly": false
+   },
+   "required": null,
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": null,
+   "out": [
+    3057,
+    5439,
+    1751
+   ],
+   "hiddenCount": 0
+  },
+  {
+   "language": "fr",
+   "settings": {},
+   "required": "fr",
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": [
+    5439
+   ],
+   "out": [
+    5439
+   ],
+   "hiddenCount": 2
+  },
+  {
+   "language": "fr",
+   "settings": {
+    "translatedHadithsOnly": true
+   },
+   "required": "fr",
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": [
+    5439
+   ],
+   "out": [
+    5439
+   ],
+   "hiddenCount": 2
+  },
+  {
+   "language": "fr",
+   "settings": {
+    "translatedHadithsOnly": false
+   },
+   "required": null,
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": null,
+   "out": [
+    3057,
+    5439,
+    1751
+   ],
+   "hiddenCount": 0
+  },
+  {
+   "language": "ar",
+   "settings": {},
+   "required": null,
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": null,
+   "out": [
+    3057,
+    5439,
+    1751
+   ],
+   "hiddenCount": 0
+  },
+  {
+   "language": "ar",
+   "settings": {
+    "translatedHadithsOnly": true
+   },
+   "required": null,
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": null,
+   "out": [
+    3057,
+    5439,
+    1751
+   ],
+   "hiddenCount": 0
+  },
+  {
+   "language": "ar",
+   "settings": {
+    "translatedHadithsOnly": false
+   },
+   "required": null,
+   "ranked": [
+    3057,
+    5439,
+    1751
+   ],
+   "available": null,
+   "out": [
+    3057,
+    5439,
+    1751
+   ],
+   "hiddenCount": 0
+  }
+ ],
  "arabicOnly": {
   "record": {
    "id": 3057,

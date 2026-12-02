@@ -100,6 +100,16 @@ class SharedVectorTests {
         assertEquals(v.numbers("out"), SearchRanking.ordered(map("ranks"), map("dailyPosition")))
     }
 
+    @Test fun translationFilter() = rows("translationFilter").forEach { v ->
+        val language = ContentLanguage.valueOf(v.text("language"))
+        val settings = Json.decodeFromJsonElement<Settings>(v.field("settings"))
+        assertEquals(v.optionalText("required"), settings.normalized().requiredTranslation(language)?.name)
+        val available = v.field("available").takeUnless { it == JsonNull }?.jsonArray?.map { it.jsonPrimitive.int }
+        val matches = TranslationMatches.filter(v.numbers("ranked"), available?.toSet())
+        assertEquals(v.numbers("out"), matches.ids)
+        assertEquals(v.number("hiddenCount"), matches.hiddenCount)
+    }
+
     @Test fun arabicOnlyDisplay() {
         val example = vectors.field("arabicOnly").jsonObject
         val source = example.field("record").jsonObject

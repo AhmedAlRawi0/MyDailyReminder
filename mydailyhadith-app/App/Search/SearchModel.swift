@@ -7,10 +7,13 @@ import Observation
 @MainActor
 @Observable
 final class SearchModel {
-    var text = "" { didSet { if text != oldValue { schedule() } } }
-    var grades: Set<GradeClass> = [] { didSet { run() } }
-    var collections: Set<HadithCollection> = [] { didSet { run() } }
-    var topicID: Int? { didSet { run() } }
+    var text = "" { didSet { if text != oldValue { showUntranslated = false; schedule() } } }
+    var grades: Set<GradeClass> = [] { didSet { if grades != oldValue { resetTranslationOverride() } } }
+    var collections: Set<HadithCollection> = [] { didSet { if collections != oldValue { resetTranslationOverride() } } }
+    var topicID: Int? { didSet { if topicID != oldValue { resetTranslationOverride() } } }
+
+    private var showUntranslated = false
+    private(set) var hiddenCount = 0
 
     private(set) var query = SearchQuery.parse("")
     private(set) var results: [Int] = []
@@ -34,6 +37,16 @@ final class SearchModel {
         grades = []
         collections = []
         topicID = nil
+    }
+
+    func revealUntranslated() {
+        showUntranslated = true
+        run()
+    }
+
+    func resetTranslationOverride() {
+        showUntranslated = false
+        run()
     }
 
     private func schedule() {
@@ -72,7 +85,9 @@ final class SearchModel {
             ordered.removeAll { $0 == hit }
             ordered.insert(hit, at: 0)
         }
-        results = ordered
+        let matches = database.translationMatches(ordered, requiring: showUntranslated ? nil : app.requiredTranslation)
+        results = matches.ids
+        hiddenCount = matches.hiddenCount
     }
 
     func summary(_ id: Int) -> HadithSummary? {

@@ -43,8 +43,21 @@ final class HadithDatabase {
         rows("SELECT hadith_id FROM daily_order ORDER BY position") { int($0, 0) }
     }
 
-    func frenchIDs() -> Set<Int> {
-        Set(rows("SELECT id FROM hadith WHERE has_fr = 1") { int($0, 0) })
+    private lazy var englishIDs = translationIDs(column: "has_en")
+    private lazy var frenchTranslationIDs = translationIDs(column: "has_fr")
+
+    private func translationIDs(column: String) -> Set<Int> {
+        Set(rows("SELECT id FROM hadith WHERE \(column) = 1") { int($0, 0) })
+    }
+
+    func frenchIDs() -> Set<Int> { frenchTranslationIDs }
+
+    func translationMatches(_ ordered: [Int], requiring language: ContentLanguage?) -> TranslationMatches {
+        switch language {
+        case .en: TranslationMatches(ordered, available: englishIDs)
+        case .fr: TranslationMatches(ordered, available: frenchTranslationIDs)
+        default: TranslationMatches(ordered, available: nil)
+        }
     }
 
     func hadith(id: Int) -> HadithRecord? {
@@ -121,11 +134,13 @@ final class HadithDatabase {
 
     func topicTree() -> [TopicNode] {
         rows("""
-            SELECT t.id, t.parent_id, t.title_ar, t.title_en, t.title_fr, COUNT(ht.hadith_id)
-            FROM topic t JOIN hadith_topic ht ON ht.topic_id = t.id GROUP BY t.id ORDER BY t.id
+            SELECT t.id, t.parent_id, t.title_ar, t.title_en, t.title_fr, COUNT(*), SUM(h.has_en), SUM(h.has_fr)
+            FROM topic t JOIN hadith_topic ht ON ht.topic_id = t.id JOIN hadith h ON h.id = ht.hadith_id
+            GROUP BY t.id ORDER BY t.id
             """) { s in
             TopicNode(topic: Topic(id: int(s, 0), titles: [.ar: text(s, 2), .en: text(s, 3), .fr: text(s, 4)].compactMapValues { $0 }),
-                      parentID: sqlite3_column_type(s, 1) == SQLITE_NULL ? nil : int(s, 1), count: int(s, 5))
+                      parentID: sqlite3_column_type(s, 1) == SQLITE_NULL ? nil : int(s, 1), count: int(s, 5),
+                      englishCount: int(s, 6), frenchCount: int(s, 7))
         }
     }
 
@@ -199,7 +214,17 @@ struct TopicNode: Identifiable, Equatable {
     let topic: Topic
     let parentID: Int?
     let count: Int
+    let englishCount: Int
+    let frenchCount: Int
     var id: Int { topic.id }
+
+    func count(requiring language: ContentLanguage?) -> Int {
+        switch language {
+        case .en: englishCount
+        case .fr: frenchCount
+        default: count
+        }
+    }
 }
 
 /// The source's title, grade and takhrij in one language, for a result row.

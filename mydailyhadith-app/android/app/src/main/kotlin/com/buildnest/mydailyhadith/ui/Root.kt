@@ -212,7 +212,7 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                                                     },
                                                 )
                                                 is Detail.Topic -> TopicScreen(
-                                                    database, detail.id, language, onTopic = { navigate(Detail.Topic(it)) }, onReader = ::reader,
+                                                    database, detail.id, language, settings.requiredTranslation(language), onTopic = { navigate(Detail.Topic(it)) }, onReader = ::reader,
                                                     onSearch = {
                                                         filters = filters.copy(topicId = detail.id)
                                                         setDetails(emptyList(), Tab.search)
@@ -235,7 +235,7 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                                                         step = { offset += it }, reset = { offset = 0 },
                                                     )
                                                     Tab.search -> SearchScreen(
-                                                        database, language, text, { text = it }, filters, { filters = it },
+                                                        database, language, text, { text = it }, filters, { filters = it }, settings.requiredTranslation(language),
                                                         { navigate(Detail.Topic(it)) }, ::reader, scroll = searchScroll,
                                                         selectedHadith = selection,
                                                     )

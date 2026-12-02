@@ -38,14 +38,14 @@ struct SearchView: View {
                 if search.hasFilters { ActiveFilters(search: search) }
 
                 if !search.isActive {
-                    TopicList(parentID: nil)
-                } else if search.results.isEmpty {
+                    TopicList(parentID: nil, requiredTranslation: model.requiredTranslation)
+                } else if search.results.isEmpty && search.hiddenCount == 0 {
                     Text("No hadith matches these words. Try fewer words, another spelling, or remove a filter.")
                         .mdhText(.body)
                         .foregroundStyle(MDHColor.inkMuted)
                         .padding(.top, MDHSpacing.space5)
                 } else {
-                    resultCount(search)
+                    if !search.results.isEmpty { resultCount(search) }
                     ForEach(Array(search.results.enumerated()), id: \.element) { index, id in
                         if let summary = search.summary(id) {
                             NavigationLink(value: AppRoute.reader(ReaderRoute(ids: search.results, index: index))) {
@@ -53,6 +53,9 @@ struct SearchView: View {
                             }
                             .buttonStyle(.plain)
                         }
+                    }
+                    if search.hiddenCount > 0, let language = model.requiredTranslation {
+                        UntranslatedMatches(count: search.hiddenCount, language: language, reveal: search.revealUntranslated)
                     }
                 }
             }
@@ -78,6 +81,23 @@ struct SearchView: View {
             ? Text("\(count) hadiths")
             : Text("\(count) hadiths mention “\(search.text.trimmingCharacters(in: .whitespaces))”")
         return text.mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+    }
+}
+
+/// Reveals the remaining matches for this search or topic.
+struct UntranslatedMatches: View {
+    let count: Int
+    let language: ContentLanguage
+    let reveal: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: MDHSpacing.space1) {
+            let message = language == .fr
+                ? Text("\(count) more hadiths match and have no French translation.")
+                : Text("\(count) more hadiths match and have no English translation.")
+            message.mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+            Button("Show them", action: reveal).buttonStyle(QuietButtonStyle())
+        }
     }
 }
 

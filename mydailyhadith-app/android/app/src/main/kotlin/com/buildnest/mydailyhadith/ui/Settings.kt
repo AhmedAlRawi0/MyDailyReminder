@@ -77,6 +77,10 @@ internal fun SettingsScreen(
             SettingToggle(stringResource(R.string.show_the_arabic), settings.showArabic) { shown ->
                 change { it.copy(showArabic = shown) }
             }
+            SettingToggle(stringResource(R.string.translated_hadiths_only), settings.translatedHadithsOnly) { translatedOnly ->
+                change { it.copy(translatedHadithsOnly = translatedOnly) }
+            }
+            Label(stringResource(R.string.translated_hadiths_only_help), Type.caption, color = colors.inkMuted)
         }
         TextSize(settings, change)
     }

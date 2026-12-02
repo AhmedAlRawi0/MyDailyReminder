@@ -10,6 +10,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import com.buildnest.mydailyhadith.core.SearchQuery
+import com.buildnest.mydailyhadith.core.SavedLibrary
+import com.buildnest.mydailyhadith.core.Settings
+import com.buildnest.mydailyhadith.share.ShareCard
 import com.buildnest.mydailyhadith.core.TextNormalizer
 import com.buildnest.mydailyhadith.daily.WidgetData
 import com.buildnest.mydailyhadith.daily.renderWidget
@@ -33,11 +36,13 @@ class AndroidDataTests {
     @Serializable
     private data class SourceRecord(val id: Int, val ar: HadithFields, val en: HadithFields?, val fr: HadithFields?)
 
+    private val sourceJson = Json { ignoreUnknownKeys = true }
+
     @OptIn(ExperimentalSerializationApi::class)
     @Test fun everyRecordMatchesTheSource() {
         val database = AppRepository.get(context).database
         val source = InstrumentationRegistry.getInstrumentation().context.assets.open("hadiths.json").use {
-            Json { ignoreUnknownKeys = true }.decodeFromStream<Export>(it).hadiths
+            sourceJson.decodeFromStream<Export>(it).hadiths
         }
         assertEquals(3582, source.size)
         assertEquals(source.map { it.id }, database.allIDs())
@@ -59,6 +64,49 @@ class AndroidDataTests {
         val citations = database.search(SearchQuery.parse("١٧٥١"), ContentLanguage.fr, SearchFilters())
         assertEquals(1751, citations.first())
         assertTrue(database.hadith(1751)?.translation(ContentLanguage.fr)?.isFallback == true)
+    }
+
+    @Test fun translatedOnlyFiltersSearchAndTopicCounts() {
+        val database = AppRepository.get(context).database
+        val topic = database.topics.single { it.id == 5 }
+        for ((language, count) in mapOf(ContentLanguage.en to 751, ContentLanguage.fr to 527, ContentLanguage.ar to 1022)) {
+            val requiring = Settings().requiredTranslation(language)
+            val matches = database.translationMatches(database.topicIds(topic.id), requiring)
+            assertEquals(count, matches.ids.size)
+            assertEquals(count, topic.count(requiring))
+            assertEquals(1022 - count, matches.hiddenCount)
+
+            val arabicOnly = database.search(SearchQuery.parse("3057"), language, SearchFilters())
+            val englishOnly = database.search(SearchQuery.parse("1751"), language, SearchFilters())
+            val arabicMatch = database.translationMatches(arabicOnly, requiring)
+            val englishMatch = database.translationMatches(englishOnly, requiring)
+            assertEquals(if (language == ContentLanguage.ar) listOf(3057) else emptyList<Int>(), arabicMatch.ids)
+            assertEquals(if (language == ContentLanguage.ar) 0 else 1, arabicMatch.hiddenCount)
+            assertEquals(if (language == ContentLanguage.fr) emptyList<Int>() else listOf(1751), englishMatch.ids)
+            assertEquals(if (language == ContentLanguage.fr) 1 else 0, englishMatch.hiddenCount)
+            assertEquals(listOf(3057), database.translationMatches(arabicOnly, null).ids)
+            val title = checkNotNull(database.hadith(3057)?.arabic?.title)
+            val textHits = database.search(SearchQuery.parse(title), language, SearchFilters())
+            assertTrue(3057 in textHits)
+            assertEquals(language == ContentLanguage.ar, 3057 in database.translationMatches(textHits, requiring).ids)
+        }
+    }
+
+    @Test fun arabicOnlyHadithCanBeOpenedSavedCopiedAndShared() {
+        val database = AppRepository.get(context).database
+        val saved = SavedLibrary().toggle(3057)
+        for (language in ContentLanguage.entries) for (translatedOnly in listOf(true, false)) {
+            val settings = Settings(showArabic = false, translatedHadithsOnly = translatedOnly)
+            assertTrue(saved.isSaved(3057))
+            val record = checkNotNull(database.hadith(3057))
+            val arabic = checkNotNull(record.arabic)
+            assertTrue(record.showsArabic(language, settings.showArabic))
+            assertTrue(3057 !in database.dailyOrder(language))
+            val copy = record.reference(language)
+            assertTrue(copy.startsWith(arabic.text + "\n\n"))
+            assertTrue(copy.endsWith(checkNotNull(arabic.link)))
+            assertNotNull(ShareCard.fitting(context, record, language, settings.showArabic))
+        }
     }
 
     @Test fun saudiDateUsesItsHijriCalendarWithoutChangingTheDailyDate() {

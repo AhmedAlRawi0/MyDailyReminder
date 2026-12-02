@@ -5,15 +5,16 @@ import SwiftUI
 struct TopicList: View {
     @Environment(AppModel.self) private var model
     let parentID: Int?
+    let requiredTranslation: ContentLanguage?
 
     var body: some View {
-        let nodes = model.subtopics(of: parentID)
+        let nodes = model.subtopics(of: parentID).filter { $0.count(requiring: requiredTranslation) > 0 }
         if !nodes.isEmpty {
             VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                 SectionHeading(parentID == nil ? "Topics" : "Subtopics")
                 VStack(spacing: 0) {
                     ForEach(nodes) { node in
-                        NavigationLink(value: AppRoute.topic(node.id)) { TopicRow(node: node) }
+                        NavigationLink(value: AppRoute.topic(node.id)) { TopicRow(node: node, count: node.count(requiring: requiredTranslation)) }
                             .buttonStyle(.plain)
                         if node.id != nodes.last?.id { Divider().overlay(MDHColor.hairline) }
                     }
@@ -28,6 +29,7 @@ struct TopicList: View {
 private struct TopicRow: View {
     @Environment(AppModel.self) private var model
     let node: TopicNode
+    let count: Int
 
     var body: some View {
         HStack(spacing: MDHSpacing.space3) {
@@ -37,7 +39,7 @@ private struct TopicRow: View {
                     .foregroundStyle(MDHColor.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text(node.count, format: .number)
+            Text(count, format: .number)
                 .mdhText(.caption)
                 .foregroundStyle(MDHColor.inkMuted)
                 .monospacedDigit()
@@ -56,10 +58,13 @@ struct TopicView: View {
     let topicID: Int
     @Binding var searchPath: [AppRoute]
     @Binding var tab: AppTab
-    @State private var ids: [Int] = []
+    @State private var showsUntranslated = false
     @State private var summaries: [Int: HadithSummary] = [:]
 
     var body: some View {
+        let requiredTranslation = showsUntranslated ? nil : model.requiredTranslation
+        let matches = model.topicMatches(topicID, requiring: requiredTranslation)
+        let ids = matches.ids
         ScrollView {
             LazyVStack(alignment: .leading, spacing: MDHSpacing.space4) {
                 if let node = model.topic(topicID), let title = node.topic.title(for: model.interfaceLanguage) {
@@ -67,7 +72,7 @@ struct TopicView: View {
                         .mdhText(.display, latinTracking: title.language != .ar)
                         .foregroundStyle(MDHColor.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text("\(node.count) hadiths").mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+                    Text("\(node.count(requiring: requiredTranslation)) hadiths").mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
                 }
                 Button {
                     model.search?.topicID = topicID
@@ -76,7 +81,7 @@ struct TopicView: View {
                 } label: { Label("Search in this topic", systemImage: "magnifyingglass") }
                 .buttonStyle(SecondaryButtonStyle())
 
-                TopicList(parentID: topicID)
+                TopicList(parentID: topicID, requiredTranslation: requiredTranslation)
 
                 if !ids.isEmpty {
                     SectionHeading("Hadiths")
@@ -89,6 +94,9 @@ struct TopicView: View {
                         }
                     }
                 }
+                if matches.hiddenCount > 0, let language = requiredTranslation {
+                    UntranslatedMatches(count: matches.hiddenCount, language: language) { showsUntranslated = true }
+                }
             }
             .padding(.horizontal, MDHSpacing.space4)
             .padding(.vertical, MDHSpacing.space4)
@@ -97,9 +105,8 @@ struct TopicView: View {
         }
         .background(MDHColor.paper)
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: topicID) {
-            ids = model.hadithIDs(inTopic: topicID)
-            summaries = model.summaries(ids)
-        }
+        .onChange(of: topicID) { showsUntranslated = false }
+        .onChange(of: model.requiredTranslation) { showsUntranslated = false }
+        .task(id: ids) { summaries = model.summaries(ids) }
     }
 }

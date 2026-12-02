@@ -6,7 +6,7 @@ import Testing
 /// Search behaviour against the real database (SPEC 5.3).
 @MainActor
 struct SearchTests {
-    let model = AppModel()
+    let model = AppModel(interfaceLanguage: .en)
     var search: SearchModel { model.search! }
 
     private func results(_ text: String) -> [Int] {
@@ -63,11 +63,61 @@ struct SearchTests {
         let roots = model.subtopics(of: nil)
         #expect(roots.count == 7)
         let virtues = model.topic(5)
-        #expect(virtues?.count == 751)
+        #expect(virtues?.count == 1022)
+        #expect(virtues?.count(requiring: .en) == 751)
+        #expect(virtues?.count(requiring: .fr) == 527)
         search.clearFilters()
         search.text = ""
         search.topicID = 5
         #expect(search.results.count == 751)
+    }
+
+    @Test(arguments: ContentLanguage.allCases)
+    func translatedOnlyFiltersSearchAndTopicCounts(_ language: ContentLanguage) throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = SettingsStore(directory: directory)
+        let app = AppModel(interfaceLanguage: language, settingsStore: store)
+        let search = try #require(app.search)
+        let topic = try #require(app.topic(5))
+        let required = language == .ar ? nil : language
+        let topicCount = language == .en ? 751 : language == .fr ? 527 : 1022
+        #expect(app.settings.translatedHadithsOnly)
+        #expect(app.requiredTranslation == required)
+        let topicMatches = app.topicMatches(5, requiring: app.requiredTranslation)
+        #expect(topicMatches.ids.count == topicCount)
+        #expect(topicMatches.hiddenCount == 1022 - topicCount)
+        #expect(topic.count(requiring: app.requiredTranslation) == topicCount)
+
+        search.text = "3057"
+        search.run()
+        #expect(search.results == (language == .ar ? [3057] : []))
+        #expect(search.hiddenCount == (language == .ar ? 0 : 1))
+        search.revealUntranslated()
+        #expect(search.results == [3057])
+        #expect(search.hiddenCount == 0)
+        #expect(app.settings.translatedHadithsOnly)
+
+        search.text = "1751"
+        search.run()
+        #expect(search.results == (language == .fr ? [] : [1751]))
+        #expect(search.hiddenCount == (language == .fr ? 1 : 0))
+
+        app.updateSettings { $0.translatedHadithsOnly = false }
+        #expect(!store.load().translatedHadithsOnly)
+        #expect(search.results == [1751])
+        #expect(app.topicMatches(5, requiring: app.requiredTranslation).ids.count == 1022)
+        search.text = "3057"
+        search.run()
+        #expect(search.results == [3057])
+        #expect(search.hiddenCount == 0)
+
+        search.text = try #require(app.hadith(3057)?.arabic?.title)
+        search.run()
+        #expect(search.results.contains(3057))
+        app.updateSettings { $0.translatedHadithsOnly = true }
+        #expect(search.results.contains(3057) == (language == .ar))
+        #expect(language == .ar || search.hiddenCount > 0)
     }
 
     @Test func noMatchIsEmpty() {

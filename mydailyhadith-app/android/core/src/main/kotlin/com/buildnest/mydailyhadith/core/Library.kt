@@ -12,9 +12,13 @@ data class Settings(
     val reminderMinutes: Int = 420,
     val appearance: Appearance = Appearance.system,
     val onboardingCompleted: Boolean = false,
+    val translatedHadithsOnly: Boolean = true,
 ) {
     @Serializable
     enum class Appearance { system, day, night }
+
+    fun requiredTranslation(language: ContentLanguage): ContentLanguage? =
+        language.takeIf { translatedHadithsOnly && it != ContentLanguage.ar }
 
     fun normalized() = copy(
         textScale = if (textScale.isFinite()) (textScale.coerceIn(0.8f, 2f) * 10).roundToInt() / 10f else 1f,

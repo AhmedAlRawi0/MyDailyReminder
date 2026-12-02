@@ -75,6 +75,22 @@
     <string name="language">"اللغة"</string>
     <string name="language_help">"في أندرويد 13 والإصدارات الأحدث، يمكنك اختيار لغة لهذا التطبيق. أما الإصدارات الأقدم فتستخدم لغة جهازك."</string>
     <string name="made_with_the_mydailyreminder_team">"بالتعاون مع فريق MyDailyReminder"</string>
+    <plurals name="more_hadiths_without_english">
+        <item quantity="zero">"لا أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
+        <item quantity="one">"حديث آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
+        <item quantity="two">"حديثان آخران يتطابقان مع البحث بلا ترجمة إلى الإنجليزية."</item>
+        <item quantity="few">"%1$d أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
+        <item quantity="many">"%1$d حديثًا آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
+        <item quantity="other">"%1$d حديث آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
+    </plurals>
+    <plurals name="more_hadiths_without_french">
+        <item quantity="zero">"لا أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الفرنسية."</item>
+        <item quantity="one">"حديث آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."</item>
+        <item quantity="two">"حديثان آخران يتطابقان مع البحث بلا ترجمة إلى الفرنسية."</item>
+        <item quantity="few">"%1$d أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الفرنسية."</item>
+        <item quantity="many">"%1$d حديثًا آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."</item>
+        <item quantity="other">"%1$d حديث آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."</item>
+    </plurals>
     <string name="move_down">"نقل إلى أسفل"</string>
     <string name="move_up">"نقل إلى أعلى"</string>
     <string name="mydailyhadith">"حديث اليوم"</string>
@@ -127,6 +143,7 @@
     <string name="share_hadeethenc_link">"مشاركة رابط الموسوعة"</string>
     <string name="share_image_failed">"تعذّرت مشاركة الصورة"</string>
     <string name="show_the_arabic">"إظهار النص العربي"</string>
+    <string name="show_them">"عرض النتائج"</string>
     <string name="sil_open_font_license">"رخصة SIL Open Font License"</string>
     <string name="source">"المصدر"</string>
     <string name="start">"ابدأ"</string>
@@ -140,6 +157,8 @@
     <string name="today">"اليوم"</string>
     <string name="today_s_hadith">"حديث اليوم"</string>
     <string name="topics">"الموضوعات"</string>
+    <string name="translated_hadiths_only">"الأحاديث المترجمة فقط"</string>
+    <string name="translated_hadiths_only_help">"عند تفعيل هذا الخيار، لا يظهر في البحث والمواضيع إلا الأحاديث المترجمة إلى لغة التطبيق."</string>
     <string name="version">"الإصدار %1$s"</string>
     <string name="widget">"الأداة"</string>
     <string name="widget_behavior">"تعرض الأداة حديثًا جديدًا كل يوم. لا يظهر في كل حجم إلا ما يتسع له عنوانه كاملًا، لذا قد تختلف الأحاديث بين الأحجام. اضغط على الأداة لقراءة الحديث كاملًا."</string>

@@ -14,14 +14,14 @@ final class AppModel {
     private(set) var settings: Settings
     private(set) var dailyPick = DailyPick(order: [], available: { _ in true })
     /// The interface language (milestone 6 follows the app's language).
-    let interfaceLanguage: ContentLanguage = InterfaceLanguage.current
+    let interfaceLanguage: ContentLanguage
 
     @ObservationIgnored private var database: HadithDatabase?
     /// The user's saved hadiths, folders and notes (SPEC 5.4), kept apart from the hadith data.
     private(set) var saved: SavedLibrary
     /// A short confirmation shown over the app, such as after copying.
     private(set) var toast: String?
-    @ObservationIgnored private let savedStore = SavedStore(directory: AppGroup.directory)
+    @ObservationIgnored private let savedStore: SavedStore
     @ObservationIgnored private var toastTask: Task<Void, Never>?
     @ObservationIgnored private var shareScales: [String: Double?] = [:]
     /// Search state, shared so the reader's topic tags and topic pages can set its filters.
@@ -33,8 +33,14 @@ final class AppModel {
     @ObservationIgnored private var cache: [Int: HadithRecord] = [:]
     @ObservationIgnored private var topicCache: [Int: [Topic]] = [:]
 
-    init() {
-        settingsStore = AppGroup.settingsStore
+    init(
+        interfaceLanguage: ContentLanguage = InterfaceLanguage.current,
+        settingsStore: SettingsStore = AppGroup.settingsStore,
+        savedStore: SavedStore = SavedStore(directory: AppGroup.directory)
+    ) {
+        self.interfaceLanguage = interfaceLanguage
+        self.settingsStore = settingsStore
+        self.savedStore = savedStore
         saved = savedStore.load()
         settings = settingsStore.load()
         dayNumber = Self.dayNumber(for: .now)
@@ -121,7 +127,12 @@ final class AppModel {
 
     func subtopics(of id: Int?) -> [TopicNode] { topics.filter { $0.parentID == id } }
 
-    func hadithIDs(inTopic id: Int) -> [Int] { database?.ids(topic: id) ?? [] }
+    var requiredTranslation: ContentLanguage? { settings.requiredTranslation(for: interfaceLanguage) }
+
+    func topicMatches(_ id: Int, requiring language: ContentLanguage?) -> TranslationMatches {
+        guard let database else { return TranslationMatches([], available: nil) }
+        return database.translationMatches(database.ids(topic: id), requiring: language)
+    }
 
     func summaries(_ ids: [Int]) -> [Int: HadithSummary] {
         database?.summaries(ids, languages: ContentLanguage.allCases) ?? [:]
@@ -163,9 +174,14 @@ final class AppModel {
         s = s.normalized()
         guard s != settings else { return }
         let reminderChanged = s.reminderEnabled != settings.reminderEnabled || s.reminderMinutes != settings.reminderMinutes
+        let translationFilterChanged = s.translatedHadithsOnly != settings.translatedHadithsOnly
+        var widgetSettings = s
+        widgetSettings.translatedHadithsOnly = settings.translatedHadithsOnly
+        let widgetChanged = widgetSettings != settings
         settings = s
         try? settingsStore.save(s)
-        WidgetCenter.shared.reloadAllTimelines()
+        if translationFilterChanged { search?.resetTranslationOverride() }
+        if widgetChanged { WidgetCenter.shared.reloadAllTimelines() }
         if reminderChanged { Task { await ReminderScheduler.reschedule(self) } }
     }
 

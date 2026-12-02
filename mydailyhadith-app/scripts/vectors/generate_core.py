@@ -375,6 +375,24 @@ def main():
     vectors["rankOrder"] = [{"ranks": {"10": 1, "20": 0, "30": 1, "40": 0, "50": 4}, "dailyPosition": {"30": 2, "10": 5, "40": 9},
                              "out": rank_order({10: 1, 20: 0, 30: 1, 40: 0, 50: 4}, {30: 2, 10: 5, 40: 9})}]
     assert vectors["rankOrder"][0]["out"] == [40, 20, 30, 10, 50]
+    ranked = [3057, 5439, 1751]
+    translations = {language: [h["id"] for h in data if h["id"] in ranked and h[language]]
+                    for language in ("en", "fr")}
+    assert translations == {"en": [1751, 5439], "fr": [5439]}
+    vectors["translationFilter"] = []
+    for language in ("en", "fr", "ar"):
+        for enabled in (None, True, False):
+            required = language if language != "ar" and enabled is not False else None
+            kept = [id for id in ranked if required is None or id in translations[required]]
+            vectors["translationFilter"].append({
+                "language": language,
+                "settings": {} if enabled is None else {"translatedHadithsOnly": enabled},
+                "required": required,
+                "ranked": ranked,
+                "available": translations.get(required),
+                "out": kept,
+                "hiddenCount": len(ranked) - len(kept),
+            })
     copies = []
     for h in [x for x in data if x["id"] in (5346, 5913, 4191)] + [x for x in data if x["fr"]][:2]:
         en, ar, fr = h["en"], h["ar"], h["fr"]

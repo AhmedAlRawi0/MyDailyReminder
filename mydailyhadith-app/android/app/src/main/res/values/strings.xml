@@ -67,6 +67,14 @@
     <string name="language">"Language"</string>
     <string name="language_help">"On Android 13 and later, you can choose a language for this app. Earlier versions follow your device language."</string>
     <string name="made_with_the_mydailyreminder_team">"Made with the MyDailyReminder team"</string>
+    <plurals name="more_hadiths_without_english">
+        <item quantity="one">"%1$d more hadith matches and has no English translation."</item>
+        <item quantity="other">"%1$d more hadiths match and have no English translation."</item>
+    </plurals>
+    <plurals name="more_hadiths_without_french">
+        <item quantity="one">"%1$d more hadith matches and has no French translation."</item>
+        <item quantity="other">"%1$d more hadiths match and have no French translation."</item>
+    </plurals>
     <string name="move_down">"Move down"</string>
     <string name="move_up">"Move up"</string>
     <string name="mydailyhadith">"MyDailyHadith"</string>
@@ -115,6 +123,7 @@
     <string name="share_hadeethenc_link">"Share HadeethEnc link"</string>
     <string name="share_image_failed">"The image could not be shared"</string>
     <string name="show_the_arabic">"Show the Arabic"</string>
+    <string name="show_them">"Show them"</string>
     <string name="sil_open_font_license">"SIL Open Font License"</string>
     <string name="source">"Source"</string>
     <string name="start">"Start"</string>
@@ -128,6 +137,8 @@
     <string name="today">"Today"</string>
     <string name="today_s_hadith">"Today's hadith"</string>
     <string name="topics">"Topics"</string>
+    <string name="translated_hadiths_only">"Translated hadiths only"</string>
+    <string name="translated_hadiths_only_help">"Search and topics only show hadiths translated into your app language when this is on."</string>
     <string name="version">"Version %1$s"</string>
     <string name="widget">"Widget"</string>
     <string name="widget_behavior">"The widget shows a new hadith each day. Each size shows only hadiths whose titles fit it whole, so sizes may show different hadiths. Tap the widget to read the hadith in full."</string>

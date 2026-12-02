@@ -2147,6 +2147,236 @@
           }
         }
       }
+    },
+    "%lld more hadiths match and have no English translation.": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حديثًا آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حديث آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حديث آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حديثان آخران يتطابقان مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الإنجليزية."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more hadith matches and has no English translation."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more hadiths match and have no English translation."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld autre hadith correspond, sans traduction anglaise."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld autres hadiths correspondent, sans traduction anglaise."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more hadiths match and have no French translation.": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حديثًا آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حديث آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حديث آخر يتطابق مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "حديثان آخران يتطابقان مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الفرنسية."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more hadith matches and has no French translation."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld more hadiths match and have no French translation."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld autre hadith correspond, sans traduction française."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld autres hadiths correspondent, sans traduction française."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Search and topics only show hadiths translated into your app language when this is on.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند تفعيل هذا الخيار، لا يظهر في البحث والمواضيع إلا الأحاديث المترجمة إلى لغة التطبيق."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search and topics only show hadiths translated into your app language when this is on."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si cette option est activée, la recherche et les thèmes affichent uniquement les hadiths traduits dans la langue de l’app."
+          }
+        }
+      }
+    },
+    "Show them": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض النتائج"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show them"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les afficher"
+          }
+        }
+      }
+    },
+    "Translated hadiths only": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحاديث المترجمة فقط"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translated hadiths only"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hadiths traduits seulement"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

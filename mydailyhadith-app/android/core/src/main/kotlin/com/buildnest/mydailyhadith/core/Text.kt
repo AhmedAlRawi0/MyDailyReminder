@@ -68,6 +68,15 @@ object DisplayText {
     fun benefitLines(text: String) = text.split('\n').filter(::hasContent)
 }
 
+data class TranslationMatches(val ids: List<Int>, val hiddenCount: Int) {
+    companion object {
+        fun filter(ordered: List<Int>, available: Set<Int>?): TranslationMatches {
+            val ids = if (available == null) ordered else ordered.filter(available::contains)
+            return TranslationMatches(ids, ordered.size - ids.size)
+        }
+    }
+}
+
 data class SearchQuery(val terms: List<Term>, val prefixLast: Boolean, val hadithNumber: Int?) {
     sealed interface Term {
         data class Word(val word: String) : Term

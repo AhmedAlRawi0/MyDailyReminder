@@ -67,6 +67,14 @@
     <string name="language">"Langue"</string>
     <string name="language_help">"À partir d’Android 13, vous pouvez choisir la langue de cette application. Les versions précédentes utilisent la langue de votre appareil."</string>
     <string name="made_with_the_mydailyreminder_team">"Réalisé avec l’équipe MyDailyReminder"</string>
+    <plurals name="more_hadiths_without_english">
+        <item quantity="one">"%1$d autre hadith correspond, sans traduction anglaise."</item>
+        <item quantity="other">"%1$d autres hadiths correspondent, sans traduction anglaise."</item>
+    </plurals>
+    <plurals name="more_hadiths_without_french">
+        <item quantity="one">"%1$d autre hadith correspond, sans traduction française."</item>
+        <item quantity="other">"%1$d autres hadiths correspondent, sans traduction française."</item>
+    </plurals>
     <string name="move_down">"Déplacer vers le bas"</string>
     <string name="move_up">"Déplacer vers le haut"</string>
     <string name="mydailyhadith">"MyDailyHadith"</string>
@@ -115,6 +123,7 @@
     <string name="share_hadeethenc_link">"Partager le lien HadeethEnc"</string>
     <string name="share_image_failed">"L’image n’a pas pu être partagée"</string>
     <string name="show_the_arabic">"Afficher l’arabe"</string>
+    <string name="show_them">"Les afficher"</string>
     <string name="sil_open_font_license">"SIL Open Font License"</string>
     <string name="source">"Source"</string>
     <string name="start">"Commencer"</string>
@@ -128,6 +137,8 @@
     <string name="today">"Aujourd’hui"</string>
     <string name="today_s_hadith">"Le hadith du jour"</string>
     <string name="topics">"Thèmes"</string>
+    <string name="translated_hadiths_only">"Hadiths traduits seulement"</string>
+    <string name="translated_hadiths_only_help">"Si cette option est activée, la recherche et les thèmes affichent uniquement les hadiths traduits dans la langue de l’app."</string>
     <string name="version">"Version %1$s"</string>
     <string name="widget">"Widget"</string>
     <string name="widget_behavior">"Le widget affiche un nouveau hadith chaque jour. Chaque taille n’affiche que des hadiths dont le titre y tient en entier, si bien que les tailles peuvent montrer des hadiths différents. Touchez le widget pour lire le hadith en entier."</string>

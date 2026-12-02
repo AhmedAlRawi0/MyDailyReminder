@@ -37,12 +37,22 @@ struct SettingsView: View {
                         Text("Show the Arabic").mdhText(.body)
                     }
                     .tint(MDHColor.lapis)
+                    Toggle(isOn: Binding(get: { model.settings.translatedHadithsOnly },
+                                         set: { v in model.updateSettings { $0.translatedHadithsOnly = v } })) {
+                        Text("Translated hadiths only").mdhText(.body)
+                    }
+                    .tint(MDHColor.lapis)
                 }
                 Stepper(value: Binding(get: { model.settings.textScale }, set: { v in model.updateSettings { $0.textScale = v } }),
                         in: Settings.textScaleRange, step: Settings.textScaleStep) {
                     Text("Text size \(model.settings.textScale, format: .percent.precision(.fractionLength(0)))").mdhText(.body)
                 }
-            } header: { Text("Reading").mdhText(.label) }
+            } header: { Text("Reading").mdhText(.label) } footer: {
+                if model.interfaceLanguage != .ar {
+                    Text("Search and topics only show hadiths translated into your app language when this is on.")
+                        .mdhText(.caption)
+                }
+            }
 
             Section {
                 Picker(selection: Binding(get: { model.settings.appearance }, set: { v in model.updateSettings { $0.appearance = v } })) {

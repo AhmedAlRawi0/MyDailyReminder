@@ -6,6 +6,7 @@ public struct Settings: Codable, Equatable, Sendable {
     public var textScale: Double
     /// Show the Arabic beside the translation in English and French.
     public var showArabic: Bool
+    public var translatedHadithsOnly: Bool
     /// The daily reminder (SPEC 5.7): off until the user turns it on.
     public var reminderEnabled: Bool
     /// Minutes after local midnight; 07:00 by default.
@@ -24,9 +25,10 @@ public struct Settings: Codable, Equatable, Sendable {
     public static let `default` = Settings(textScale: 1.0, showArabic: true)
 
     public init(textScale: Double, showArabic: Bool, reminderEnabled: Bool = false, reminderMinutes: Int = 7 * 60,
-                appearance: Appearance = .system, onboardingCompleted: Bool = false) {
+                appearance: Appearance = .system, onboardingCompleted: Bool = false, translatedHadithsOnly: Bool = true) {
         self.textScale = Self.clampedScale(textScale)
         self.showArabic = showArabic
+        self.translatedHadithsOnly = translatedHadithsOnly
         self.reminderEnabled = reminderEnabled
         self.reminderMinutes = min(max(reminderMinutes, 0), 24 * 60 - 1)
         self.appearance = appearance
@@ -41,13 +43,19 @@ public struct Settings: Codable, Equatable, Sendable {
                   reminderEnabled: (try? c.decode(Bool.self, forKey: .reminderEnabled)) ?? d.reminderEnabled,
                   reminderMinutes: (try? c.decode(Int.self, forKey: .reminderMinutes)) ?? d.reminderMinutes,
                   appearance: (try? c.decode(Appearance.self, forKey: .appearance)) ?? d.appearance,
-                  onboardingCompleted: (try? c.decode(Bool.self, forKey: .onboardingCompleted)) ?? d.onboardingCompleted)
+                  onboardingCompleted: (try? c.decode(Bool.self, forKey: .onboardingCompleted)) ?? d.onboardingCompleted,
+                  translatedHadithsOnly: (try? c.decode(Bool.self, forKey: .translatedHadithsOnly)) ?? d.translatedHadithsOnly)
     }
 
     /// The same settings with every value clamped to its range.
     public func normalized() -> Settings {
         Settings(textScale: textScale, showArabic: showArabic, reminderEnabled: reminderEnabled, reminderMinutes: reminderMinutes,
-                 appearance: appearance, onboardingCompleted: onboardingCompleted)
+                 appearance: appearance, onboardingCompleted: onboardingCompleted, translatedHadithsOnly: translatedHadithsOnly)
+    }
+
+    /// Browsing policy only. Arabic always includes the whole collection.
+    public func requiredTranslation(for language: ContentLanguage) -> ContentLanguage? {
+        translatedHadithsOnly && language != .ar ? language : nil
     }
 
     /// Rounds to the step and clamps to the range, so stepping never drifts.

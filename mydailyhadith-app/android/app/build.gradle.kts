@@ -77,7 +77,8 @@ val testAssets = tasks.register<Sync>("stageHadithTestAssets") {
     from(shared.resolve("data/build/hadiths.json"))
     into(layout.buildDirectory.dir("generated/hadithTestAssets"))
 }
-tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach { dependsOn(testAssets) }
+val testAssetConsumers = setOf("mergeDebugAndroidTestAssets", "lintAnalyzeDebugAndroidTest", "generateDebugAndroidTestLintModel")
+tasks.matching { it.name in testAssetConsumers }.configureEach { dependsOn(testAssets) }
 val assets = tasks.register<Sync>("stageHadithAssets") {
     dependsOn(data)
     from(shared.resolve("data/build")) {

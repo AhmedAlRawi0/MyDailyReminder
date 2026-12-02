@@ -14,6 +14,17 @@ struct SearchVectors: Decodable {
     struct QueryCase: Decodable { let `in`: String; let out: Parsed; let match: String?; let matchTitle: String? }
     struct HighlightCase: Decodable { let text: String; let query: String; let ranges: [[Int]] }
     struct RankCase: Decodable { let ranks: [String: Int]; let dailyPosition: [String: Int]; let out: [Int] }
+    struct TranslationCase: Decodable {
+        let language: ContentLanguage
+        let settings: Settings
+        let required: ContentLanguage?
+        let ranked: [Int]
+        let available: Set<Int>?
+        let out: [Int]
+        let hiddenCount: Int
+    }
+
+    let translationFilter: [TranslationCase]
     let searchQuery: [QueryCase]
     let highlight: [HighlightCase]
     let rankOrder: [RankCase]
@@ -54,5 +65,14 @@ struct SearchVectors: Decodable {
         let ranks = Dictionary(uniqueKeysWithValues: v.ranks.map { (Int($0.key)!, $0.value) })
         let pos = Dictionary(uniqueKeysWithValues: v.dailyPosition.map { (Int($0.key)!, $0.value) })
         #expect(SearchRanking.ordered(ranks, dailyPosition: pos) == v.out)
+    }
+}
+
+@Test func translationFilterMatchesTheVectors() {
+    for v in SearchVectors.shared.translationFilter {
+        #expect(v.settings.normalized().requiredTranslation(for: v.language) == v.required)
+        let matches = TranslationMatches(v.ranked, available: v.available)
+        #expect(matches.ids == v.out)
+        #expect(matches.hiddenCount == v.hiddenCount)
     }
 }

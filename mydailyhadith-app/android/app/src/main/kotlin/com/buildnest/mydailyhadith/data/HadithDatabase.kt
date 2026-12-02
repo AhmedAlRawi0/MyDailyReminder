@@ -13,7 +13,15 @@ internal data class Topic(
     val parentId: Int?,
     val titles: Map<ContentLanguage, String>,
     val count: Int,
+    val englishCount: Int,
+    val frenchCount: Int,
 ) {
+    fun count(requiring: ContentLanguage?) = when (requiring) {
+        ContentLanguage.en -> englishCount
+        ContentLanguage.fr -> frenchCount
+        else -> count
+    }
+
     fun title(language: ContentLanguage): Pair<String, ContentLanguage>? =
         sequenceOf(language, ContentLanguage.en, ContentLanguage.ar).firstNotNullOfOrNull { l ->
             titles[l]?.takeIf(DisplayText::hasContent)?.let { it to l }
@@ -33,12 +41,14 @@ internal data class SearchFilters(
 internal class HadithDatabase private constructor(private val db: SQLiteDatabase) {
     val order = rows("SELECT hadith_id FROM daily_order ORDER BY position") { getInt(0) }
     private val positions = order.withIndex().associate { it.value to it.index }
+    private val english by lazy { rows("SELECT id FROM hadith WHERE has_en = 1") { getInt(0) }.toSet() }
     private val french = rows("SELECT id FROM hadith WHERE has_fr = 1") { getInt(0) }.toSet()
     val topics = rows(
-        """SELECT t.id, t.parent_id, t.title_ar, t.title_en, t.title_fr, COUNT(ht.hadith_id)
-           FROM topic t JOIN hadith_topic ht ON ht.topic_id = t.id GROUP BY t.id ORDER BY t.id""",
+        """SELECT t.id, t.parent_id, t.title_ar, t.title_en, t.title_fr, COUNT(*), SUM(h.has_en), SUM(h.has_fr)
+           FROM topic t JOIN hadith_topic ht ON ht.topic_id = t.id
+           JOIN hadith h ON h.id = ht.hadith_id GROUP BY t.id ORDER BY t.id""",
     ) {
-        Topic(getInt(0), if (isNull(1)) null else getInt(1), topicTitles(), getInt(5))
+        Topic(getInt(0), if (isNull(1)) null else getInt(1), topicTitles(), getInt(5), getInt(6), getInt(7))
     }
 
     fun dailyOrder(language: ContentLanguage) = if (language == ContentLanguage.fr) order.filter(french::contains) else order
@@ -78,6 +88,14 @@ internal class HadithDatabase private constructor(private val db: SQLiteDatabase
     fun topicIds(topic: Int) = rows(
         "SELECT hadith_id FROM hadith_topic WHERE topic_id = ? ORDER BY hadith_id", topic.toString(),
     ) { getInt(0) }
+
+    fun translationMatches(ordered: List<Int>, requiring: ContentLanguage?) = TranslationMatches.filter(
+        ordered, when (requiring) {
+            ContentLanguage.en -> english
+            ContentLanguage.fr -> french
+            else -> null
+        },
+    )
 
     fun topicsFor(id: Int): List<Topic> {
         val ids = rows(

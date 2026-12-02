@@ -154,3 +154,14 @@ extension HadithCollection {
         }
     }
 }
+
+/// Filters ranked matches by the exact translation, leaving their order intact.
+public struct TranslationMatches: Sendable {
+    public let ids: [Int]
+    public let hiddenCount: Int
+
+    public init(_ ordered: [Int], available: Set<Int>?) {
+        ids = available.map { have in ordered.filter(have.contains) } ?? ordered
+        hiddenCount = ordered.count - ids.count
+    }
+}
