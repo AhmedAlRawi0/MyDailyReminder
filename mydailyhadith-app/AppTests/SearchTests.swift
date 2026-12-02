@@ -6,8 +6,13 @@ import Testing
 /// Search behaviour against the real database (SPEC 5.3).
 @MainActor
 struct SearchTests {
-    let model = AppModel(interfaceLanguage: .en)
+    let model: AppModel
     var search: SearchModel { model.search! }
+
+    init() {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        model = AppModel(interfaceLanguage: .en, settingsStore: SettingsStore(directory: directory))
+    }
 
     private func results(_ text: String) -> [Int] {
         search.clearFilters()
