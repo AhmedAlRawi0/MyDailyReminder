@@ -62,7 +62,12 @@ struct SearchView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.immediately)
-        .background(MDHColor.paper)
+        // A tap on empty space closes the keyboard; the field, buttons and rows keep their own taps.
+        .background {
+            MDHColor.paper.ignoresSafeArea()
+                .contentShape(Rectangle())
+                .onTapGesture { fieldFocused = false }
+        }
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showsFilters) { FilterSheet(search: search) }
     }
@@ -91,6 +96,7 @@ private struct SearchField: View {
             .foregroundStyle(MDHColor.ink)
             .focused(focused)
             .submitLabel(.search)
+            .onSubmit { focused.wrappedValue = false }
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             if !text.isEmpty {

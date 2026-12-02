@@ -2,16 +2,33 @@ import HadithCore
 import SwiftUI
 
 /// The Today card (DESIGN.md 7, HadithCard): the dara and date, the Arabic, the translation, the source.
-/// The text is always shown whole; the card grows and the screen scrolls.
+/// The text is always shown whole; the card grows and the screen scrolls. Actions sit below a hairline.
 struct HadithCard: View {
     @Environment(AppModel.self) private var model
     let record: HadithRecord
     let date: Date
     let isToday: Bool
+    /// Where tapping the text goes: the reader.
+    let route: AppRoute
 
     var body: some View {
+        VStack(alignment: .leading, spacing: MDHSpacing.space4) {
+            NavigationLink(value: route) { content }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("Opens the hadith with its explanation"))
+            Rectangle().fill(MDHColor.hairline).frame(height: 1).accessibilityHidden(true)
+            HadithActions(record: record)
+        }
+        .padding(MDHSpacing.space5)
+        .background(MDHColor.surface, in: RoundedRectangle(cornerRadius: MDHRadius.radiusLg, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: MDHRadius.radiusLg, style: .continuous).strokeBorder(MDHColor.hairline))
+        .transition(.opacity)
+        .id(record.id)
+    }
+
+    private var content: some View {
         let translation = record.translation(for: model.interfaceLanguage)
-        VStack(alignment: .leading, spacing: MDHSpacing.space5) {
+        return VStack(alignment: .leading, spacing: MDHSpacing.space5) {
             HStack(spacing: MDHSpacing.space2) {
                 DaraMark()
                 Text(date, format: .dateTime.weekday(.wide).day().month(.wide))
@@ -31,11 +48,7 @@ struct HadithCard: View {
                 SourceLine(fields: fields, language: translation?.language ?? .ar)
             }
         }
-        .padding(MDHSpacing.space5)
-        .background(MDHColor.surface, in: RoundedRectangle(cornerRadius: MDHRadius.radiusLg, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: MDHRadius.radiusLg, style: .continuous).strokeBorder(MDHColor.hairline))
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .transition(.opacity)
-        .id(record.id)
     }
 }

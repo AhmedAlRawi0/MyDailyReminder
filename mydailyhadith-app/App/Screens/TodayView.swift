@@ -29,11 +29,7 @@ struct TodayView: View {
                 .padding(.top, MDHSpacing.space4)
 
                 if let id = model.dailyPick.hadithID(dayNumber: day), let record = model.hadith(id) {
-                    NavigationLink(value: route(to: id)) {
-                        HadithCard(record: record, date: date(for: offset), isToday: offset == 0)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(Text("Opens the hadith with its explanation"))
+                    HadithCard(record: record, date: date(for: offset), isToday: offset == 0, route: route(to: id))
                 } else {
                     ContentUnavailableView("No hadith for this day", systemImage: "book.closed")
                 }

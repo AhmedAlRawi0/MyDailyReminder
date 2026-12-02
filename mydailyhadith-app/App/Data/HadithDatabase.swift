@@ -138,7 +138,7 @@ final class HadithDatabase {
             for (id, lang, f) in rows("""
                 SELECT hadith_id, lang, title, grade, takhrij FROM hadith_text
                 WHERE hadith_id IN (\(list)) AND lang IN (\(langs))
-                """, []) { s in (int(s, 0), text(s, 1) ?? "", SummaryFields(title: text(s, 2) ?? "", grade: text(s, 3) ?? "", takhrij: text(s, 4) ?? "")) } {
+                """, [], { s in (int(s, 0), text(s, 1) ?? "", SummaryFields(title: text(s, 2) ?? "", grade: text(s, 3) ?? "", takhrij: text(s, 4) ?? "")) }) {
                 guard let l = ContentLanguage(rawValue: lang) else { continue }
                 out[id, default: HadithSummary(id: id, fields: [:])].fields[l] = f
             }

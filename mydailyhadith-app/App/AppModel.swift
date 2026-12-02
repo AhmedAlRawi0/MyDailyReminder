@@ -1,6 +1,8 @@
 import Foundation
 import HadithCore
 import Observation
+import SwiftUI
+import UIKit
 import WidgetKit
 
 /// App state: the database, the day, the daily order in the interface language, and settings.
@@ -15,6 +17,13 @@ final class AppModel {
     let interfaceLanguage: ContentLanguage = InterfaceLanguage.current
 
     @ObservationIgnored private var database: HadithDatabase?
+    /// The user's saved hadiths, folders and notes (SPEC 5.4), kept apart from the hadith data.
+    private(set) var saved: SavedLibrary
+    /// A short confirmation shown over the app, such as after copying.
+    private(set) var toast: String?
+    @ObservationIgnored private let savedStore = SavedStore(directory: AppGroup.directory)
+    @ObservationIgnored private var toastTask: Task<Void, Never>?
+    @ObservationIgnored private var shareScales: [String: Double?] = [:]
     /// Search state, shared so the reader's topic tags and topic pages can set its filters.
     private(set) var search: SearchModel?
     /// Position of each hadith in the daily order, for ranking search results.
@@ -26,6 +35,7 @@ final class AppModel {
 
     init() {
         settingsStore = AppGroup.settingsStore
+        saved = savedStore.load()
         settings = settingsStore.load()
         dayNumber = Self.dayNumber(for: .now)
         do {
@@ -40,6 +50,52 @@ final class AppModel {
             loadError = String(describing: error)
         }
         if let database { search = SearchModel(app: self, database: database) }
+    }
+
+    // MARK: Saved (SPEC 5.4)
+
+    func updateSaved(_ change: (inout SavedLibrary) -> Void) {
+        var library = saved
+        change(&library)
+        guard library != saved else { return }
+        saved = library
+        try? savedStore.save(library)
+    }
+
+    // MARK: Copy and share (SPEC 5.5)
+
+    /// The plain text "Copy with reference" puts on the clipboard, in the interface language.
+    func referenceText(for record: HadithRecord) -> String {
+        let translation = record.translation(for: interfaceLanguage)
+        let source = translation?.fields ?? record.arabic
+        return ReferenceText.copy(arabic: record.arabic?.hadithText, translation: translation?.fields.hadithText,
+                                  grade: source?.grade ?? "", takhrij: source?.takhrij ?? "",
+                                  link: translation?.fields.link ?? record.fields[.en]?.link)
+    }
+
+    func copy(_ record: HadithRecord) {
+        UIPasteboard.general.string = referenceText(for: record)
+        showToast(String(localized: "Copied with reference"))
+    }
+
+    func showToast(_ text: String) {
+        toast = text
+        UIAccessibility.post(notification: .announcement, argument: text)
+        toastTask?.cancel()
+        toastTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.8))
+            guard !Task.isCancelled else { return }
+            self?.toast = nil
+        }
+    }
+
+    /// The text scale at which the share image holds the whole hadith, or nil when it cannot (SPEC 5.5).
+    func shareImageScale(for record: HadithRecord) -> Double? {
+        let key = "\(record.id)-\(interfaceLanguage.rawValue)-\(showsArabic)"
+        if let cached = shareScales[key] { return cached }
+        let scale = ShareImageRule.scale { s in Double(ShareCard.render(record: record, app: self, scale: s, pixelScale: 1)?.size.height ?? .infinity) }
+        shareScales[key] = scale
+        return scale
     }
 
     // MARK: Topics

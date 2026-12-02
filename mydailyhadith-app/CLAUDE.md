@@ -39,6 +39,7 @@ The owner's Mac runs other projects and agents at the same time.
 | Redraw the app icon | `swift scripts/design/make_icon.swift` |
 | Widget gallery, worst cases at iPhone SE sizes (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHWidgetGallery YES -MDHGalleryLanguage en` (or `ar`, `fr`) |
 | Open Search with a query, or a topic (debug builds) | `... launch ... -MDHSearch mercy`, `... -MDHOpenTopic 5` |
+| Sample Saved data, the Saved tab, a share image (debug builds) | `... -MDHSeedSaved YES -MDHTab saved`; `... -MDHRenderShare <id>` writes Documents/share-<id>.png in the app's data container |
 | Screenshot the reader (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHOpenHadith <id>` |
 | Generate project | `xcodegen generate` |
 | App tests | `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=MyDailyHadith_iPhone' -derivedDataPath .build/DerivedData` |

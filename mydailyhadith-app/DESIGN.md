@@ -117,7 +117,10 @@ Each has a preview and guidelines in the design system artifact. App code builds
 | Component | What it is | Key rules |
 |---|---|---|
 | `DaraMark` | The mark | Section 1. |
-| `HadithCard` | Today: one hadith in full | Dara and date, Arabic, translation, source line, then Save, Copy with reference, Share above a `hairline`. Grows with the text; never clamped. Read as one element. |
+| `HadithCard` | Today: one hadith in full | Dara and date, Arabic, translation, source line (tapping opens the reader), then a `hairline` and the action row. Grows with the text; never clamped. The text is read as one element. |
+| `HadithActions` | The action row under a hadith | Save (bookmark, filled when saved), Folders, Copy, Share: icon over a `caption` label, equal widths, at least `target-min` tall. VoiceOver labels say the full action ("Copy with reference", "Remove from Saved"). |
+| `ShareCard` | The shared image | `paper` in the Day palette, `space-6` padding, 360 pt wide: dara and HadeethEnc number, Arabic, translation, source line, a `hairline`, then "HadeethEnc.com" and "MyDailyHadith". |
+| `Toast` | A brief confirmation, such as "Copied with reference" | `paper` text on an `ink` capsule at the top, fades after about 2 seconds, announced to VoiceOver. |
 | `SourceLine` | Grade badge and takhrij | Badge: `label`, `lapis` on `lapis-tint`. Takhrij: `caption`, `ink-muted`, wraps freely. A grade with line breaks or over 40 characters is set as a `caption` block in `ink-muted` below the badge row, not squeezed into the badge. |
 | `SearchField` | The way into search | `surface-sunk`, `edge` border, `radius-sm`, at least `target-min` tall; Clear appears once there is text. |
 | `FilterChip` | Grade, collection and topic filters | Idle: `surface`, `edge` border, `ink`. Selected: `lapis` fill, `on-lapis` text and a checkmark, announced as selected. Wrap, never scroll sideways. Labels from the source. |

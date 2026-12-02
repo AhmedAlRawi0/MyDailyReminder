@@ -6,6 +6,7 @@ struct RootView: View {
     @State private var tab: AppTab = .today
     @State private var todayPath: [AppRoute] = []
     @State private var searchPath: [AppRoute] = []
+    @State private var savedPath: [AppRoute] = []
 
     var body: some View {
         Group {
@@ -39,7 +40,14 @@ struct RootView: View {
                     }
                     .tabItem { Label("Search", systemImage: "magnifyingglass") }
                     .tag(AppTab.search)
+
+                    NavigationStack(path: $savedPath) {
+                        SavedView().appDestinations(searchPath: $searchPath, tab: $tab)
+                    }
+                    .tabItem { Label("Saved", systemImage: "bookmark") }
+                    .tag(AppTab.saved)
                 }
+                .overlay(alignment: .top) { Toast() }
                 #if DEBUG
                 // Debug builds only, for screenshots: `-MDHOpenHadith <id>` opens the reader on a hadith;
                 // `-MDHSearch <text>` opens Search with that text; `-MDHOpenTopic <id>` opens a topic.
@@ -50,6 +58,21 @@ struct RootView: View {
                     if let text = d.string(forKey: "MDHSearch") { tab = .search; model.search?.text = text; model.search?.run() }
                     let topic = d.integer(forKey: "MDHOpenTopic")
                     if topic > 0 { tab = .search; searchPath = [.topic(topic)] }
+                    // `-MDHSeedSaved YES` saves two hadiths, one with a note, in a sample folder; `-MDHTab saved`.
+                    if d.bool(forKey: "MDHSeedSaved") {
+                        model.updateSaved { lib in
+                            lib.setNote("Read this with the family on Friday.", for: 5346)
+                            if let f = lib.createFolder(named: "Kindness") { lib.setHadith(5439, inFolder: f, true) }
+                        }
+                    }
+                    if d.string(forKey: "MDHTab") == "saved" { tab = .saved }
+                    // `-MDHRenderShare <id>` writes that hadith's share image to Documents/share-<id>.png.
+                    let share = d.integer(forKey: "MDHRenderShare")
+                    if share > 0, let r = model.hadith(share), let scale = model.shareImageScale(for: r),
+                       let png = ShareCard.render(record: r, app: model, scale: scale, pixelScale: 3)?.pngData() {
+                        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("share-\(share).png")
+                        try? png.write(to: url)
+                    }
                 }
                 #endif
             }
@@ -92,12 +115,13 @@ private struct RootLifecycle: ViewModifier {
     }
 }
 
-enum AppTab: Hashable { case today, search }
+enum AppTab: Hashable { case today, search, saved }
 
 /// Where a navigation stack can go: the reader, or a HadeethEnc topic.
 enum AppRoute: Hashable {
     case reader(ReaderRoute)
     case topic(Int)
+    case folder(UUID)
 }
 
 /// Opens the reader on one hadith of a list it can swipe through.
@@ -113,7 +137,27 @@ extension View {
             switch route {
             case .reader(let r): ReaderView(route: r)
             case .topic(let id): TopicView(topicID: id, searchPath: searchPath, tab: tab)
+            case .folder(let id): FolderView(folderID: id)
             }
+        }
+    }
+}
+
+/// A short confirmation over the app (DESIGN.md 9: quiet, a fade).
+private struct Toast: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let text = model.toast {
+            Text(verbatim: text)
+                .mdhText(.label)
+                .foregroundStyle(MDHColor.paper)
+                .padding(.horizontal, MDHSpacing.space4)
+                .padding(.vertical, MDHSpacing.space2)
+                .background(MDHColor.ink, in: Capsule())
+                .padding(.top, MDHSpacing.space2)
+                .transition(.opacity)
+                .accessibilityHidden(true)  // announced by AppModel.showToast
         }
     }
 }

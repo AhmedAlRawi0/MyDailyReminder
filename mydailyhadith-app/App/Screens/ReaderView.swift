@@ -23,6 +23,7 @@ struct ReaderView: View {
         .background(MDHColor.paper)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(MDHColor.paper, for: .navigationBar, .bottomBar)
+        .toolbar(.hidden, for: .tabBar)  // a reading screen: Previous and Next take the bottom
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showsDisplayOptions = true } label: {
@@ -71,6 +72,7 @@ private struct DisplayOptions: View {
 private struct ReaderPage: View {
     @Environment(AppModel.self) private var model
     let id: Int
+    @State private var editingNote = false
 
     var body: some View {
         ScrollView {
@@ -104,6 +106,13 @@ private struct ReaderPage: View {
                 if let source { SourceLine(fields: source, language: translation?.language ?? .ar) }
             }
             .accessibilityElement(children: .combine)
+
+            VStack(spacing: MDHSpacing.space3) {
+                Rectangle().fill(MDHColor.hairline).frame(height: 1).accessibilityHidden(true)
+                HadithActions(record: record)
+            }
+
+            note(record.id)
 
             section("Explanation", arabic: arabic?.explanation, translated: translation?.fields.explanation,
                     language: translation?.language, scale: scale)
@@ -159,6 +168,29 @@ private struct ReaderPage: View {
                     }
                 }
             }
+        }
+    }
+
+    /// The user's own note, set apart from the hadith (SPEC 5.4). Shown for saved hadiths.
+    @ViewBuilder
+    private func note(_ id: Int) -> some View {
+        if model.saved.isSaved(id) {
+            let text = model.saved.note(for: id)
+            VStack(alignment: .leading, spacing: MDHSpacing.space2) {
+                HStack {
+                    Text("Your note").mdhText(.label).foregroundStyle(MDHColor.inkMuted)
+                    Spacer()
+                    Button(text.isEmpty ? "Add a note" : "Edit") { editingNote = true }
+                        .buttonStyle(QuietButtonStyle())
+                }
+                if !text.isEmpty {
+                    Text(verbatim: text).mdhText(.body).foregroundStyle(MDHColor.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(MDHSpacing.space4)
+            .background(MDHColor.surfaceSunk, in: RoundedRectangle(cornerRadius: MDHRadius.radiusMd, style: .continuous))
+            .sheet(isPresented: $editingNote) { NoteEditor(hadithID: id) }
         }
     }
 

@@ -102,7 +102,8 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 - **Save** adds a hadith to Saved in one tap; tapping again removes it.
 - **Folders:** the user can create named folders ("Evidence on kindness to parents") and file a saved hadith in any number of them. Folders can be renamed, reordered and deleted (deleting a folder keeps the hadiths in Saved).
 - **Notes:** a short private note per saved hadith, shown under "Your note" in the reader, visually apart from the hadith. Notes are never included in copies or shares in v1.
-- Stored on the device only.
+- Stored on the device only, in `saved.json` in the App Group container (`SavedLibrary` in `HadithCore`).
+- **Where:** a Saved tab lists folders (with counts; swipe to rename or delete; drag to reorder) and then every saved hadith, newest first (swipe to remove). Under every hadith, on the Today card and in the reader, an action row: Save, Folders (a sheet to file the hadith in folders or a new one), Copy, Share. The reader shows "Your note" under the actions for saved hadiths.
 
 ### 5.5 Copy and share
 
@@ -118,7 +119,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
   ```
 
   The format is a `HadithCore` function with tests.
-- **Share as image** renders the hadith card (DESIGN.md) with "MyDailyHadith" and "HadeethEnc.com" at the foot. It is offered only when the whole text fits the image at a readable size; otherwise only text sharing is offered. The fit rule is in `HadithCore`.
+- **Share as image** renders the share card (DESIGN.md) with the HadeethEnc number at the top and "HadeethEnc.com" and "MyDailyHadith" at the foot, always in the Day palette: 360 points wide at 3x (1080 pixels), 450 to 640 points tall (4:5 to 9:16). It is offered only when the whole text fits at text scale 1.0, 0.9 or 0.8 (`ShareImageRule` in `HadithCore`); otherwise only text and link sharing are offered. The image renders only when chosen in the share sheet.
 - **Share link** shares the hadith's HadeethEnc link.
 
 ### 5.6 Widgets

@@ -266,6 +266,15 @@ def rank_order(ranks, daily_position):
     return sorted(ranks, key=lambda i: (ranks[i], daily_position.get(i, big), i))
 
 
+def reference_copy(arabic, translation, grade, takhrij, link):
+    blocks = [b for b in (arabic, translation) if b is not None and has_content(b)]
+    source = " \u2014 ".join(s for s in (unwrapped(grade), unwrapped(takhrij)) if has_content(s))
+    tail = ([source] if source else []) + ([f"HadeethEnc.com: {link}"] if link and has_content(link) else [])
+    if tail:
+        blocks.append("\n".join(tail))
+    return "\n\n".join(blocks)
+
+
 def main():
     for given, want in HAND:
         got = normalize(given)
@@ -366,6 +375,19 @@ def main():
     vectors["rankOrder"] = [{"ranks": {"10": 1, "20": 0, "30": 1, "40": 0, "50": 4}, "dailyPosition": {"30": 2, "10": 5, "40": 9},
                              "out": rank_order({10: 1, 20: 0, 30: 1, 40: 0, 50: 4}, {30: 2, 10: 5, 40: 9})}]
     assert vectors["rankOrder"][0]["out"] == [40, 20, 30, 10, 50]
+    copies = []
+    for h in [x for x in data if x["id"] in (5346, 5913, 4191)] + [x for x in data if x["fr"]][:2]:
+        en, ar, fr = h["en"], h["ar"], h["fr"]
+        copies.append({"arabic": ar["hadith_text"], "translation": en["hadith_text"], "grade": en["grade"], "takhrij": en["takhrij"], "link": en["link"],
+                       "out": reference_copy(ar["hadith_text"], en["hadith_text"], en["grade"], en["takhrij"], en["link"])})
+        copies.append({"arabic": ar["hadith_text"], "translation": None, "grade": ar["grade"], "takhrij": ar["takhrij"], "link": en["link"],
+                       "out": reference_copy(ar["hadith_text"], None, ar["grade"], ar["takhrij"], en["link"])})
+        if fr:
+            copies.append({"arabic": ar["hadith_text"], "translation": fr["hadith_text"], "grade": fr["grade"], "takhrij": fr["takhrij"], "link": fr["link"],
+                           "out": reference_copy(ar["hadith_text"], fr["hadith_text"], fr["grade"], fr["takhrij"], fr["link"])})
+    copies.append({"arabic": "a", "translation": "", "grade": "", "takhrij": "[t]", "link": None, "out": reference_copy("a", "", "", "[t]", None)})
+    assert copies[-1]["out"] == "a\n\nt"
+    vectors["referenceCopy"] = copies
     rng = SplitMix64(20270101)
     vectors["splitmix64"] = [{"seed": 20270101, "first": [str(rng.next()) for _ in range(5)]}]
     os.makedirs(os.path.join(APP, "tests", "vectors"), exist_ok=True)
