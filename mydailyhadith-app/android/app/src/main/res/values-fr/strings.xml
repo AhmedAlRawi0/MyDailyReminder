@@ -13,6 +13,7 @@
     <string name="adding_a_hadith_to_a_folder_also_saves_it">"Ajouter un hadith à un dossier l’enregistre aussi."</string>
     <string name="app_name">"MyDailyHadith"</string>
     <string name="appearance">"Apparence"</string>
+    <string name="arabic_data_updated">"Données arabes %1$s, mises à jour le %2$s"</string>
     <string name="authentic">"Authentique"</string>
     <string name="back">"Retour"</string>
     <string name="back_to_today">"Revenir à aujourd’hui"</string>
@@ -122,6 +123,7 @@
     <string name="text_size">"Taille du texte"</string>
     <string name="text_size_value">"Taille du texte : %1$s"</string>
     <string name="the_hadiths_could_not_be_loaded">"Impossible de charger les hadiths"</string>
+    <string name="the_source_has_no_translation_of_this_hadith_yet">"La source ne propose pas encore de traduction de ce hadith."</string>
     <string name="time">"Heure"</string>
     <string name="today">"Aujourd’hui"</string>
     <string name="today_s_hadith">"Le hadith du jour"</string>

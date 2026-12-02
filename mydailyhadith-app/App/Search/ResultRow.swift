@@ -27,6 +27,7 @@ struct ResultRow: View {
                     arabicTitle(arabic.title)
                 }
             }
+            if translation == nil { NoTranslationNote() }
             if translation?.isFallback == true { TranslationFallbackNote(compact: true) }
             if translation != nil, model.showsArabic, let arabic {
                 arabicTitle(arabic.title)

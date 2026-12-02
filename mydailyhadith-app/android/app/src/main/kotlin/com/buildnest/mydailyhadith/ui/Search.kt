@@ -221,6 +221,7 @@ internal fun ResultRow(
                     if (displayedLanguage == ContentLanguage.ar) Type.hadithArCompact else Type.hadithCompact,
                     query = query,
                 )
+                if (translation == null) NoTranslationNote(language)
                 if (translation?.isFallback == true) Label(stringResource(R.string.english_translation), Type.caption, color = colors.inkMuted)
                 if (language != ContentLanguage.ar && ar != null) Source(ar.title, ContentLanguage.ar, Type.hadithArCompact, query = query)
                 SourceLine(source.grade, source.takhrij, displayedLanguage)

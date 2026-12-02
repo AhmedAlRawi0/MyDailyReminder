@@ -100,6 +100,19 @@ class SharedVectorTests {
         assertEquals(v.numbers("out"), SearchRanking.ordered(map("ranks"), map("dailyPosition")))
     }
 
+    @Test fun arabicOnlyDisplay() {
+        val example = vectors.field("arabicOnly").jsonObject
+        val source = example.field("record").jsonObject
+        val arabic = Json.decodeFromString<HadithFields>(source.field("ar").toString())
+        val record = HadithRecord(source.field("id").jsonPrimitive.int, mapOf(ContentLanguage.ar to arabic))
+        for (language in ContentLanguage.entries) {
+            assertEquals(null, record.translation(language))
+            assertEquals(true, record.showsArabic(language, preference = false))
+            assertEquals(arabic.link, record.link(language))
+            assertEquals(example.text("copy"), record.reference(language))
+        }
+    }
+
     @Test fun reference() = rows("referenceCopy").forEach {
         assertEquals(it.text("out"), ReferenceText.copy(
             it.optionalText("arabic"), it.optionalText("translation"), it.text("grade"), it.text("takhrij"),

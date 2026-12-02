@@ -85,6 +85,8 @@ import Testing
 
 struct CopyVectors: Decodable {
     struct Case: Decodable { let arabic: String?; let translation: String?; let grade: String; let takhrij: String; let link: String?; let out: String }
+    struct ArabicOnly: Decodable { let record: SourceHadith; let copy: String }
+    let arabicOnly: ArabicOnly
     let referenceCopy: [Case]
     static let shared: CopyVectors = {
         let url = URL(fileURLWithPath: #filePath)
@@ -97,5 +99,15 @@ struct CopyVectors: Decodable {
 @Test func referenceCopyMatchesVectors() {
     for v in CopyVectors.shared.referenceCopy {
         #expect(ReferenceText.copy(arabic: v.arabic, translation: v.translation, grade: v.grade, takhrij: v.takhrij, link: v.link) == v.out)
+    }
+}
+
+@Test func arabicOnlyDisplayMatchesVectors() {
+    let v = CopyVectors.shared.arabicOnly
+    let r = HadithRecord(id: v.record.id, gradeClass: .detailed, hasFrench: false, fields: [.ar: v.record.ar])
+    for language in ContentLanguage.allCases {
+        #expect(r.translation(for: language) == nil)
+        #expect(r.showsArabic(for: language, preference: false))
+        #expect(r.sourceLink(for: language) == v.record.ar.link)
     }
 }

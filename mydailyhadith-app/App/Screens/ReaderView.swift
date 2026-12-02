@@ -99,7 +99,7 @@ private struct ReaderPage: View {
     @ViewBuilder
     private func content(_ record: HadithRecord) -> some View {
         let scale = model.settings.textScale
-        let arabic = model.showsArabic ? record.arabic : nil
+        let arabic = record.showsArabic(for: model.interfaceLanguage, preference: model.showsArabic) ? record.arabic : nil
         let translation = record.translation(for: model.interfaceLanguage)
         let source = translation?.fields ?? record.arabic
 
@@ -110,6 +110,7 @@ private struct ReaderPage: View {
                     Text("HadeethEnc no. \(record.id, format: .number.grouping(.never))")
                         .mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
                 }
+                if translation == nil { NoTranslationNote() }
                 ReadingColumns(allowsSpread: allowsSpread) {
                     if let arabic { ArabicText(arabic.hadithText, style: .hadithAr, scale: scale) }
                     if let translation {
@@ -139,7 +140,7 @@ private struct ReaderPage: View {
                      language: translation?.language, scale: scale)
             topics(record.id)
 
-            if let link = source?.link ?? record.fields[.en]?.link, let url = URL(string: link) {
+            if let link = record.sourceLink(for: model.interfaceLanguage), let url = URL(string: link) {
                 Link(destination: url) { Text("Open on HadeethEnc") }
                     .buttonStyle(QuietButtonStyle())
             }

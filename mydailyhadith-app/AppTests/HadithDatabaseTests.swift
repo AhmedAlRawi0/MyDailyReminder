@@ -19,19 +19,26 @@ struct HadithDatabaseTests {
         var compared = 0
         for h in Self.source.hadiths {
             let r = db.hadith(id: h.id)
-            #expect(r?.fields[.en] == h.en, "hadith \(h.id) en")
-            #expect(r?.fields[.fr] == h.fr, "hadith \(h.id) fr")
-            let ar = HadithFields(title: h.ar.title, hadithText: h.ar.hadithText, explanation: h.ar.explanation,
-                                  benefits: h.ar.benefits, grade: h.ar.grade, takhrij: h.ar.takhrij, link: nil)
-            #expect(r?.fields[.ar] == ar, "hadith \(h.id) ar")
+            for (language, expected) in [(ContentLanguage.en, h.en), (.fr, h.fr), (.ar, h.ar)] {
+                #expect(bytes(of: r?.fields[language]) == bytes(of: expected), "hadith \(h.id) \(language)")
+            }
             compared += 1
         }
-        #expect(compared == 2328)
+        #expect(compared == 3582)
+        #expect(db.allIDs() == Self.source.hadiths.map(\.id))
+    }
+
+    private func bytes(of fields: HadithFields?) -> [Data?]? {
+        fields.map { f in
+            [f.title, f.hadithText, f.explanation, f.benefits, f.grade, f.takhrij, f.link].map { $0.map { Data($0.utf8) } }
+        }
     }
 
     @Test func dailyOrderIsThePool() {
         let order = db.dailyOrder()
         #expect(order.count == 751)
+        let translated = Set(Self.source.hadiths.filter { $0.en != nil }.map(\.id))
+        #expect(Set(order).isSubset(of: translated))
         #expect(Set(order).count == order.count)
         #expect(db.frenchIDs().count == 1790)
     }

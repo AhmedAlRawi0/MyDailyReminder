@@ -315,6 +315,10 @@
    "hadiths": 1,
    "example_id": 66535,
    "example_grade_en": "[An-Nawawi said: This is an authentic Hadīth]"
-  }
+  },
+  {"grade_ar": "حسن لشواهده", "class": "good", "owner_review": true},
+  {"grade_ar": "حسن لطرقه", "class": "good", "owner_review": true},
+  {"grade_ar": "صحيح وحديث جابر حسن", "class": "detailed", "owner_review": true},
+  {"grade_ar": "صحيح إلا (نصف يوم من)", "class": "detailed", "owner_review": true}
  ]
 }

@@ -4,6 +4,11 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.buildnest.mydailyhadith.core.ContentLanguage
+import com.buildnest.mydailyhadith.core.HadithFields
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 import com.buildnest.mydailyhadith.core.SearchQuery
 import com.buildnest.mydailyhadith.core.TextNormalizer
 import com.buildnest.mydailyhadith.daily.WidgetData
@@ -21,6 +26,28 @@ import org.junit.Test
 
 class AndroidDataTests {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Serializable
+    private data class Export(val hadiths: List<SourceRecord>)
+
+    @Serializable
+    private data class SourceRecord(val id: Int, val ar: HadithFields, val en: HadithFields?, val fr: HadithFields?)
+
+    @OptIn(ExperimentalSerializationApi::class)
+    @Test fun everyRecordMatchesTheSource() {
+        val database = AppRepository.get(context).database
+        val source = InstrumentationRegistry.getInstrumentation().context.assets.open("hadiths.json").use {
+            Json { ignoreUnknownKeys = true }.decodeFromStream<Export>(it).hadiths
+        }
+        assertEquals(3582, source.size)
+        assertEquals(source.map { it.id }, database.allIDs())
+        for (record in source) {
+            val expected = mapOf(ContentLanguage.ar to record.ar, ContentLanguage.en to record.en, ContentLanguage.fr to record.fr)
+                .mapNotNull { (language, fields) -> fields?.let { language to it } }.toMap()
+            assertEquals("hadith ${record.id}", expected, database.hadith(record.id)?.fields)
+        }
+        assertTrue(database.dailyOrder(ContentLanguage.ar).all(source.filter { it.en != null }.map { it.id }.toSet()::contains))
+    }
 
     @Test fun platformFtsQueriesKeepEnglishAndFrenchRows() {
         val database = AppRepository.get(context).database

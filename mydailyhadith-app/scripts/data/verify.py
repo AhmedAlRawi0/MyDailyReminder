@@ -26,22 +26,27 @@ def expected_rows():
     """(hadith_id, lang) -> dict of displayed fields, straight from the exports."""
     out = {}
     exports = {}
-    for lang in ("en", "fr"):
+    for lang in ("ar", "en", "fr"):
         files = glob.glob(os.path.join(APP, "data", "source", f"hadeethenc-{lang}-v*.xlsx"))
         if len(files) != 1:
             raise SystemExit(f"expected one {lang} export, found {files}")
         _, rows = xlsx.read_export(files[0])
         exports[lang] = {int(r["id"]): r for r in rows}
+    ids = set(exports["ar"])
+    if len(ids) != 3582 or not exports["fr"].keys() <= exports["en"].keys() <= ids:
+        raise SystemExit("Unexpected source count or translated IDs missing from original exports")
+    for i in ids - exports["en"].keys():
+        out[(i, "ar")] = {c: exports["ar"][i][c] for c in COLUMNS}
     for i, r in exports["en"].items():
         out[(i, "ar")] = {c: r[AR_SOURCE[c]] for c in AR_SOURCE} | {"link": None}
-    for lang, rows in exports.items():
-        for i, r in rows.items():
+    for lang in ("en", "fr"):
+        for i, r in exports[lang].items():
             out[(i, lang)] = {c: r[c] for c in COLUMNS}
             if lang == "fr":
                 for c, src in AR_SOURCE.items():
                     if r[src] != exports["en"][i][src]:
                         raise SystemExit(f"Arabic {c} differs between exports for hadith {i}")
-    return out, set(exports["en"])
+    return out, ids
 
 
 def main():
@@ -73,7 +78,14 @@ def main():
 
     hadith_ids = {r[0] for r in db.execute("SELECT id FROM hadith")}
     if hadith_ids != ids:
-        problems.append("hadith table ids do not match the English export")
+        problems.append("hadith table ids do not match the Arabic export")
+    has_en = {r[0] for r in db.execute("SELECT id FROM hadith WHERE has_en = 1")}
+    if has_en != {k[0] for k in expected if k[1] == "en"}:
+        problems.append("has_en flags do not match the English export")
+    docids = {r[0] for r in db.execute("SELECT docid FROM search_docsize")}
+    language_code = {"ar": 0, "en": 1, "fr": 2}
+    if docids != {i * 4 + language_code[lang] for i, lang in expected}:
+        problems.append("FTS document IDs do not match source records")
     has_fr = {r[0] for r in db.execute("SELECT id FROM hadith WHERE has_fr = 1")}
     if has_fr != {k[0] for k in expected if k[1] == "fr"}:
         problems.append("has_fr flags do not match the French export")
@@ -81,8 +93,8 @@ def main():
     order_file = json.load(open(os.path.join(APP, "data", "daily-order.json")))["order"]
     if order_db != order_file:
         problems.append("daily_order does not match data/daily-order.json")
-    if not set(order_db) <= ids or len(set(order_db)) != len(order_db):
-        problems.append("daily order has unknown or repeated hadiths")
+    if not set(order_db) <= has_en or len(set(order_db)) != len(order_db):
+        problems.append("daily order has untranslated, unknown or repeated hadiths")
 
     # The widgets' file carries titles, grades and takhrij outside the database: same check.
     pool_path = os.path.join(APP, "data", "build", "widget-pool.json")
@@ -91,6 +103,8 @@ def main():
         problems.append("data/build/widget-pool.json is missing")
     else:
         pool = json.load(open(pool_path, encoding="utf-8"))
+        if not {int(hid) for hid in pool["records"]} <= set(order_db):
+            problems.append("widget records include hadiths outside the daily order")
         for hid, langs in pool["records"].items():
             for lang, rec in langs.items():
                 src = expected.get((int(hid), lang))

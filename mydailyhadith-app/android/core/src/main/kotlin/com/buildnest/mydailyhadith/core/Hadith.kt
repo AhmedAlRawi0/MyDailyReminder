@@ -31,14 +31,15 @@ class GradeClassTable(json: String) {
     }
 }
 
+@Serializable
 data class HadithFields(
     val title: String,
-    val text: String,
+    @SerialName("hadith_text") val text: String,
     val explanation: String,
     val benefits: String,
     val grade: String,
     val takhrij: String,
-    val link: String?,
+    val link: String? = null,
 )
 
 data class Translation<T>(val fields: T, val language: ContentLanguage, val isFallback: Boolean)
@@ -52,6 +53,9 @@ fun <T> Map<ContentLanguage, T>.translation(language: ContentLanguage): Translat
 data class HadithRecord(val id: Int, val fields: Map<ContentLanguage, HadithFields>) {
     val arabic get() = fields[ContentLanguage.ar]
     fun translation(language: ContentLanguage) = fields.translation(language)
+    fun showsArabic(language: ContentLanguage, preference: Boolean) =
+        language == ContentLanguage.ar || preference || translation(language) == null
+
     fun source(language: ContentLanguage) = translation(language)?.fields ?: arabic
     fun link(language: ContentLanguage) = source(language)?.link ?: fields[ContentLanguage.en]?.link
 

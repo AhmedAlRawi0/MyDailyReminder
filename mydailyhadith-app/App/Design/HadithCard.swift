@@ -36,8 +36,9 @@ struct HadithCard: View {
                     .mdhText(.caption)
                     .foregroundStyle(MDHColor.inkMuted)
             }
+            if translation == nil { NoTranslationNote() }
             ReadingColumns(allowsSpread: !textSize.isAccessibilitySize) {
-                if model.showsArabic, let arabic = record.arabic {
+                if record.showsArabic(for: model.interfaceLanguage, preference: model.showsArabic), let arabic = record.arabic {
                     ArabicText(arabic.hadithText, style: .hadithAr)
                 }
                 if let translation {

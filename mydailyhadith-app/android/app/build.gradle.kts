@@ -63,6 +63,7 @@ android {
     }
 
     sourceSets["main"].assets.directories.add(layout.buildDirectory.dir("generated/hadithAssets").get().asFile.path)
+    sourceSets["androidTest"].assets.directories.add(layout.buildDirectory.dir("generated/hadithTestAssets").get().asFile.path)
     sourceSets["main"].res.directories.add(layout.buildDirectory.dir("generated/hadithFonts").get().asFile.path)
 }
 
@@ -71,6 +72,12 @@ val data = tasks.register<Exec>("verifyHadithData") {
     workingDir(shared)
     commandLine("sh", "scripts/data/build.sh")
 }
+val testAssets = tasks.register<Sync>("stageHadithTestAssets") {
+    dependsOn(data)
+    from(shared.resolve("data/build/hadiths.json"))
+    into(layout.buildDirectory.dir("generated/hadithTestAssets"))
+}
+tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach { dependsOn(testAssets) }
 val assets = tasks.register<Sync>("stageHadithAssets") {
     dependsOn(data)
     from(shared.resolve("data/build")) {

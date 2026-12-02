@@ -64,3 +64,15 @@ struct TranslationFallbackNote: View {
         }
     }
 }
+
+/// A note about availability, outside the source text.
+struct NoTranslationNote: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.interfaceLanguage != .ar {
+            Text("The source has no translation of this hadith yet.")
+                .mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
+        }
+    }
+}

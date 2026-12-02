@@ -22,15 +22,21 @@ struct AboutView: View {
                         .mdhText(.body)
                     Link(destination: URL(string: "https://hadeethenc.com")!) { Text(verbatim: "HadeethEnc.com") }
                         .buttonStyle(QuietButtonStyle())
-                    ForEach(["en", "fr"], id: \.self) { lang in
+                    ForEach(["ar", "en", "fr"], id: \.self) { lang in
                         if let version = model.sourceMeta("source.\(lang).version"), let updated = model.sourceMeta("source.\(lang).updated") {
-                            Text(lang == "en" ? "English data \(version), updated \(updated)" : "French data \(version), updated \(updated)")
+                            Group {
+                                switch lang {
+                                case "ar": Text("Arabic data \(version), updated \(updated)")
+                                case "en": Text("English data \(version), updated \(updated)")
+                                default: Text("French data \(version), updated \(updated)")
+                                }
+                            }
                                 .mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
                         }
                     }
                     DisclosureGroup {
                         VStack(alignment: .leading, spacing: MDHSpacing.space3) {
-                            ForEach(["en", "fr"], id: \.self) { lang in
+                            ForEach(["ar", "en", "fr"], id: \.self) { lang in
                                 if let header = model.sourceMeta("source.\(lang).header") {
                                     Text(verbatim: header).font(.system(.caption, design: .monospaced))
                                         .foregroundStyle(MDHColor.inkMuted).textSelection(.enabled)

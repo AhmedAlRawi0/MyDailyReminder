@@ -19,7 +19,7 @@ struct ShareCard: View {
                 Text("HadeethEnc no. \(record.id, format: .number.grouping(.never))")
                     .mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
             }
-            if showsArabic, let arabic = record.arabic {
+            if record.showsArabic(for: interface, preference: showsArabic), let arabic = record.arabic {
                 ArabicText(arabic.hadithText, style: .hadithAr, scale: scale)
             }
             if let translation {

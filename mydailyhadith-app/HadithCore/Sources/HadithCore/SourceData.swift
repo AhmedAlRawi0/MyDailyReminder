@@ -15,11 +15,11 @@ public struct SourceMeta: Codable, Sendable {
 public struct SourceHadith: Codable, Sendable {
     public let id: Int
     public let ar: HadithFields
-    public let en: HadithFields
+    public let en: HadithFields?
     public let fr: HadithFields?
 }
 
-/// One language's fields. `link` is absent for Arabic, which the exports do not link.
+/// One language's fields. `link` is absent for Arabic, when sourced from the translated exports.
 public struct HadithFields: Codable, Sendable, Equatable {
     public let title: String
     public let hadithText: String

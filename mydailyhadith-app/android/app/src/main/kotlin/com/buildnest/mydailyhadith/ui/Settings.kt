@@ -253,7 +253,7 @@ internal fun AboutScreen(db: HadithDatabase, onLicense: (String, String) -> Unit
     var showNotice by rememberSaveable { mutableStateOf(false) }
     val metadata by produceState(emptyMap(), db) {
         value = withContext(Dispatchers.IO) {
-            listOf("en", "fr").associateWith { lang ->
+            listOf("ar", "en", "fr").associateWith { lang ->
                 listOf("version", "updated", "header").map { db.meta("source.$lang.$it").orEmpty() }
             }
         }
@@ -266,7 +266,11 @@ internal fun AboutScreen(db: HadithDatabase, onLicense: (String, String) -> Unit
             Quiet("HadeethEnc.com", { openExternal(context, "https://hadeethenc.com") })
             for ((lang, values) in metadata) {
                 val (version, updated, _) = values
-                val resource = if (lang == "en") R.string.english_data_updated else R.string.french_data_updated
+                val resource = when (lang) {
+                    "ar" -> R.string.arabic_data_updated
+                    "en" -> R.string.english_data_updated
+                    else -> R.string.french_data_updated
+                }
                 Label(stringResource(resource, version, updated), Type.caption, color = colors.inkMuted)
             }
             Quiet(stringResource(R.string.hadeethenc_s_notice), { showNotice = !showNotice })

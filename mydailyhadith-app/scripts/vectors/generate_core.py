@@ -307,14 +307,14 @@ def main():
                        + [{"takhrij_ar": "رواه البخاري من حديث أنس بن مالك", "out": ["bukhari"]}],
     }
     # Display rules: hand cases plus real grade, takhrij and benefits fields, copied by script.
-    grades = sorted({h[l]["grade"] for h in data for l in ("ar", "en") } | {h["fr"]["grade"] for h in data if h["fr"]})
-    takhrijs = sorted({h["en"]["takhrij"] for h in data})
+    grades = sorted({h[l]["grade"] for h in data for l in ("ar", "en") if h[l]} | {h["fr"]["grade"] for h in data if h["fr"]})
+    takhrijs = sorted({h["en"]["takhrij"] for h in data if h["en"]})
     hand_unwrap = ["[Authentic hadith]", "Authentic hadith", "[a] and [b]", "[[x]]", "[x", "x]", "[]", "[", "", "[a]b]"]
     vectors["unwrapped"] = [{"in": s, "out": unwrapped(s)} for s in hand_unwrap + grades[:12] + takhrijs[:6]]
     assert unwrapped("[a] and [b]") == "[a] and [b]" and unwrapped("[[x]]") == "[x]" and unwrapped("[]") == ""
     vectors["isLongGrade"] = [{"in": g, "out": is_long_grade(g)} for g in grades if is_long_grade(g)][:8] \
         + [{"in": g, "out": is_long_grade(g)} for g in grades if not is_long_grade(g)][:8]
-    benefits = [h["en"]["benefits"] for h in data if h["en"]["benefits"]][:3] + [h["ar"]["benefits"] for h in data][:3]
+    benefits = [h["en"]["benefits"] for h in data if h["en"] and h["en"]["benefits"]][:3] + [h["ar"]["benefits"] for h in data][:3]
     vectors["benefitLines"] = [{"in": b, "out": benefit_lines(b)} for b in benefits] \
         + [{"in": s, "out": benefit_lines(s)} for s in ["", "\n\n", "a\n\nb\n", "  \nc", "a\r\nb"]]
     vectors["hasContent"] = [{"in": s, "out": has_content(s)} for s in ["", " ", " \n\t", "x", " x "]]
@@ -332,7 +332,7 @@ def main():
         "cases": [{"day": d, "all": widget_pick(order, set(order), fitting, d),
                    "available": widget_pick(order, fr_ids, fitting, d)} for d in [0, 1, 2, 3, 39, -1, 1000]],
     }
-    titles = [h["en"]["title"] for h in data]
+    titles = [h["en"]["title"] for h in data if h["en"]]
     near = sorted(titles, key=lambda t: abs(len(t) - 110))[:6]
     vectors["reminderBody"] = [{"in": t, "out": reminder_body(t)} for t in near + ["", " ", titles[0]]]
     assert any(v["out"] is None for v in vectors["reminderBody"]) and any(v["out"] for v in vectors["reminderBody"])
@@ -385,6 +385,13 @@ def main():
         if fr:
             copies.append({"arabic": ar["hadith_text"], "translation": fr["hadith_text"], "grade": fr["grade"], "takhrij": fr["takhrij"], "link": fr["link"],
                            "out": reference_copy(ar["hadith_text"], fr["hadith_text"], fr["grade"], fr["takhrij"], fr["link"])})
+    arabic_only = next(h for h in data if h["id"] == 3057)
+    assert arabic_only["en"] is None and arabic_only["fr"] is None
+    ar = arabic_only["ar"]
+    expected_copy = reference_copy(ar["hadith_text"], None, ar["grade"], ar["takhrij"], ar["link"])
+    copies.append({"arabic": ar["hadith_text"], "translation": None, "grade": ar["grade"],
+                   "takhrij": ar["takhrij"], "link": ar["link"], "out": expected_copy})
+    vectors["arabicOnly"] = {"record": arabic_only, "copy": expected_copy}
     copies.append({"arabic": "a", "translation": "", "grade": "", "takhrij": "[t]", "link": None, "out": reference_copy("a", "", "", "[t]", None)})
     assert copies[-1]["out"] == "a\n\nt"
     vectors["referenceCopy"] = copies

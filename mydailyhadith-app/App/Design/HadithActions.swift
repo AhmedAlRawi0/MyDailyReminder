@@ -62,7 +62,7 @@ private struct ShareMenu: View {
                 }
             }
             ShareLink(item: model.referenceText(for: record)) { Label("Share as text", systemImage: "text.quote") }
-            if let link = record.translation(for: model.interfaceLanguage)?.fields.link ?? record.fields[.en]?.link,
+            if let link = record.sourceLink(for: model.interfaceLanguage),
                let url = URL(string: link) {
                 ShareLink(item: url) { Label("Share HadeethEnc link", systemImage: "link") }
             }

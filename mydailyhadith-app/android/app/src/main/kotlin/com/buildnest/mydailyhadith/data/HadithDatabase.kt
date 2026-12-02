@@ -56,6 +56,8 @@ internal class HadithDatabase private constructor(private val db: SQLiteDatabase
         return if (fields.isEmpty()) null else HadithRecord(id, fields)
     }
 
+    fun allIDs() = rows("SELECT id FROM hadith ORDER BY id") { getInt(0) }
+
     fun meta(key: String) = rows("SELECT value FROM meta WHERE key = ?", key) { getString(0) }.firstOrNull()
 
     fun summaries(ids: List<Int>): Map<Int, Map<ContentLanguage, Summary>> {

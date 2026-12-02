@@ -13,6 +13,7 @@
     <string name="adding_a_hadith_to_a_folder_also_saves_it">"إضافة الحديث إلى مجلد تحفظه أيضًا."</string>
     <string name="app_name">"حديث اليوم"</string>
     <string name="appearance">"المظهر"</string>
+    <string name="arabic_data_updated">"البيانات العربية %1$s، حُدّثت في %2$s"</string>
     <string name="authentic">"صحيح"</string>
     <string name="back">"رجوع"</string>
     <string name="back_to_today">"العودة إلى اليوم"</string>
@@ -134,6 +135,7 @@
     <string name="text_size">"حجم النص"</string>
     <string name="text_size_value">"حجم النص: %1$s"</string>
     <string name="the_hadiths_could_not_be_loaded">"تعذّر تحميل الأحاديث"</string>
+    <string name="the_source_has_no_translation_of_this_hadith_yet">"لا يوفّر المصدر ترجمة لهذا الحديث بعد."</string>
     <string name="time">"الوقت"</string>
     <string name="today">"اليوم"</string>
     <string name="today_s_hadith">"حديث اليوم"</string>

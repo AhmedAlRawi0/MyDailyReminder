@@ -469,6 +469,28 @@
         }
       }
     },
+    "Arabic data %@, updated %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات العربية %1$@، حُدّثت في %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arabic data %1$@, updated %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données arabes %1$@, mises à jour le %2$@"
+          }
+        }
+      }
+    },
     "Authentic": {
       "localizations": {
         "ar": {
@@ -1930,6 +1952,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La source ne propose pas encore de traduction française de ce hadith."
+          }
+        }
+      }
+    },
+    "The source has no translation of this hadith yet.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوفّر المصدر ترجمة لهذا الحديث بعد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La source ne propose pas encore de traduction de ce hadith."
           }
         }
       }

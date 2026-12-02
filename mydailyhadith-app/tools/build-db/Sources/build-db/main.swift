@@ -53,7 +53,7 @@ for c in categories["ar"]! {
 @MainActor func subtree(_ id: Int) -> [Int] { [id] + (children[id] ?? []).flatMap(subtree) }
 var pool = Set<Int>()
 for r in poolRoots { for t in subtree(r) { pool.formUnion(membership[String(t)] ?? []) } }
-pool.formIntersection(ids)
+pool.formIntersection(source.hadiths.lazy.filter { $0.en != nil }.map(\.id))
 guard !pool.isEmpty else { fail("daily pool is empty") }
 
 struct OrderFile: Codable { var note: String; var order: [Int] }
@@ -102,7 +102,7 @@ PRAGMA journal_mode = OFF;
 PRAGMA page_size = 4096;
 BEGIN;
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE TABLE hadith(id INTEGER PRIMARY KEY, grade_class TEXT NOT NULL, has_fr INTEGER NOT NULL);
+CREATE TABLE hadith(id INTEGER PRIMARY KEY, grade_class TEXT NOT NULL, has_en INTEGER NOT NULL, has_fr INTEGER NOT NULL);
 CREATE TABLE hadith_text(
   hadith_id INTEGER NOT NULL, lang TEXT NOT NULL,
   title TEXT NOT NULL, hadith_text TEXT NOT NULL, explanation TEXT NOT NULL, benefits TEXT NOT NULL,
@@ -122,7 +122,9 @@ let languages: [(code: String, index: Int)] = [("ar", 0), ("en", 1), ("fr", 2)]
     switch lang { case "ar": h.ar; case "en": h.en; default: h.fr }
 }
 
-insert("INSERT INTO hadith VALUES (?,?,?)", source.hadiths.map { [$0.id, gradeClassOf[$0.id]!.rawValue, $0.fr == nil ? 0 : 1] })
+insert("INSERT INTO hadith VALUES (?,?,?,?)", source.hadiths.map {
+    [$0.id, gradeClassOf[$0.id]!.rawValue, $0.en == nil ? 0 : 1, $0.fr == nil ? 0 : 1]
+})
 var textRows: [[Any?]] = [], searchRows: [[Any?]] = [], collectionRows: [[Any?]] = []
 for h in source.hadiths {
     for (lang, li) in languages {
@@ -149,7 +151,7 @@ insert("INSERT INTO topic VALUES (?,?,?,?,?)", topicRows)
 insert("INSERT INTO hadith_topic VALUES (?,?)", topicLinks)
 insert("INSERT INTO daily_order VALUES (?,?)", order.enumerated().map { [$0.offset, $0.element] })
 
-var metaRows: [[Any?]] = [["schema", "1"]]
+var metaRows: [[Any?]] = [["schema", "2"]]
 for (lang, m) in source.sources.sorted(by: { $0.key < $1.key }) {
     metaRows.append(["source.\(lang).version", m.version])
     metaRows.append(["source.\(lang).updated", m.updated])

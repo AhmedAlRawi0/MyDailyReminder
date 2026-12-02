@@ -99,7 +99,7 @@ internal class ShareCard private constructor(
             )
             val fixed = 2 * pad + maxOf(dara, header.height) + footer.sumOf { it.height } + 2 * gap
             fun blocks(scale: Float): List<Pair<PrintLayout, Int>> = buildList {
-                record.arabic?.text?.takeIf { (showArabic || language == ContentLanguage.ar) && DisplayText.hasContent(it) }?.let {
+                record.arabic?.text?.takeIf { record.showsArabic(language, showArabic) && DisplayText.hasContent(it) }?.let {
                     add(layout(it, Type.hadithAr, ContentLanguage.ar, scale) to pixels(Spacing.space5.value, density))
                 }
                 translation?.fields?.text?.takeIf(DisplayText::hasContent)?.let {

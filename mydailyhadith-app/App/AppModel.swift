@@ -70,7 +70,7 @@ final class AppModel {
         let source = translation?.fields ?? record.arabic
         return ReferenceText.copy(arabic: record.arabic?.hadithText, translation: translation?.fields.hadithText,
                                   grade: source?.grade ?? "", takhrij: source?.takhrij ?? "",
-                                  link: translation?.fields.link ?? record.fields[.en]?.link)
+                                  link: record.sourceLink(for: interfaceLanguage))
     }
 
     func copy(_ record: HadithRecord) {

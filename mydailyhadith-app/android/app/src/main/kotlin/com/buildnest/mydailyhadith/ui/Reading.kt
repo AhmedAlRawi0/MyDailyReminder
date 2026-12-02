@@ -148,7 +148,7 @@ internal fun ReaderScreen(
                 if (saved.isSaved(record.id)) Note(record.id, saved, changeSaved)
 
                 val translation = record.translation(language)
-                val arabic = record.arabic.takeIf { settings.showArabic || language == ContentLanguage.ar }
+                val arabic = record.arabic.takeIf { record.showsArabic(language, settings.showArabic) }
                 val sections = listOf(
                     Triple(R.string.explanation, arabic?.explanation, translation?.fields?.explanation),
                     Triple(R.string.benefits, arabic?.benefits, translation?.fields?.benefits),
@@ -192,9 +192,10 @@ private fun HadithRecord?.hasTwoLanguages(language: ContentLanguage, settings: S
 @Composable
 private fun HadithText(record: HadithRecord, language: ContentLanguage, settings: Settings, spread: Boolean) {
     val arabic = record.arabic?.text?.takeIf {
-        (settings.showArabic || language == ContentLanguage.ar) && DisplayText.hasContent(it)
+        record.showsArabic(language, settings.showArabic) && DisplayText.hasContent(it)
     }
     val translation = record.translation(language)?.takeIf { DisplayText.hasContent(it.fields.text) }
+    if (translation == null) NoTranslationNote(language)
     ReadingColumns(
         spread,
         arabic = arabic?.let { text -> { Source(text, ContentLanguage.ar, Type.hadithAr, settings.textScale) } },
@@ -272,5 +273,12 @@ private fun ReadingSteps(previous: Boolean, next: Boolean, step: (Int) -> Unit) 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
         if (previous) OutlinedButton({ step(-1) }) { Label(stringResource(R.string.previous), Type.label, color = colors.lapis) }
         if (next) OutlinedButton({ step(1) }) { Label(stringResource(R.string.next_hadith), Type.label, color = colors.lapis) }
+    }
+}
+
+@Composable
+internal fun NoTranslationNote(language: ContentLanguage) {
+    if (language != ContentLanguage.ar) {
+        Label(stringResource(R.string.the_source_has_no_translation_of_this_hadith_yet), Type.caption, color = colors.inkMuted)
     }
 }
