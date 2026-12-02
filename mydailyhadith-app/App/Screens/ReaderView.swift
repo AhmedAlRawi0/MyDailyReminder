@@ -5,16 +5,22 @@ import SwiftUI
 struct ReaderView: View {
     @Environment(AppModel.self) private var model
     let route: ReaderRoute
-    @State private var index: Int
+    @State private var localIndex: Int
+    private let position: Binding<Int>?
+    private let keepsTabs: Bool
     @State private var showsDisplayOptions = false
 
-    init(route: ReaderRoute) {
+    init(route: ReaderRoute, position: Binding<Int>? = nil, keepsTabs: Bool = false) {
         self.route = route
-        _index = State(initialValue: route.index)
+        self.position = position
+        self.keepsTabs = keepsTabs
+        _localIndex = State(initialValue: route.index)
     }
 
+    private var selection: Binding<Int> { position ?? $localIndex }
+
     var body: some View {
-        TabView(selection: $index) {
+        TabView(selection: selection) {
             ForEach(Array(route.ids.enumerated()), id: \.offset) { position, id in
                 ReaderPage(id: id).tag(position)
             }
@@ -23,7 +29,7 @@ struct ReaderView: View {
         .background(MDHColor.paper)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(MDHColor.paper, for: .navigationBar, .bottomBar)
-        .toolbar(.hidden, for: .tabBar)  // a reading screen: Previous and Next take the bottom
+        .toolbar(keepsTabs ? .automatic : .hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showsDisplayOptions = true } label: {
@@ -34,11 +40,11 @@ struct ReaderView: View {
                 }
             }
             ToolbarItemGroup(placement: .bottomBar) {
-                Button { withAnimation { index -= 1 } } label: { Label("Previous", systemImage: "chevron.backward") }
-                    .disabled(index == 0)
+                Button { withAnimation { selection.wrappedValue -= 1 } } label: { Label("Previous", systemImage: "chevron.backward") }
+                    .disabled(selection.wrappedValue == 0)
                 Spacer()
-                Button { withAnimation { index += 1 } } label: { Label("Next", systemImage: "chevron.forward") }
-                    .disabled(index >= route.ids.count - 1)
+                Button { withAnimation { selection.wrappedValue += 1 } } label: { Label("Next", systemImage: "chevron.forward") }
+                    .disabled(selection.wrappedValue >= route.ids.count - 1)
             }
         }
     }
@@ -71,17 +77,24 @@ private struct DisplayOptions: View {
 
 private struct ReaderPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     let id: Int
     @State private var editingNote = false
 
     var body: some View {
         ScrollView {
             if let record = model.hadith(id) {
-                content(record).frame(maxWidth: 640).frame(maxWidth: .infinity)
+                let paired = allowsSpread && model.showsArabic && record.arabic != nil
+                    && record.translation(for: model.interfaceLanguage) != nil
+                content(record)
+                    .frame(maxWidth: paired ? ReadingMeasure.spread : ReadingMeasure.single)
+                    .frame(maxWidth: .infinity)
             }
         }
         .background(MDHColor.paper)
     }
+
+    private var allowsSpread: Bool { !textSize.isAccessibilitySize && model.settings.textScale <= 1.25 }
 
     @ViewBuilder
     private func content(_ record: HadithRecord) -> some View {
@@ -97,12 +110,17 @@ private struct ReaderPage: View {
                     Text("HadeethEnc no. \(record.id, format: .number.grouping(.never))")
                         .mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
                 }
-                if let arabic { ArabicText(arabic.hadithText, style: .hadithAr, scale: scale) }
-                if let translation {
-                    if translation.isFallback { TranslationFallbackNote() }
-                    SourceText(translation.fields.hadithText, language: translation.language)
-                        .mdhText(.hadith, scale: scale)
-                        .foregroundStyle(MDHColor.ink)
+                ReadingColumns(allowsSpread: allowsSpread) {
+                    if let arabic { ArabicText(arabic.hadithText, style: .hadithAr, scale: scale) }
+                    if let translation {
+                        VStack(alignment: .leading, spacing: MDHSpacing.space2) {
+                            if translation.isFallback { TranslationFallbackNote() }
+                            SourceText(translation.fields.hadithText, language: translation.language)
+                                .mdhText(.hadith, scale: scale)
+                                .foregroundStyle(MDHColor.ink)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
                 if let source { SourceLine(fields: source, language: translation?.language ?? .ar) }
             }
@@ -138,9 +156,12 @@ private struct ReaderPage: View {
         if a != nil || t != nil {
             VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                 SectionHeading(title)
-                if let a { ArabicText(a, style: .explanationAr, scale: scale) }
-                if let t, let language {
-                    SourceText(t, language: language).mdhText(.explanation, scale: scale).foregroundStyle(MDHColor.ink)
+                ReadingColumns(allowsSpread: allowsSpread, spacing: MDHSpacing.space3) {
+                    if let a { ArabicText(a, style: .explanationAr, scale: scale) }
+                    if let t, let language {
+                        SourceText(t, language: language).mdhText(.explanation, scale: scale).foregroundStyle(MDHColor.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
             }
         }
@@ -153,18 +174,20 @@ private struct ReaderPage: View {
         if !a.isEmpty || !t.isEmpty {
             VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                 SectionHeading("Benefits")
-                if !a.isEmpty {
-                    VStack(alignment: .leading, spacing: MDHSpacing.space2) {
-                        ForEach(Array(a.enumerated()), id: \.offset) { _, line in
-                            ArabicText(line, style: .explanationAr, scale: scale)
+                ReadingColumns(allowsSpread: allowsSpread, spacing: MDHSpacing.space3) {
+                    if !a.isEmpty {
+                        VStack(alignment: .leading, spacing: MDHSpacing.space2) {
+                            ForEach(Array(a.enumerated()), id: \.offset) { _, line in
+                                ArabicText(line, style: .explanationAr, scale: scale)
+                            }
                         }
                     }
-                }
-                if !t.isEmpty, let language {
-                    VStack(alignment: .leading, spacing: MDHSpacing.space2) {
-                        ForEach(Array(t.enumerated()), id: \.offset) { _, line in
-                            SourceText(line, language: language).mdhText(.explanation, scale: scale)
-                                .foregroundStyle(MDHColor.ink)
+                    if !t.isEmpty, let language {
+                        VStack(alignment: .leading, spacing: MDHSpacing.space2) {
+                            ForEach(Array(t.enumerated()), id: \.offset) { _, line in
+                                SourceText(line, language: language).mdhText(.explanation, scale: scale)
+                                    .foregroundStyle(MDHColor.ink)
+                            }
                         }
                     }
                 }

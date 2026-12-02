@@ -3,6 +3,7 @@ package com.buildnest.mydailyhadith.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +21,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import com.buildnest.mydailyhadith.R
 import com.buildnest.mydailyhadith.core.*
 import com.buildnest.mydailyhadith.data.*
@@ -35,6 +37,7 @@ internal fun SearchScreen(
     db: HadithDatabase, language: ContentLanguage, text: String, onText: (String) -> Unit,
     filters: SearchFilters, onFilters: (SearchFilters) -> Unit,
     onTopic: (Int) -> Unit, onReader: (List<Int>, Int) -> Unit,
+    scroll: LazyListState, selectedHadith: Int? = null,
 ) {
     val query = remember(text) { SearchQuery.parse(text) }
     val active = !query.isEmpty || filters.active
@@ -53,7 +56,8 @@ internal fun SearchScreen(
     }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.widthIn(max = ReadingMeasure.single).fillMaxSize(),
+        state = scroll,
         contentPadding = PaddingValues(Spacing.space4),
         verticalArrangement = Arrangement.spacedBy(Spacing.space3),
     ) {
@@ -107,7 +111,7 @@ internal fun SearchScreen(
                 if (found.ids.isEmpty()) item { Label(stringResource(R.string.search_empty)) }
                 items(found.ids, key = { "result-$it" }) { id ->
                     found.summaries[id]?.let { fields ->
-                        ResultRow(fields, language, query) {
+                        ResultRow(fields, language, query, isSelected = id == selectedHadith) {
                             focus.clearFocus()
                             onReader(found.ids, found.ids.indexOf(id))
                         }
@@ -197,13 +201,18 @@ internal fun TopicRow(topic: Topic, language: ContentLanguage, onClick: (Int) ->
 @Composable
 internal fun ResultRow(
     fields: Map<ContentLanguage, Summary>, language: ContentLanguage, query: SearchQuery? = null,
-    onOpen: () -> Unit,
+    isSelected: Boolean = false, onOpen: () -> Unit,
 ) {
     val ar = fields[ContentLanguage.ar]
     val translation = fields.translation(language)
     val source = translation?.fields ?: ar ?: return
     val displayedLanguage = translation?.language ?: ContentLanguage.ar
-    CardPanel(Modifier.clickable(onClick = onOpen).semantics(mergeDescendants = true) {}, compact = true) {
+    CardPanel(
+        Modifier.clickable(onClick = onOpen).semantics(mergeDescendants = true) {
+            if (isSelected) selected = true
+        },
+        compact = true, selected = isSelected,
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space2), verticalAlignment = Alignment.Top) {
             Dara(small = true)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.space2)) {
@@ -223,7 +232,7 @@ internal fun ResultRow(
 @Composable
 internal fun TopicScreen(
     db: HadithDatabase, id: Int, language: ContentLanguage, onTopic: (Int) -> Unit,
-    onReader: (List<Int>, Int) -> Unit, onSearch: () -> Unit,
+    onReader: (List<Int>, Int) -> Unit, onSearch: () -> Unit, selectedHadith: Int? = null,
 ) {
     val topic = db.topics.firstOrNull { it.id == id } ?: return
     val children = remember(db, id) { db.topics.filter { it.parentId == id } }
@@ -231,7 +240,7 @@ internal fun TopicScreen(
         value = withContext(Dispatchers.IO) { db.topicIds(id).let { SearchResults(it, db.summaries(it)) } }
     }
     LazyColumn(
-        Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.space4),
+        Modifier.widthIn(max = ReadingMeasure.single).fillMaxSize(), contentPadding = PaddingValues(Spacing.space4),
         verticalArrangement = Arrangement.spacedBy(Spacing.space3),
     ) {
         item {
@@ -246,7 +255,9 @@ internal fun TopicScreen(
         val found = results
         if (found == null) item { CircularProgressIndicator() }
         else items(found.ids, key = { "result-$it" }) { hadith ->
-            found.summaries[hadith]?.let { ResultRow(it, language) { onReader(found.ids, found.ids.indexOf(hadith)) } }
+            found.summaries[hadith]?.let {
+                ResultRow(it, language, isSelected = hadith == selectedHadith) { onReader(found.ids, found.ids.indexOf(hadith)) }
+            }
         }
     }
 }

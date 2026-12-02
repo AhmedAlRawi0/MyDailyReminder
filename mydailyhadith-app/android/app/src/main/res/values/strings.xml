@@ -22,6 +22,7 @@
     <string name="change_language">"Change language"</string>
     <string name="clear">"Clear"</string>
     <string name="clear_filters">"Clear filters"</string>
+    <string name="close_reader">"Close reader"</string>
     <string name="collection">"Collection"</string>
     <string name="copied_with_reference">"Copied with reference"</string>
     <string name="copy">"Copy"</string>
@@ -105,6 +106,7 @@
     <string name="search_hadith">"Search hadith"</string>
     <string name="search_in_this_topic">"Search in this topic"</string>
     <string name="search_placeholder">"Search hadith: a word, a topic, a narrator"</string>
+    <string name="select_a_hadith_to_read">"Select a hadith to read"</string>
     <string name="settings">"Settings"</string>
     <string name="share">"Share"</string>
     <string name="share_as_image">"Share as image"</string>

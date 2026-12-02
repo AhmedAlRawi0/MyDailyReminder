@@ -157,10 +157,16 @@ internal fun Dara(small: Boolean = false) {
 }
 
 @Composable
-internal fun CardPanel(modifier: Modifier = Modifier, compact: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+internal fun CardPanel(
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    selected: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     val shape = RoundedCornerShape(if (compact) Radius.radiusMd else Radius.radiusLg)
     Column(
-        modifier.fillMaxWidth().background(colors.surface, shape).border(1.dp, colors.hairline, shape)
+        modifier.fillMaxWidth().background(colors.surface, shape)
+            .border(1.dp, if (selected) colors.lapis else colors.hairline, shape)
             .padding(if (compact) Spacing.space4 else Spacing.space5),
         verticalArrangement = Arrangement.spacedBy(if (compact) Spacing.space2 else Spacing.space4),
         content = content,

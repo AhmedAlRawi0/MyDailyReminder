@@ -9,10 +9,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
@@ -24,8 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,8 +51,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 private enum class Tab(val title: Int) {
-    today(R.string.today), search(R.string.search), saved(R.string.saved), settings(R.string.settings);
-
+    today(R.string.today), search(R.string.search), saved(R.string.saved), settings(R.string.settings),
 }
 
 @Serializable
@@ -60,10 +64,21 @@ internal sealed interface Detail {
     @Serializable data class License(val name: String, val asset: String) : Detail
 }
 
-private val detailSaver = Saver<List<Detail>, String>(
+private val routesSaver = Saver<Map<String, List<Detail>>, String>(
     save = { localJson.encodeToString(it) },
     restore = { localJson.decodeFromString(it) },
 )
+
+private val filtersSaver = Saver<SearchFilters, String>(
+    save = { localJson.encodeToString(it) },
+    restore = { localJson.decodeFromString(it) },
+)
+
+internal object ReadingMeasure {
+    val single = 640.dp
+    val spread = 1080.dp
+    val minimumPassage = 324.dp
+}
 
 @Composable
 internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenHadith?, consume: (OpenHadith) -> Unit) {
@@ -74,9 +89,15 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     val settings by repository.settings.collectAsStateWithLifecycle()
     val saved by repository.saved.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(Tab.today) }
-    var details by rememberSaveable(stateSaver = detailSaver) { mutableStateOf(emptyList<Detail>()) }
+    var routes by rememberSaveable(stateSaver = routesSaver) { mutableStateOf(emptyMap<String, List<Detail>>()) }
+    val details = routes[tab.name].orEmpty()
+    fun setDetails(value: List<Detail>, destination: Tab = tab) {
+        routes = routes + (destination.name to value)
+    }
     var text by rememberSaveable { mutableStateOf("") }
-    var filters by remember { mutableStateOf(SearchFilters()) }
+    var filters by rememberSaveable(stateSaver = filtersSaver) { mutableStateOf(SearchFilters()) }
+    val searchScroll = rememberLazyListState()
+    val savedScroll = rememberLazyListState()
     var date by remember(resumedDate) { mutableStateOf(resumedDate) }
     var offset by rememberSaveable { mutableIntStateOf(0) }
     var offsetDate by rememberSaveable { mutableLongStateOf(resumedDate.toEpochDay()) }
@@ -107,14 +128,15 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     LaunchedEffect(open, database) {
         if (open != null && database != null) {
             val record = withContext(Dispatchers.IO) { database.hadith(open.id) }
-            if (record != null) details = listOf(Detail.Reader(listOf(open.id), 0))
+            if (record != null) {
+                setDetails(listOf(Detail.Reader(listOf(open.id), 0)), Tab.today)
+                tab = Tab.today
+            }
             consume(open)
         }
     }
 
-    fun navigate(detail: Detail) { details = details + detail }
-    fun back() { details = details.dropLast(1) }
-    fun reader(ids: List<Int>, index: Int) { navigate(Detail.Reader(ids, index)) }
+    fun back() { setDetails(details.dropLast(1)) }
     fun setSettings(change: (Settings) -> Settings) {
         try {
             val previous = repository.settings.value
@@ -146,90 +168,168 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     val layout = if (language == ContentLanguage.ar) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layout) {
         RootTheme(settings.appearance) {
-            val detail = details.lastOrNull()
-            Scaffold(
-                containerColor = colors.paper,
-                bottomBar = {
-                    if (detail == null && settings.onboardingCompleted) {
-                        NavigationBar(containerColor = colors.surface, tonalElevation = androidx.compose.ui.unit.Dp.Hairline) {
-                            for (item in Tab.entries) {
-                                NavigationBarItem(
-                                    selected = tab == item, onClick = { tab = item },
-                                    icon = {
-                                        when (item) {
-                                            Tab.today -> Icon(painterResource(R.drawable.ic_today), null)
-                                            Tab.search -> Icon(Icons.Outlined.Search, null)
-                                            Tab.saved -> Icon(painterResource(R.drawable.ic_bookmark), null)
-                                            Tab.settings -> Icon(Icons.Outlined.Settings, null)
-                                        }
-                                    },
-                                    label = { Label(stringResource(item.title), Type.caption, color = if (tab == item) colors.lapis else colors.inkMuted) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = colors.lapis, unselectedIconColor = colors.inkMuted,
-                                        indicatorColor = colors.lapisTint,
-                                    ),
-                                )
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val fontScale = LocalDensity.current.fontScale
+                val rail = maxWidth >= 600.dp && maxHeight >= 320.dp && settings.onboardingCompleted
+                val split = rail && maxWidth >= 840.dp && fontScale < 1.6f &&
+                    (tab == Tab.search || tab == Tab.saved)
+                val readerStart = if (split) details.indexOfFirst { it is Detail.Reader } else -1
+                val leading = if (readerStart >= 0) details.take(readerStart) else details
+                val leadingWidth = (maxWidth * 0.38f).coerceIn(300.dp, 400.dp)
+                val displayedHadith = (details.lastOrNull() as? Detail.Reader)?.let { it.ids.getOrNull(it.index) }
+
+                Scaffold(
+                    containerColor = colors.paper,
+                    bottomBar = {
+                        if (!rail && details.isEmpty() && settings.onboardingCompleted) {
+                            BottomNavigation(tab) { tab = it }
+                        }
+                    },
+                ) { padding ->
+                    Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
+                        if (rail) SideNavigation(tab) { tab = it }
+                        if (database == null) {
+                            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                                if (openedDatabase?.isFailure == true) {
+                                    Label(stringResource(R.string.the_hadiths_could_not_be_loaded), modifier = Modifier.padding(Spacing.space4))
+                                } else CircularProgressIndicator()
                             }
-                        }
-                    }
-                },
-            ) { padding ->
-                Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
-                    if (database == null) {
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            if (openedDatabase?.isFailure == true) {
-                                Label(stringResource(R.string.the_hadiths_could_not_be_loaded), modifier = Modifier.padding(Spacing.space4))
-                            } else CircularProgressIndicator()
-                        }
-                    } else {
-                        if (detail != null) {
-                            Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.space2), verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(::back) {
-                                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), tint = colors.lapis)
+                        } else {
+                            val pane: @Composable (Detail?, Int?, () -> Unit, (Detail) -> Unit) -> Unit =
+                                { detail, selection, backAction, navigate ->
+                                    fun reader(ids: List<Int>, index: Int) = navigate(Detail.Reader(ids, index))
+                                    Column(Modifier.fillMaxSize()) {
+                                        if (detail != null) BackControl(backAction, closeReader = split && detail is Detail.Reader && details.size == readerStart + 1)
+                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                                            when (detail) {
+                                                is Detail.Reader -> ReaderScreen(
+                                                    database, detail.ids.getOrNull(detail.index), language, settings, saved, ::setSaved, ::setSettings,
+                                                    onTopics = { navigate(Detail.Topic(it)) }, canPrevious = detail.index > 0,
+                                                    canNext = detail.index < detail.ids.lastIndex,
+                                                    onStep = { step ->
+                                                        val index = detail.index + step
+                                                        if (index in detail.ids.indices) setDetails(details.dropLast(1) + detail.copy(index = index))
+                                                    },
+                                                )
+                                                is Detail.Topic -> TopicScreen(
+                                                    database, detail.id, language, onTopic = { navigate(Detail.Topic(it)) }, onReader = ::reader,
+                                                    onSearch = {
+                                                        filters = filters.copy(topicId = detail.id)
+                                                        setDetails(emptyList(), Tab.search)
+                                                        tab = Tab.search
+                                                    },
+                                                    selectedHadith = selection,
+                                                )
+                                                is Detail.Folder -> SavedScreen(
+                                                    database, language, saved, detail.id, ::setSaved, { navigate(Detail.Folder(it)) }, ::reader,
+                                                    selectedHadith = selection,
+                                                )
+                                                Detail.About -> AboutScreen(database) { name, file -> navigate(Detail.License(name, file)) }
+                                                Detail.Widget -> WidgetHelp()
+                                                is Detail.License -> LicenseScreen(detail.name, detail.asset)
+                                                null -> if (!settings.onboardingCompleted) {
+                                                    Onboarding(database, language, today, settings, ::setSettings)
+                                                } else when (tab) {
+                                                    Tab.today -> TodayScreen(
+                                                        database, today, offset, language, locale, settings, saved, ::setSaved, ::reader,
+                                                        step = { offset += it }, reset = { offset = 0 },
+                                                    )
+                                                    Tab.search -> SearchScreen(
+                                                        database, language, text, { text = it }, filters, { filters = it },
+                                                        { navigate(Detail.Topic(it)) }, ::reader, scroll = searchScroll,
+                                                        selectedHadith = selection,
+                                                    )
+                                                    Tab.saved -> SavedScreen(
+                                                        database, language, saved, null, ::setSaved, { navigate(Detail.Folder(it)) }, ::reader,
+                                                        scroll = savedScroll, selectedHadith = selection,
+                                                    )
+                                                    Tab.settings -> SettingsScreen(language, settings, ::setSettings, navigate)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            Box(if (split) Modifier.width(leadingWidth) else Modifier.weight(1f)) {
+                                pane(leading.lastOrNull(), displayedHadith.takeIf { split }, { setDetails(leading.dropLast(1)) }) {
+                                    setDetails(leading + it)
                                 }
                             }
-                        }
-                        when (detail) {
-                            is Detail.Reader -> ReaderScreen(
-                                database, detail.ids.getOrNull(detail.index), language, settings, saved, ::setSaved, ::setSettings,
-                                onTopics = { navigate(Detail.Topic(it)) }, canPrevious = detail.index > 0,
-                                canNext = detail.index < detail.ids.lastIndex,
-                                onStep = { step ->
-                                    val index = detail.index + step
-                                    if (index in detail.ids.indices) details = details.dropLast(1) + detail.copy(index = index)
-                                },
-                            )
-                            is Detail.Topic -> TopicScreen(
-                                database, detail.id, language, onTopic = { navigate(Detail.Topic(it)) }, onReader = ::reader,
-                                onSearch = {
-                                    filters = filters.copy(topicId = detail.id)
-                                    details = emptyList()
-                                    tab = Tab.search
-                                },
-                            )
-                            is Detail.Folder -> SavedScreen(
-                                database, language, saved, detail.id, ::setSaved, { navigate(Detail.Folder(it)) }, ::reader,
-                            )
-                            Detail.About -> AboutScreen(database) { name, file -> navigate(Detail.License(name, file)) }
-                            Detail.Widget -> WidgetHelp()
-                            is Detail.License -> LicenseScreen(detail.name, detail.asset)
-                            null -> if (!settings.onboardingCompleted) {
-                                Onboarding(database, language, today, settings, ::setSettings)
-                            } else when (tab) {
-                                Tab.today -> TodayScreen(
-                                    database, today, offset, language, locale, settings, saved, ::setSaved, ::reader,
-                                    step = { offset += it }, reset = { offset = 0 },
-                                )
-                                Tab.search -> SearchScreen(
-                                    database, language, text, { text = it }, filters, { filters = it },
-                                    { navigate(Detail.Topic(it)) }, ::reader,
-                                )
-                                Tab.saved -> SavedScreen(database, language, saved, null, ::setSaved, { navigate(Detail.Folder(it)) }, ::reader)
-                                Tab.settings -> SettingsScreen(language, settings, ::setSettings, ::navigate)
+                            if (split) {
+                                VerticalDivider(color = colors.hairline)
+                                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                                    if (readerStart >= 0) {
+                                        pane(details.last(), null, ::back) { setDetails(details + it) }
+                                    } else {
+                                        Label(
+                                            stringResource(R.string.select_a_hadith_to_read), modifier = Modifier.padding(Spacing.space6),
+                                            color = colors.inkMuted,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BottomNavigation(tab: Tab, select: (Tab) -> Unit) {
+    NavigationBar(containerColor = colors.surface, tonalElevation = Dp.Hairline) {
+        for (item in Tab.entries) {
+            NavigationBarItem(
+                selected = tab == item, onClick = { select(item) },
+                icon = { TabIcon(item) }, label = { TabLabel(item, tab) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = colors.lapis, unselectedIconColor = colors.inkMuted,
+                    indicatorColor = colors.lapisTint,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SideNavigation(tab: Tab, select: (Tab) -> Unit) {
+    NavigationRail(containerColor = colors.surface, windowInsets = WindowInsets(0, 0, 0, 0)) {
+        for (item in Tab.entries) {
+            NavigationRailItem(
+                selected = tab == item, onClick = { select(item) },
+                icon = { TabIcon(item) }, label = { TabLabel(item, tab) },
+                colors = NavigationRailItemDefaults.colors(
+                    selectedIconColor = colors.lapis, unselectedIconColor = colors.inkMuted,
+                    indicatorColor = colors.lapisTint,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TabIcon(item: Tab) {
+    when (item) {
+        Tab.today -> Icon(painterResource(R.drawable.ic_today), null)
+        Tab.search -> Icon(Icons.Outlined.Search, null)
+        Tab.saved -> Icon(painterResource(R.drawable.ic_bookmark), null)
+        Tab.settings -> Icon(Icons.Outlined.Settings, null)
+    }
+}
+
+@Composable
+private fun TabLabel(item: Tab, selected: Tab) {
+    Label(stringResource(item.title), Type.caption, color = if (item == selected) colors.lapis else colors.inkMuted)
+}
+
+@Composable
+private fun BackControl(back: () -> Unit, closeReader: Boolean) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.space2)) {
+        IconButton(back) {
+            if (closeReader) {
+                Icon(Icons.Outlined.Close, stringResource(R.string.close_reader), tint = colors.lapis)
+            } else {
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), tint = colors.lapis)
             }
         }
     }
@@ -250,13 +350,13 @@ private fun RootTheme(appearance: Settings.Appearance, content: @Composable () -
 }
 
 @Composable
-internal fun Page(content: @Composable ColumnScope.() -> Unit) {
+internal fun Page(maxWidth: Dp = ReadingMeasure.single, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            Modifier.widthIn(max = androidx.compose.ui.unit.Dp(640f)).fillMaxWidth().padding(Spacing.space4),
+            Modifier.widthIn(max = maxWidth).fillMaxWidth().padding(Spacing.space4),
             verticalArrangement = Arrangement.spacedBy(Spacing.space5),
             content = content,
         )

@@ -108,6 +108,8 @@ Sizes: `target-min` 44, `button-height` 52, `dara-md` 22, `dara-sm` 14.
 - Screen side margin `space-4`. Padding inside the hadith card `space-5`. `space-5` between the Arabic and the translation; `space-6` between reader sections.
 - Hadith card, sheets and widgets: `radius-lg`. Result rows and segmented controls: `radius-md`. Grade badge and search field: `radius-sm`. Buttons and chips: `radius-pill`.
 - The Arabic comes first, then the translation. In the Arabic interface there is no translation.
+- On tablets, adapt to the available window and pane widths. Keep a comfortable line length in a single reading column. Use two columns for Arabic and its translation when both fit with their full type sizes. Preserve the Arabic-first reading order and stack at accessibility sizes.
+- In wide windows, keep Search and Saved beside the reader. Outline the selected result in `lapis` and announce its selection to assistive technology.
 - **Right to left.** The Arabic interface mirrors the whole layout. Arabic text is always right-aligned; English and French text is always left-aligned, even inside the Arabic interface. Use leading and trailing, never left and right.
 
 ## 7. Components

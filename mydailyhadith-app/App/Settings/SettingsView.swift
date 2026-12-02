@@ -27,7 +27,7 @@ struct SettingsView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
             } footer: {
-                Text("iPhone keeps each app's language in the Settings app. MyDailyHadith is in English, French and Arabic.")
+                Text("Choose the app language in Settings. MyDailyHadith is in English, French and Arabic.")
                     .mdhText(.caption)
             }
 

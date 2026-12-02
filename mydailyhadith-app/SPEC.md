@@ -4,7 +4,7 @@ This spec is the source of truth for what gets built. `CLAUDE.md` covers how. `D
 
 ## 1. Product in one paragraph
 
-A free iPhone and Android app with three parts: a daily hadith on the home screen (widgets and an optional daily reminder), a search for finding evidence on a subject, and a reader that shows each hadith in full with its explanation, benefits, grade and source. Every hadith comes from HadeethEnc and is shown exactly as received, in Arabic, English and French. No account, no server, no ads, no data collection; nothing leaves the phone.
+A free app for iPhone, iPad and Android with three parts: a daily hadith on the home screen (widgets and an optional daily reminder), a search for finding evidence on a subject, and a reader that shows each hadith in full with its explanation, benefits, grade and source. Every hadith comes from HadeethEnc and is shown exactly as received, in Arabic, English and French. No accounts, servers, ads or data collection. Saved data stays on the device.
 
 ## 2. Decisions already made
 
@@ -161,9 +161,15 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 - App Store privacy label and Play data safety: no data collected.
 - Saved hadiths, notes and settings stay on the device; deleting the app deletes them.
 
+### 5.11 Tablet layouts
+
+- iPad supports portrait and landscape, with platform tabs that can adapt to a sidebar. Android uses a navigation rail where the window has room for it.
+- In wide windows, Search and Saved keep the list open beside the selected hadith. Narrow windows present the reader as a single screen. The selected hadith follows the window as it changes size.
+- Today and the reader can place Arabic and the translation side by side when both are enabled and there is room for two readable columns. At accessibility text sizes or in a narrow pane, the passages stack. Arabic-only and translation-only reading stay in a single column.
+
 ## 6. Out of scope for v1
 
-Any server or sync (iCloud, accounts). Daily Quran verses (MyDailyVerse). Languages beyond English, French and Arabic. Audio. Search by meaning or any language model. Including notes in shares. iPad- and tablet-specific layouts. Apple Watch and Wear OS. Interactive widget buttons. Email subscription. Hijri dates.
+Any server or sync (iCloud, accounts). Daily Quran verses (MyDailyVerse). Languages beyond English, French and Arabic. Audio. Search by meaning or any language model. Including notes in shares. Apple Watch and Wear OS. Interactive widget buttons. Email subscription. Hijri dates.
 
 ## 7. Technical design
 

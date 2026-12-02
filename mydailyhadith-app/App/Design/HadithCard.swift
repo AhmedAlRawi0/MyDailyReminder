@@ -5,6 +5,7 @@ import SwiftUI
 /// The text is always shown whole; the card grows and the screen scrolls. Actions sit below a hairline.
 struct HadithCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     let record: HadithRecord
     let date: Date
     let isToday: Bool
@@ -35,14 +36,16 @@ struct HadithCard: View {
                     .mdhText(.caption)
                     .foregroundStyle(MDHColor.inkMuted)
             }
-            if model.showsArabic, let arabic = record.arabic {
-                ArabicText(arabic.hadithText, style: .hadithAr)
-            }
-            if let translation {
-                SourceText(translation.fields.hadithText, language: translation.language)
-                    .mdhText(.hadith)
-                    .foregroundStyle(MDHColor.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            ReadingColumns(allowsSpread: !textSize.isAccessibilitySize) {
+                if model.showsArabic, let arabic = record.arabic {
+                    ArabicText(arabic.hadithText, style: .hadithAr)
+                }
+                if let translation {
+                    SourceText(translation.fields.hadithText, language: translation.language)
+                        .mdhText(.hadith)
+                        .foregroundStyle(MDHColor.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             if let fields = translation?.fields ?? record.arabic {
                 SourceLine(fields: fields, language: translation?.language ?? .ar)

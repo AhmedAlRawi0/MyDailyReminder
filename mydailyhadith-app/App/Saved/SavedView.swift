@@ -65,6 +65,8 @@ struct SavedView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .frame(maxWidth: ReadingMeasure.single)
+        .frame(maxWidth: .infinity)
         .background(MDHColor.paper)
         .toolbar(.hidden, for: .navigationBar)
         .task(id: ids) { summaries = model.summaries(ids) }
@@ -122,6 +124,8 @@ struct FolderView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .frame(maxWidth: ReadingMeasure.single)
+        .frame(maxWidth: .infinity)
         .background(MDHColor.paper)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

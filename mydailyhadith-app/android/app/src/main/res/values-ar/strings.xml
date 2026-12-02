@@ -22,6 +22,7 @@
     <string name="change_language">"تغيير اللغة"</string>
     <string name="clear">"مسح"</string>
     <string name="clear_filters">"إزالة التصفية"</string>
+    <string name="close_reader">"إغلاق القارئ"</string>
     <string name="collection">"المصدر"</string>
     <string name="copied_with_reference">"نُسخ مع المصدر"</string>
     <string name="copy">"نسخ"</string>
@@ -117,6 +118,7 @@
     <string name="search_hadith">"ابحث في الأحاديث"</string>
     <string name="search_in_this_topic">"ابحث في هذا الموضوع"</string>
     <string name="search_placeholder">"كلمة أو موضوع أو راوٍ"</string>
+    <string name="select_a_hadith_to_read">"اختر حديثًا لقراءته"</string>
     <string name="settings">"الإعدادات"</string>
     <string name="share">"مشاركة"</string>
     <string name="share_as_image">"مشاركة كصورة"</string>

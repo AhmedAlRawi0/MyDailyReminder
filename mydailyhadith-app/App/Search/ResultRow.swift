@@ -5,11 +5,13 @@ import SwiftUI
 /// title, and the source line. Titles are shown whole and wrap; nothing is cut.
 struct ResultRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.selectedLibraryHadith) private var selectedHadith
     let summary: HadithSummary
     var query: SearchQuery?
     var isNumberHit = false
 
     var body: some View {
+        let selected = selectedHadith == summary.id
         let translation = summary.translation(for: model.interfaceLanguage)
         let arabic = summary.fields[.ar]
         let source = translation?.fields ?? arabic
@@ -40,8 +42,9 @@ struct ResultRow: View {
         .padding(MDHSpacing.space4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(MDHColor.surface, in: RoundedRectangle(cornerRadius: MDHRadius.radiusMd, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: MDHRadius.radiusMd, style: .continuous).strokeBorder(MDHColor.hairline))
+        .overlay(RoundedRectangle(cornerRadius: MDHRadius.radiusMd, style: .continuous).strokeBorder(selected ? MDHColor.lapis : MDHColor.hairline))
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func arabicTitle(_ title: String) -> some View {

@@ -16,8 +16,8 @@ settings:
     DEVELOPMENT_TEAM: AU8UT6NCV4
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "2"
-    TARGETED_DEVICE_FAMILY: "1"
+    CURRENT_PROJECT_VERSION: "3"
+    TARGETED_DEVICE_FAMILY: "1,2"
 
 packages:
   HadithCore:
@@ -45,7 +45,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.buildnest.mydailyhadith
         PRODUCT_NAME: MyDailyHadith
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: lapis
     info:
@@ -68,6 +68,11 @@ targets:
           UIColorName: paper
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         CFBundleURLTypes:
           - CFBundleURLName: com.buildnest.mydailyhadith
             CFBundleURLSchemes: [mydailyhadith]
@@ -106,7 +111,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.buildnest.mydailyhadith.widget
         PRODUCT_NAME: MyDailyHadithWidget
         SKIP_INSTALL: YES
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     info:
       path: Widget/Info.plist
@@ -137,7 +142,7 @@ targets:
       - package: HadithCore
     settings:
       base:
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         # The App target's product is MyDailyHadith.app, not App.app.
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/MyDailyHadith.app/MyDailyHadith

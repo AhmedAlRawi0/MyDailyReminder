@@ -4,11 +4,15 @@ import SwiftUI
 /// Today (SPEC 5.1): the day's hadith, with Previous and Next stepping through the daily order.
 struct TodayView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
     /// Days away from today; stepping does not change what the widget shows.
     @State private var offset = 0
 
     var body: some View {
         let day = model.dayNumber + offset
+        let record = model.dailyPick.hadithID(dayNumber: day).flatMap(model.hadith)
+        let paired = !textSize.isAccessibilitySize && model.showsArabic && record?.arabic != nil
+            && record?.translation(for: model.interfaceLanguage) != nil
         ScrollView {
             VStack(alignment: .leading, spacing: MDHSpacing.space5) {
                 Text("Today")
@@ -17,8 +21,8 @@ struct TodayView: View {
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, MDHSpacing.space4)
 
-                if let id = model.dailyPick.hadithID(dayNumber: day), let record = model.hadith(id) {
-                    HadithCard(record: record, date: date(for: offset), isToday: offset == 0, route: route(to: id))
+                if let record {
+                    HadithCard(record: record, date: date(for: offset), isToday: offset == 0, route: route(to: record.id))
                 } else {
                     ContentUnavailableView("No hadith for this day", systemImage: "book.closed")
                 }
@@ -36,7 +40,7 @@ struct TodayView: View {
             }
             .padding(.horizontal, MDHSpacing.space4)
             .padding(.bottom, MDHSpacing.space6)
-            .frame(maxWidth: 640)
+            .frame(maxWidth: paired ? ReadingMeasure.spread : ReadingMeasure.single)
             .frame(maxWidth: .infinity)
         }
         .background(MDHColor.paper)

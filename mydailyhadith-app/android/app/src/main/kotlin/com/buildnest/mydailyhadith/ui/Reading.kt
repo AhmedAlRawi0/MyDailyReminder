@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import com.buildnest.mydailyhadith.R
 import com.buildnest.mydailyhadith.core.*
@@ -42,8 +43,9 @@ internal fun TodayScreen(
     val shownDate = remember(date, offset, locale) { localizedDate(date.plusDays(offset.toLong()), locale) }
     val loaded by loadRecord(db, id)
     val record = loaded?.takeIf { it.id == id }
+    val spread = supportsSpread(settings)
     key(id) {
-        Page {
+        Page(if (spread && record.hasTwoLanguages(language, settings)) ReadingMeasure.spread else ReadingMeasure.single) {
             Heading(stringResource(R.string.today), display = true)
             if (record != null && index != null) {
                 val visible = remember { MutableTransitionState(false).apply { targetState = true } }
@@ -58,7 +60,7 @@ internal fun TodayScreen(
                             Modifier.clickable(onClickLabel = hint) { onReader(order, index) }.semantics(mergeDescendants = true) {},
                             verticalArrangement = Arrangement.spacedBy(Spacing.space5),
                         ) {
-                            HadithText(record, language, settings)
+                            HadithText(record, language, settings, spread)
                             RecordSource(record, language)
                         }
                         RecordLink(record, language)
@@ -98,6 +100,7 @@ internal fun ReaderScreen(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val swipeDistance = with(LocalDensity.current) { Spacing.space7.toPx() }
     val step by rememberUpdatedState(onStep)
+    val spread = supportsSpread(settings)
     if (record == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             if (id == null) Label(stringResource(R.string.no_hadith_for_this_day)) else CircularProgressIndicator()
@@ -120,7 +123,7 @@ internal fun ReaderScreen(
                 distance += amount
             }
         }) {
-            Page {
+            Page(if (spread && record.hasTwoLanguages(language, settings)) ReadingMeasure.spread else ReadingMeasure.single) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Dara()
                     Spacer(Modifier.width(Spacing.space2))
@@ -136,7 +139,7 @@ internal fun ReaderScreen(
                 }
                 SelectionContainer {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space5)) {
-                        HadithText(record, language, settings)
+                        HadithText(record, language, settings, spread)
                         RecordSource(record, language)
                     }
                 }
@@ -155,20 +158,15 @@ internal fun ReaderScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.space3)) {
                         Heading(stringResource(heading))
                         SelectionContainer {
-                            Column(verticalArrangement = Arrangement.spacedBy(Spacing.space3)) {
-                                for ((text, lang) in listOf(ar to ContentLanguage.ar, translated to (translation?.language ?: language))) {
-                                    if (text == null || !DisplayText.hasContent(text)) continue
-                                    val type = if (lang == ContentLanguage.ar) Type.explanationAr else Type.explanation
-                                    if (heading == R.string.benefits) {
-                                        DisplayText.benefitLines(text).forEach { line ->
-                                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
-                                                Label("•", color = colors.inkMuted)
-                                                Source(line, lang, type, settings.textScale, modifier = Modifier.weight(1f))
-                                            }
-                                        }
-                                    } else Source(text, lang, type, settings.textScale)
-                                }
-                            }
+                            ReadingColumns(
+                                spread, spacing = Spacing.space3,
+                                arabic = ar?.takeIf(DisplayText::hasContent)?.let { text ->
+                                    { ExplanationText(text, ContentLanguage.ar, settings, heading == R.string.benefits) }
+                                },
+                                translated = translated?.takeIf(DisplayText::hasContent)?.let { text ->
+                                    { ExplanationText(text, translation?.language ?: language, settings, heading == R.string.benefits) }
+                                },
+                            )
                         }
                     }
                 }
@@ -185,20 +183,67 @@ internal fun ReaderScreen(
 }
 
 @Composable
-private fun HadithText(record: HadithRecord, language: ContentLanguage, settings: Settings) {
-    if (settings.showArabic || language == ContentLanguage.ar) {
-        record.arabic?.text?.takeIf(DisplayText::hasContent)?.let {
-            Source(it, ContentLanguage.ar, Type.hadithAr, settings.textScale)
-        }
+private fun supportsSpread(settings: Settings) =
+    LocalDensity.current.fontScale < 1.6f && settings.textScale <= 1.25f
+
+private fun HadithRecord?.hasTwoLanguages(language: ContentLanguage, settings: Settings) =
+    settings.showArabic && this?.arabic != null && translation(language) != null
+
+@Composable
+private fun HadithText(record: HadithRecord, language: ContentLanguage, settings: Settings, spread: Boolean) {
+    val arabic = record.arabic?.text?.takeIf {
+        (settings.showArabic || language == ContentLanguage.ar) && DisplayText.hasContent(it)
     }
-    record.translation(language)?.let { translation ->
-        if (DisplayText.hasContent(translation.fields.text)) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.space2)) {
-                if (translation.isFallback) {
-                    Heading(stringResource(R.string.english_translation))
-                    Label(stringResource(R.string.french_fallback), Type.caption, color = colors.inkMuted)
+    val translation = record.translation(language)?.takeIf { DisplayText.hasContent(it.fields.text) }
+    ReadingColumns(
+        spread,
+        arabic = arabic?.let { text -> { Source(text, ContentLanguage.ar, Type.hadithAr, settings.textScale) } },
+        translated = translation?.let {
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                    if (it.isFallback) {
+                        Heading(stringResource(R.string.english_translation))
+                        Label(stringResource(R.string.french_fallback), Type.caption, color = colors.inkMuted)
+                    }
+                    Source(it.fields.text, it.language, Type.hadith, settings.textScale)
                 }
-                Source(translation.fields.text, translation.language, Type.hadith, settings.textScale)
+            }
+        },
+    )
+}
+
+@Composable
+private fun ExplanationText(text: String, language: ContentLanguage, settings: Settings, benefits: Boolean) {
+    val type = if (language == ContentLanguage.ar) Type.explanationAr else Type.explanation
+    if (benefits) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+            for (line in DisplayText.benefitLines(text)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.space2)) {
+                    Label("•", color = colors.inkMuted)
+                    Source(line, language, type, settings.textScale, modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    } else Source(text, language, type, settings.textScale)
+}
+
+@Composable
+private fun ReadingColumns(
+    allowsSpread: Boolean,
+    spacing: Dp = Spacing.space5,
+    arabic: (@Composable () -> Unit)?,
+    translated: (@Composable () -> Unit)?,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (allowsSpread && arabic != null && translated != null && maxWidth >= ReadingMeasure.minimumPassage * 2 + spacing) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
+                Box(Modifier.weight(1f)) { arabic() }
+                Box(Modifier.weight(1f)) { translated() }
+            }
+        } else {
+            Column(Modifier.widthIn(max = ReadingMeasure.single), verticalArrangement = Arrangement.spacedBy(spacing)) {
+                arabic?.invoke()
+                translated?.invoke()
             }
         }
     }

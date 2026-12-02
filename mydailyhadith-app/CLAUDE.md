@@ -22,8 +22,8 @@ This folder sits inside the shared MyDailyReminder repository. The backend, webs
 The owner's Mac runs other projects and agents at the same time.
 
 - Build output stays in this folder: `xcodebuild -derivedDataPath .build/DerivedData`.
-- Simulators: create and use a dedicated device named `MyDailyHadith_iPhone`. Never shut down, erase or reset other devices.
-- Android: create and use one emulator, `MyDailyHadith_Pixel`, on a console port you have checked is free. Never `adb kill-server`, stop another emulator, or `./gradlew --stop`.
+- Simulators: use the dedicated `MyDailyHadith_iPhone` and `MyDailyHadith_iPad` devices. Never shut down, erase or reset other devices.
+- Android: use the dedicated `MyDailyHadith_Pixel` or `MyDailyHadith_Tablet` emulator on a console port you have checked is free. Never `adb kill-server`, stop another emulator, or `./gradlew --stop`.
 - Never kill a process you did not start. Check a port is free before using one.
 - Do not change global git config, Homebrew packages, Xcode settings or SDK packages without asking.
 

@@ -597,6 +597,22 @@
         }
       }
     },
+    "Close reader": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق القارئ"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer la lecture"
+          }
+        }
+      }
+    },
     "Collection": {
       "localizations": {
         "ar": {
@@ -1144,18 +1160,18 @@
         }
       }
     },
-    "MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this iPhone; deleting the app deletes them.": {
+    "MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this device; deleting the app deletes them.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يجمع تطبيق «حديث اليوم» أي بيانات. لا يتصل بالإنترنت، ولا حساب فيه ولا إحصاءات ولا إعلانات. تبقى أحاديثك المحفوظة وملاحظاتك وإعداداتك على هذا الآيفون، وحذف التطبيق يحذفها."
+            "value": "لا يجمع تطبيق «حديث اليوم» أي بيانات. لا يتصل بالإنترنت، ولا حساب فيه ولا إحصاءات ولا إعلانات. تبقى أحاديثك المحفوظة وملاحظاتك وإعداداتك على هذا الجهاز، وحذف التطبيق يحذفها."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "MyDailyHadith ne collecte aucune donnée. L’app ne fait aucune requête réseau et n’a ni compte, ni statistiques, ni publicité. Vos hadiths enregistrés, vos notes et vos réglages restent sur cet iPhone ; supprimer l’app les supprime."
+            "value": "MyDailyHadith ne collecte aucune donnée. L’app ne fait aucune requête réseau et n’a ni compte, ni statistiques, ni publicité. Vos hadiths enregistrés, vos notes et vos réglages restent sur cet appareil ; supprimer l’app les supprime."
           }
         }
       }
@@ -1630,6 +1646,22 @@
         }
       }
     },
+    "Select a hadith to read": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر حديثًا لقراءته"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un hadith à lire"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "ar": {
@@ -2062,18 +2094,18 @@
         }
       }
     },
-    "iPhone keeps each app's language in the Settings app. MyDailyHadith is in English, French and Arabic.": {
+    "Choose the app language in Settings. MyDailyHadith is in English, French and Arabic.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يحفظ الآيفون لغة كل تطبيق في الإعدادات. يتوفر «حديث اليوم» بالعربية والإنجليزية والفرنسية."
+            "value": "اختر لغة التطبيق في الإعدادات. يتوفر «حديث اليوم» بالعربية والإنجليزية والفرنسية."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’iPhone règle la langue de chaque app dans Réglages. MyDailyHadith existe en français, en anglais et en arabe."
+            "value": "Choisissez la langue de l’app dans Réglages. MyDailyHadith existe en français, en anglais et en arabe."
           }
         }
       }

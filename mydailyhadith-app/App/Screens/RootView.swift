@@ -25,6 +25,41 @@ struct RootView: View {
         .modifier(RootLifecycle(tab: $tab, todayPath: $todayPath))
     }
 
+    @ViewBuilder private var navigation: some View {
+        if #available(iOS 18, *) {
+            TabView(selection: $tab) {
+                Tab("Today", systemImage: "sun.horizon", value: AppTab.today) { today }
+                Tab("Search", systemImage: "magnifyingglass", value: AppTab.search) { search }
+                Tab("Saved", systemImage: "bookmark", value: AppTab.saved) { saved }
+                Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { settings }
+            }
+            .tabViewStyle(.sidebarAdaptable)
+        } else {
+            TabView(selection: $tab) {
+                today.tabItem { Label("Today", systemImage: "sun.horizon") }.tag(AppTab.today)
+                search.tabItem { Label("Search", systemImage: "magnifyingglass") }.tag(AppTab.search)
+                saved.tabItem { Label("Saved", systemImage: "bookmark") }.tag(AppTab.saved)
+                settings.tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
+            }
+        }
+    }
+
+    private var today: some View {
+        NavigationStack(path: $todayPath) {
+            TodayView().appDestinations(searchPath: $searchPath, tab: $tab)
+        }
+    }
+
+    private var search: some View {
+        LibraryNavigation(path: $searchPath, searchPath: $searchPath, tab: $tab, library: SearchView())
+    }
+
+    private var saved: some View {
+        LibraryNavigation(path: $savedPath, searchPath: $searchPath, tab: $tab, library: SavedView())
+    }
+
+    private var settings: some View { NavigationStack { SettingsView() } }
+
     private var colorScheme: ColorScheme? {
         switch model.settings.appearance {
         case .system: nil
@@ -49,29 +84,7 @@ struct RootView: View {
                 ContentUnavailableView("The hadiths could not be loaded", systemImage: "exclamationmark.triangle",
                                        description: Text(verbatim: error))
             } else {
-                TabView(selection: $tab) {
-                    NavigationStack(path: $todayPath) {
-                        TodayView().appDestinations(searchPath: $searchPath, tab: $tab)
-                    }
-                    .tabItem { Label("Today", systemImage: "sun.horizon") }
-                    .tag(AppTab.today)
-
-                    NavigationStack(path: $searchPath) {
-                        SearchView().appDestinations(searchPath: $searchPath, tab: $tab)
-                    }
-                    .tabItem { Label("Search", systemImage: "magnifyingglass") }
-                    .tag(AppTab.search)
-
-                    NavigationStack(path: $savedPath) {
-                        SavedView().appDestinations(searchPath: $searchPath, tab: $tab)
-                    }
-                    .tabItem { Label("Saved", systemImage: "bookmark") }
-                    .tag(AppTab.saved)
-
-                    NavigationStack { SettingsView() }
-                        .tabItem { Label("Settings", systemImage: "gearshape") }
-                        .tag(AppTab.settings)
-                }
+                navigation
                 .fullScreenCover(isPresented: Binding(get: { showsOnboarding }, set: { _ in })) { OnboardingView() }
                 .onChange(of: model.settings.onboardingCompleted) { _, done in if done { startedThisRun = true } }
                 .overlay(alignment: .top) { Toast() }
@@ -160,10 +173,11 @@ struct ReaderRoute: Hashable {
 
 extension View {
     /// The destinations every tab's stack can push.
-    func appDestinations(searchPath: Binding<[AppRoute]>, tab: Binding<AppTab>) -> some View {
+    func appDestinations(searchPath: Binding<[AppRoute]>, tab: Binding<AppTab>,
+                         position: ((ReaderRoute) -> Binding<Int>)? = nil, keepsTabs: Bool = false) -> some View {
         navigationDestination(for: AppRoute.self) { route in
             switch route {
-            case .reader(let r): ReaderView(route: r)
+            case .reader(let r): ReaderView(route: r, position: position?(r), keepsTabs: keepsTabs)
             case .topic(let id): TopicView(topicID: id, searchPath: searchPath, tab: tab)
             case .folder(let id): FolderView(folderID: id)
             }

@@ -38,10 +38,10 @@ NAMES = {
 IOS_ONLY = {
     "Add MyDailyHadith to your Home Screen or Lock Screen to see the day's hadith there. Settings explains how.",
     "Lock Screen",
-    "MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this iPhone; deleting the app deletes them.",
+    "MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this device; deleting the app deletes them.",
     "Touch and hold an empty area of the Home Screen, tap Edit, then Add Widget. Search for MyDailyHadith, choose a size, and tap Add Widget.",
     "Touch and hold the Lock Screen, tap Customize, then Lock Screen. Tap the area under the clock and choose MyDailyHadith.",
-    "iPhone keeps each app's language in the Settings app. MyDailyHadith is in English, French and Arabic.",
+    "Choose the app language in Settings. MyDailyHadith is in English, French and Arabic.",
 }
 FORMAT = re.compile(r"%(?:(\d+)\$)?(lld|@|arg)")
 

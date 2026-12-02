@@ -5,7 +5,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -75,6 +77,7 @@ internal fun FolderPicker(
 internal fun SavedScreen(
     db: HadithDatabase, language: ContentLanguage, library: SavedLibrary, folderId: String?,
     change: ((SavedLibrary) -> SavedLibrary) -> Unit, onFolder: (String) -> Unit, onReader: (List<Int>, Int) -> Unit,
+    scroll: LazyListState = rememberLazyListState(), selectedHadith: Int? = null,
 ) {
     val folder = library.folders.firstOrNull { it.id == folderId }
     val ids = if (folderId == null) library.items.map { it.hadithId } else folder?.hadithIds.orEmpty()
@@ -86,7 +89,8 @@ internal fun SavedScreen(
     var deleting by remember { mutableStateOf<SavedLibrary.Folder?>(null) }
 
     LazyColumn(
-        Modifier.fillMaxSize(), contentPadding = PaddingValues(Spacing.space4),
+        Modifier.widthIn(max = ReadingMeasure.single).fillMaxSize(),
+        state = scroll, contentPadding = PaddingValues(Spacing.space4),
         verticalArrangement = Arrangement.spacedBy(Spacing.space3),
     ) {
         item { Heading(folder?.name ?: stringResource(R.string.saved), display = true) }
@@ -124,7 +128,7 @@ internal fun SavedScreen(
                 val title = stringResource(if (folderId == null) R.string.remove_from_saved else R.string.remove_from_folder)
                 Column {
                     SwipeActions(end = title to remove) {
-                        ResultRow(fields, language) { onReader(ids, ids.indexOf(id)) }
+                        ResultRow(fields, language, isSelected = id == selectedHadith) { onReader(ids, ids.indexOf(id)) }
                     }
                     Quiet(title, remove)
                 }

@@ -50,7 +50,7 @@ struct AboutView: View {
                 }
 
                 section("Privacy") {
-                    Text("MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this iPhone; deleting the app deletes them.")
+                    Text("MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this device; deleting the app deletes them.")
                         .mdhText(.body)
                 }
 

@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.util.AtomicFile
 import com.buildnest.mydailyhadith.core.*
 import java.io.File
+import kotlinx.serialization.Serializable
 
 internal data class Topic(
     val id: Int,
@@ -20,6 +21,7 @@ internal data class Topic(
 }
 
 internal data class Summary(val title: String, val grade: String, val takhrij: String)
+@Serializable
 internal data class SearchFilters(
     val grades: Set<GradeClass> = emptySet(),
     val collections: Set<HadithCollection> = emptySet(),

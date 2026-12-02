@@ -7,10 +7,11 @@ Read this, then `CLAUDE.md`, `SPEC.md` and `DESIGN.md`. Update **Status** and **
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding.
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
 - **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. The Arabic Play listing title is also حديث اليوم.
-- **TestFlight**: version 1.0.0, build 1 (milestones 1–6) and **build 2** (adds the Arabic name حديث اليوم), both uploaded 1 December 2026 from the `hadith-app` branch. The owner confirmed TestFlight is done. **The next iOS upload must be build 3.**
+- **TestFlight**: version 1.0.0, builds 1 and 2 were uploaded on 1 December 2026. **Build 3**, with native iPad support, was uploaded on 2 December 2026. **The next iOS upload must be build 4.**
 - **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Privacy and support URLs are prepared in the metadata files. Remaining store work includes setting the URLs, screenshots, age rating, price, content rights, review notes and copyright.
 - **Android milestone 7 is implemented.** It has a native Compose app, a Kotlin port of the shared rules, a resizable Glance widget and an optional daily reminder. The Arabic launcher label is حديث اليوم. Android ships the same verified database and widget data, keeps all three languages installed for offline switching, and has no INTERNET permission.
-- **Checks** include 18 Kotlin test methods covering all shared vectors, 3 Android emulator tests for SQLite language matching, Saudi calendar formatting and widget fit, Android build and lint, and 59 iOS tests (33 core and 26 app).
+- **Tablet layouts** are implemented for both apps. iPad has native portrait and landscape support and an adaptive tab bar. Android uses a navigation rail in wider windows. Search and Saved can keep a reader beside the list, and Arabic and its translation can sit side by side where both fit. Narrow windows and large text use a single column.
+- **Checks** include 18 Kotlin test methods covering the shared vectors, 3 Android tests on the Pixel Tablet emulator, Android build and lint, and 59 iOS tests on the iPad Air simulator. Search retained the selected hadith when each tablet narrowed to a single pane. Saved also opened the reader alongside the list on both tablets.
 - **Pixel emulator smoke checks** covered French fallback, Arabic right-to-left layout, saved folders and notes, image sharing, adding and opening the launcher widget, and a daily reminder that fired and opened its hadith.
 - **Google Play Alpha** has signed version 1.0.0, version code 1, staged in Publishing overview. It has release notes and listing text in English, French and Arabic, four phone screenshots per language, the app icon and a shared feature graphic. Store category and contact information, the ages 13+ audience, no ads, unrestricted app access, and the government, financial and health declarations are saved. Play also marks Content ratings and Advertising ID as actioned.
 - **Google Play submission** still needs the public privacy policy URL and the final Data safety save. The No data collected or shared answer is saved as a draft. Alpha availability is Canada and the feedback email is saved. MyDailyHadith needs its own tester list for a separate audience. See `docs/STORE-SETUP.md`.
@@ -47,9 +48,9 @@ cd android
   com.buildnest.mydailyhadith.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-The dedicated AVD is `MyDailyHadith_Pixel` (Pixel 9, Android 16). The session used console port 5586. Check it is free before starting another instance. The Android data build uses the macOS Swift toolchain. Regenerate Android strings from the app directory with `python3 scripts/i18n/android.py` after editing a translation catalog. Gradle checks generated strings before building.
+The dedicated AVDs are `MyDailyHadith_Pixel` (Pixel 9, port 5586) and `MyDailyHadith_Tablet` (Pixel Tablet, port 5588), both on Android 16. Check the console port is free before starting another instance. The Android data build uses the macOS Swift toolchain. Regenerate Android strings from the app directory with `python3 scripts/i18n/android.py` after editing a translation catalog. Gradle checks generated strings before building.
 
-**TestFlight upload** (what produced build 1). Bump `CURRENT_PROJECT_VERSION` in `project.yml` first; builds 1 and 2 are taken.
+**TestFlight upload**. Bump `CURRENT_PROJECT_VERSION` in `project.yml` first. Builds 1–3 are taken.
 
 ```sh
 xcodegen generate
@@ -111,7 +112,7 @@ Design system artifact (private to the owner): https://claude.ai/artifact/NxJSZu
 - Debug launch arguments for screenshots are listed in `CLAUDE.md` (`-MDHOpenHadith`, `-MDHSearch`, `-MDHOpenTopic`, `-MDHWidgetGallery`, `-MDHSeedSaved`, `-MDHTab`, `-MDHRenderShare`, `-MDHOnboarding`). They compile only in Debug.
 - Android framework SQLite binds `rawQuery` arguments as strings. Cast the language argument to INTEGER in the FTS document-ID expression, which has no column affinity.
 - Amiri has a large font-wide bounding box. Android widgets and share images measure actual rendered glyph bounds and leave enough room for the whole text. Android widget layout widths and candidate pools live in `WidgetLayout.androidLayouts` and share the Swift data pipeline.
-- Use only the dedicated `MyDailyHadith_iPhone` and `MyDailyHadith_Pixel` devices on the shared Mac (see `CLAUDE.md`).
+- Use only the dedicated phone and tablet devices on the shared Mac (see `CLAUDE.md`). The `MyDailyHadith_iPad` simulator uses an 11-inch iPad Air.
 
 ## Next
 
