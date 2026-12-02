@@ -11,7 +11,7 @@ struct AboutView: View {
                 VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                     HStack(spacing: MDHSpacing.space2) {
                         DaraMark()
-                        Text(verbatim: "MyDailyHadith").mdhText(.display).foregroundStyle(MDHColor.ink).accessibilityAddTraits(.isHeader)
+                        Text("MyDailyHadith").mdhText(.display).foregroundStyle(MDHColor.ink).accessibilityAddTraits(.isHeader)
                     }
                     Text("A hadith every day, and the whole collection when you need evidence. Every hadith is shown exactly as HadeethEnc.com published it, with its grade and source. Free, with no ads and no account.")
                         .mdhText(.body).foregroundStyle(MDHColor.ink)

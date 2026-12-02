@@ -34,7 +34,7 @@ struct ShareCard: View {
             HStack {
                 Text(verbatim: "HadeethEnc.com").mdhText(.caption).foregroundStyle(MDHColor.inkMuted)
                 Spacer()
-                Text(verbatim: "MyDailyHadith").mdhText(.label).foregroundStyle(MDHColor.ink)
+                Text("MyDailyHadith").mdhText(.label).foregroundStyle(MDHColor.ink)
             }
         }
         .padding(MDHSpacing.space6)

@@ -330,7 +330,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عن MyDailyHadith"
+            "value": "عن «حديث اليوم»"
           }
         },
         "fr": {
@@ -362,7 +362,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضف MyDailyHadith إلى الشاشة الرئيسية أو شاشة القفل لترى حديث اليوم هناك. تجد الطريقة في الإعدادات."
+            "value": "أضف «حديث اليوم» إلى الشاشة الرئيسية أو شاشة القفل لترى حديث كل يوم هناك. تجد الطريقة في الإعدادات."
           }
         },
         "fr": {
@@ -1121,12 +1121,35 @@
         }
       }
     },
+    "MyDailyHadith": {
+      "comment": "The app's name. Arabic: حديث اليوم (owner's choice, 1 December 2026).",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حديث اليوم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MyDailyHadith"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MyDailyHadith"
+          }
+        }
+      }
+    },
     "MyDailyHadith collects no data. It makes no network requests and has no account, analytics or ads. Your saved hadiths, notes and settings stay on this iPhone; deleting the app deletes them.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يجمع MyDailyHadith أي بيانات. لا يتصل بالإنترنت، ولا حساب فيه ولا إحصاءات ولا إعلانات. تبقى أحاديثك المحفوظة وملاحظاتك وإعداداتك على هذا الآيفون، وحذف التطبيق يحذفها."
+            "value": "لا يجمع تطبيق «حديث اليوم» أي بيانات. لا يتصل بالإنترنت، ولا حساب فيه ولا إحصاءات ولا إعلانات. تبقى أحاديثك المحفوظة وملاحظاتك وإعداداتك على هذا الآيفون، وحذف التطبيق يحذفها."
           }
         },
         "fr": {
@@ -1142,7 +1165,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يأتي MyDailyHadith من فريق MyDailyReminder، الذي يشارك آية وحديثًا كل يوم عبر البريد الإلكتروني وعلى الويب."
+            "value": "يأتي تطبيق «حديث اليوم» من فريق MyDailyReminder، الذي يشارك آية وحديثًا كل يوم عبر البريد الإلكتروني وعلى الويب."
           }
         },
         "fr": {
@@ -1270,7 +1293,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإشعارات متوقفة لـ MyDailyHadith. يمكنك تفعيلها من الإعدادات."
+            "value": "الإشعارات متوقفة لتطبيق «حديث اليوم». يمكنك تفعيلها من الإعدادات."
           }
         },
         "fr": {
@@ -1820,7 +1843,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حديث اليوم من MyDailyHadith."
+            "value": "حديث جديد كل يوم."
           }
         },
         "fr": {
@@ -1964,7 +1987,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اضغط مطولًا على مكان فارغ في الشاشة الرئيسية، ثم اضغط «تعديل» ثم «إضافة أداة». ابحث عن MyDailyHadith، واختر الحجم، ثم اضغط «إضافة أداة»."
+            "value": "اضغط مطولًا على مكان فارغ في الشاشة الرئيسية، ثم اضغط «تعديل» ثم «إضافة أداة». ابحث عن «حديث اليوم»، واختر الحجم، ثم اضغط «إضافة أداة»."
           }
         },
         "fr": {
@@ -1980,7 +2003,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اضغط مطولًا على شاشة القفل، ثم «تخصيص» ثم «شاشة القفل». اضغط على المنطقة أسفل الساعة واختر MyDailyHadith."
+            "value": "اضغط مطولًا على شاشة القفل، ثم «تخصيص» ثم «شاشة القفل». اضغط على المنطقة أسفل الساعة واختر «حديث اليوم»."
           }
         },
         "fr": {
@@ -2044,7 +2067,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يحفظ الآيفون لغة كل تطبيق في الإعدادات. يتوفر MyDailyHadith بالعربية والإنجليزية والفرنسية."
+            "value": "يحفظ الآيفون لغة كل تطبيق في الإعدادات. يتوفر «حديث اليوم» بالعربية والإنجليزية والفرنسية."
           }
         },
         "fr": {

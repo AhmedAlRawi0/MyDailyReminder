@@ -51,3 +51,13 @@ struct LocalizationTests {
         #expect(String(localized: "Saved", bundle: try bundle("fr")) == "Enregistrés")
     }
 }
+
+extension LocalizationTests {
+    @Test func arabicNameUnderTheIcon() throws {
+        let ar = try #require(Bundle.main.path(forResource: "ar", ofType: "lproj").flatMap(Bundle.init(path:)))
+        let fr = try #require(Bundle.main.path(forResource: "fr", ofType: "lproj").flatMap(Bundle.init(path:)))
+        #expect(ar.localizedString(forKey: "CFBundleDisplayName", value: nil, table: "InfoPlist") == "حديث اليوم")
+        #expect(fr.localizedString(forKey: "CFBundleDisplayName", value: nil, table: "InfoPlist") == "MyDailyHadith")
+        #expect(String(localized: "MyDailyHadith", bundle: ar, locale: Locale(identifier: "ar")) == "حديث اليوم")
+    }
+}

@@ -10,7 +10,7 @@ A free iPhone and Android app with three parts: a daily hadith on the home scree
 
 | Topic | Decision |
 |---|---|
-| Name | MyDailyHadith, in every language and store |
+| Name | MyDailyHadith in English and French. Arabic: **حديث اليوم** under the icon and inside the app (owner's choice, 1 December 2026); the Arabic App Store name stays MyDailyHadith because حديث اليوم is taken on the App Store |
 | Platforms | iOS and Android, both native, in this folder (`mydailyhadith-app/`) |
 | Owner | Built and published by the owner on their own Apple and Google developer accounts, in collaboration with the MyDailyReminder team |
 | Price | Free. No purchases, no ads, no subscriptions |

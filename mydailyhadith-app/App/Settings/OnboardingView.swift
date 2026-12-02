@@ -11,7 +11,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: MDHSpacing.space5) {
                 VStack(alignment: .leading, spacing: MDHSpacing.space3) {
                     DaraMark()
-                    Text(verbatim: "MyDailyHadith").mdhText(.display).foregroundStyle(MDHColor.ink).accessibilityAddTraits(.isHeader)
+                    Text("MyDailyHadith").mdhText(.display).foregroundStyle(MDHColor.ink).accessibilityAddTraits(.isHeader)
                     Text("A hadith every day, and the whole collection when you need evidence. Every hadith exactly as HadeethEnc.com published it, with its source.")
                         .mdhText(.body).foregroundStyle(MDHColor.ink)
                 }
