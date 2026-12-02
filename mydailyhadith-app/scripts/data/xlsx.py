@@ -13,6 +13,14 @@ NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 FIELDS = ["id", "title_ar", "title", "hadith_text_ar", "hadith_text", "explanation_ar",
           "explanation", "benefits_ar", "benefits", "grade_ar", "takhrij_ar", "grade",
           "takhrij", "lang", "link"]
+# The Arabic export has its own layout: Arabic only, plus word meanings, which the
+# English and French exports do not carry.
+AR_FIELDS = ["id", "title", "hadith_text", "explanation", "word_meanings", "benefits", "grade",
+             "takhrij", "link"]
+
+
+def fields_for(lang):
+    return AR_FIELDS if lang == "ar" else FIELDS
 
 
 class ExportError(Exception):
@@ -33,7 +41,10 @@ def _shared_strings(z):
 
 
 def read_export(path):
-    """Return (header_block, rows): the comment block in A1 and a list of dicts keyed by FIELDS."""
+    """Return (header_block, rows): the comment block in A1 and a list of dicts.
+
+    Rows are keyed by FIELDS for the English and French exports and by AR_FIELDS
+    for the Arabic export, chosen from the language in the header."""
     with zipfile.ZipFile(path) as z:
         sheets = [n for n in z.namelist() if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)]
         if sheets != ["xl/worksheets/sheet1.xml"]:
@@ -59,16 +70,17 @@ def read_export(path):
     if len(rows) < 3:
         raise ExportError("too few rows")
     header_block = rows[0].get("A", "")
+    fields = fields_for(language_of(header_block))
     columns = rows[1]
     names = [columns.get(col) for col in sorted(columns, key=lambda s: (len(s), s))]
-    if names != FIELDS:
+    if names != fields:
         raise ExportError(f"unexpected columns: {names}")
     col_of = {name: col for col, name in columns.items()}
     records = []
     for r in rows[2:]:
         if not r:
             continue
-        rec = {name: r.get(col_of[name], "") for name in FIELDS}
+        rec = {name: r.get(col_of[name], "") for name in fields}
         if not re.fullmatch(r"\d+", rec["id"]):
             raise ExportError(f"non-integer id {rec['id']!r}")
         records.append(rec)

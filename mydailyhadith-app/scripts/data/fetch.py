@@ -1,7 +1,8 @@
 """Download HadeethEnc's current exports and topic tree. Run by hand, only to update the data.
 
     python3 scripts/data/fetch.py            # exports and topics
-    python3 scripts/data/fetch.py exports    # only the English and French exports
+    python3 scripts/data/fetch.py exports    # only the Arabic, English and French exports
+    python3 scripts/data/fetch.py exports ar # only the named exports (ar, en, fr)
     python3 scripts/data/fetch.py topics     # only the topic tree and membership
 
 Exports land in data/source/ as hadeethenc-<lang>-<version>.xlsx (older versions
@@ -24,7 +25,7 @@ SOURCE = os.path.join(APP, "data", "source")
 TOPICS = os.path.join(APP, "data", "topics")
 EXPORT_URL = "https://hadeethenc.com/{lang}/browse/download/{lang}"
 API = "https://hadeethenc.com/api/v1"
-LANGS = ["en", "fr"]
+LANGS = ["ar", "en", "fr"]
 USER_AGENT = "MyDailyHadith-data-fetch/1.0"
 
 
@@ -49,15 +50,15 @@ def summarize(old_path, new_path):
     _, new = xlsx.read_export(new_path)
     o, n = {r["id"]: r for r in old}, {r["id"]: r for r in new}
     print(f"  hadiths: {len(o)} -> {len(n)}; added {len(n.keys() - o.keys())}, removed {len(o.keys() - n.keys())}")
-    for f in xlsx.FIELDS[1:]:
+    for f in [f for f in new[0] if f != "id"]:
         changed = sum(1 for i in o.keys() & n.keys() if o[i][f] != n[i][f])
         if changed:
             print(f"  {f}: changed in {changed}")
 
 
-def fetch_exports():
+def fetch_exports(langs=LANGS):
     os.makedirs(SOURCE, exist_ok=True)
-    for lang in LANGS:
+    for lang in langs:
         print(f"export {lang}")
         data = get(EXPORT_URL.format(lang=lang))
         with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
@@ -109,8 +110,9 @@ def fetch_topics():
 
 if __name__ == "__main__":
     what = sys.argv[1:] or ["exports", "topics"]
+    langs = [a for a in what if a in LANGS] or LANGS
     if "exports" in what:
-        fetch_exports()
+        fetch_exports(langs)
     if "topics" in what:
         fetch_topics()
     print("Review the summary above, then commit data/source and data/topics.")

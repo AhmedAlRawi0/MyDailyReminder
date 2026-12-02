@@ -4,7 +4,7 @@ Everything the apps show comes from here. See `SPEC.md` 3 and 7.2.
 
 | Path | What | Edited by |
 |---|---|---|
-| `source/hadeethenc-<lang>-<version>.xlsx` | HadeethEnc's exports, exactly as downloaded | `scripts/data/fetch.py` only, never by hand |
+| `source/hadeethenc-<lang>-<version>.xlsx` | HadeethEnc's exports, exactly as downloaded. `en` and `fr` hold the Arabic beside each translation; `ar` holds every hadith in Arabic only, with an extra `word_meanings` column (`scripts/data/xlsx.py` `AR_FIELDS`). The `ar` export is not yet used by the build: see `HANDOFF.md` | `scripts/data/fetch.py` only, never by hand |
 | `topics/categories.<lang>.json`, `topics/membership.json` | HadeethEnc's topic tree and which hadiths each topic lists, as the API returned them | `scripts/data/fetch.py` only |
 | `grade-classes.json` | Each distinct `grade_ar` value mapped to `authentic`, `good` or `detailed`, for the grade filter only | The owner reviews; a build with an unmapped grade fails |
 | `daily-pool.json` | The HadeethEnc topics whose hadiths form the daily pool | The owner decides |

@@ -81,7 +81,7 @@ Never modify or add to the ahadith (`CLAUDE.md` rule 1, `SPEC.md` 3.1). Enforced
 
 | Where | What |
 |---|---|
-| `data/source/`, `data/topics/` | HadeethEnc exports (en v1.25.0, fr v1.17.0) and topic tree, as downloaded |
+| `data/source/`, `data/topics/` | HadeethEnc exports (ar v1.8.0, en v1.25.0, fr v1.17.0) and topic tree, as downloaded. The ar export is not in the build yet (see the feature section) |
 | `data/grade-classes.json` | grade filter classes, drafted for owner review (not yet reviewed) |
 | `scripts/data/` | `fetch.py` (owner-run), `xlsx.py`, `convert.py`, `verify.py`, `build.sh` |
 | `tools/build-db/` | Swift (macOS) tool: SQLite DB, daily order, widget pools measured with CoreText |
@@ -114,8 +114,111 @@ Design system artifact (private to the owner): https://claude.ai/artifact/NxJSZu
 - Amiri has a large font-wide bounding box. Android widgets and share images measure actual rendered glyph bounds and leave enough room for the whole text. Android widget layout widths and candidate pools live in `WidgetLayout.androidLayouts` and share the Swift data pipeline.
 - Use only the dedicated phone and tablet devices on the shared Mac (see `CLAUDE.md`). The `MyDailyHadith_iPad` simulator uses an 11-inch iPad Air.
 
+## Feature to build: Arabic-only hadiths and "Translated hadiths only"
+
+Agreed with the owner on 2 December 2026. One feature, in two parts:
+
+1. **Add the hadiths that HadeethEnc publishes only in Arabic.** Claude fetched the data (Part A). Codex builds the rest (Part B).
+2. **Add the "Translated hadiths only" setting** (Part C), so English and French readers can hide hadiths without a translation in their language.
+
+Build it on iOS and Android. Commit any work in progress first, so this change can be reviewed on its own.
+
+### Part A — done by Claude, 2 December 2026 (not committed)
+
+- **`data/source/hadeethenc-ar-v1.8.0.xlsx`.** HadeethEnc's Arabic export (updated 2026-10-14), downloaded by `python3 scripts/data/fetch.py exports ar`. The file is byte-identical to the download. The English (v1.25.0) and French (v1.17.0) exports were checked the same day and are still current.
+- **`scripts/data/xlsx.py`.** It reads the Arabic export's own layout (`AR_FIELDS`: `id, title, hadith_text, explanation, word_meanings, benefits, grade, takhrij, link`). It chooses the layout from the language in the header and stays strict for all three exports.
+- **`scripts/data/fetch.py`.** It now fetches `ar` with `en` and `fr`, and `exports ar` fetches one language.
+- **`data/README.md`.** It notes the new file.
+- **Not wired in yet.** `convert.py`, build-db and `verify.py` still ignore the Arabic export. The data build and `verify.py` still pass unchanged: 2,328 hadiths, 1,790 French.
+
+**What the Arabic export contains** (checked by script against the other exports and `data/topics/`):
+- 3,582 hadiths. They include every hadith in the English and French exports.
+- **1,254 are Arabic-only.** None has an English or French translation. Their ids run from 3057 to 66404.
+  - 1,246 of them are in HadeethEnc's topic lists.
+  - 8 are in no topic: 65585, 65960, 65990, 66108, 66109, 66117, 66285 and 66286. They are reachable by search only.
+  - 271 are in the daily-pool topic, Virtues and Manners.
+- **Links** are `https://hadeethenc.com/ar/browse/hadith/<id>` for every Arabic-only hadith.
+- **Empty fields** among the Arabic-only hadiths: one has no benefits (65920). Every title, text, explanation, grade and takhrij is present.
+- **Grades.** Four grade values are not yet in `data/grade-classes.json`. The build fails until they are mapped:
+  - `حسن لشواهده`
+  - `حسن لطرقه`
+  - `صحيح وحديث جابر حسن`
+  - `صحيح إلا (نصف يوم من)`
+- **`word_meanings`** (definitions of difficult words) exists only in this export. It is filled for most hadiths. Eighteen cells hold just `....`, and 135 are empty.
+- **Where the Arabic exports disagree.** For the 2,328 shared hadiths, the Arabic export matches the `*_ar` columns of the English and French exports except in two hadiths:
+  - **5457:** one vowel mark in the hadith text, `عِبَادُكَ` (Arabic export) against `عِبَادَكَ` (English and French exports).
+  - **65065:** a different title vowelling, explanation and benefits, and a **different grade**. The Arabic export (October 2026) says `ضعيف` (weak). The English export (May 2026) says `صحيح`, with "Authentic hadith" in English. 65065 has no French translation.
+
+### Part B — Codex: bring the Arabic-only hadiths into both apps
+
+Decisions taken, unless the owner changes them:
+- **Arabic text source.** Hadiths in the English export keep their Arabic from that export's `*_ar` columns, as now. The Arabic shown then matches the translation beside it. The Arabic export supplies only the 1,254 hadiths that are missing from the English export. 65065 is flagged for the owner (see Waiting on the owner).
+- **`word_meanings` is not shown or stored** in this change. Showing it would add a new section for every hadith, which needs the owner's decision.
+- **Today, widgets and the reminder are unchanged.** Arabic-only hadiths stay out of `daily-order.json` and the widget pools. `DailyOrder.index` is `dayNumber % count`, so adding entries would change every day's hadith.
+- **Display.** In the English and French interfaces, an Arabic-only hadith shows the Arabic text, explanation, benefits, grade and takhrij exactly as the source gives them. It shows no translation section and adds a note such as "The source has no English translation of this hadith yet." It works like the existing `TranslationFallbackNote`. In the Arabic interface it looks like any other hadith. **Never machine-translate or fill in anything.**
+
+Steps:
+1. **`convert.py`.** Read the Arabic export. Emit the 1,254 Arabic-only hadiths with `ar` fields only, and `en` and `fr` set to null. Record the Arabic export in `sources`. Fail if an id in the English or French export is missing from the Arabic export.
+2. **`data/grade-classes.json`.** Draft classes for the four new grades, marked for owner review.
+3. **build-db.**
+   - Make the `hadith` table say which languages each hadith has: add `has_en` beside `has_fr`, or a languages mask.
+   - Write only the `ar` rows and the `ar` FTS documents (docid `id*4+0`) for Arabic-only hadiths.
+   - Add topic memberships as now, and add `source.ar.*` to `meta` for About.
+   - Keep the daily order and the widget pools to hadiths with English.
+   - Note the new database size in this file.
+4. **`verify.py`, `AppTests/HadithDatabaseTests.everyRecordMatchesTheSource` and the Android equivalent.**
+   - Every Arabic-only record must equal its Arabic-export cells, byte for byte.
+   - Existing records are still checked against the English and French exports.
+   - The total is 3,582 hadiths.
+   - Update the hard-coded counts in `AppTests/HadithDatabaseTests.swift`, `scripts/vectors/generate_core.py`, `tests/vectors/core.json` and `SPEC.md`.
+5. **Both cores and apps.**
+   - The hadith model allows a missing English translation.
+   - The reader, card, search rows, Saved, the copy-with-reference text and share images all handle a hadith with Arabic only. Share images use the Arabic grade and takhrij.
+   - "Open on HadeethEnc" uses the source's `/ar/` link.
+   - About lists the Arabic export's version.
+   - Add shared vectors for the reference text and display rules of an Arabic-only hadith.
+
+### Part C — Codex: the "Translated hadiths only" setting
+
+**Behaviour**
+- Settings › Reading has one switch, **"Translated hadiths only"**. It is **on by default** and appears only in the English and French interfaces. The Arabic interface always shows every hadith.
+- "Translated" means translated into the interface language:
+  - **English:** the switch hides the 1,254 Arabic-only hadiths.
+  - **French:** it hides those plus the 538 hadiths that have only an English translation, which currently appear with the English fallback (SPEC 5.9).
+- **Search results and topic lists, including topic counts:** when the switch is on, show only translated hadiths. When it is off, show everything, with the fallback or Arabic-only note.
+- **When the switch hides matches,** end the results with a line such as "14 more hadiths match but have no French translation. Show them." Tapping it includes them for that search or topic only and does not change the setting.
+  - Use a plural form, with all six Arabic forms in the catalog even though the Arabic interface never shows this line, as `LocalizationTests` expects.
+  - Arabic searches in the English and French interfaces are where this line matters most, because Arabic-only hadiths match Arabic words.
+- **Unchanged by the switch:**
+  - Today, the widgets and the reminder (translated only, per Part B and SPEC 5.9).
+  - Saved, which always shows everything the user saved.
+  - Opening a hadith directly from a link, widget, notification or saved item.
+- This is filtering only. Do not alter any hadith field.
+
+**Where**
+- **Settings:** a new field in `HadithCore` `Settings`, default true. Settings files saved without it decode as true. Port it to `android/core`.
+- **Search filter:** in both cores (`SearchQuery`, and the database query that applies it), with a count of the hidden matches. Add shared vectors in `scripts/vectors/generate_core.py` and regenerate `tests/vectors/core.json`.
+- **Screens:** on iOS, `SettingsView`, `SearchModel` and `SearchView`, and `TopicViews`. On Android, the matching Settings, Search and topic screens.
+- **Strings:** the switch label, a footer explaining what it hides, the "more hadiths" line, and the Arabic-only note, in English, French and Arabic.
+  - Sync the iOS catalog, then regenerate the Android strings with `scripts/i18n/android.py`.
+  - Mark them for fluent review.
+- **Spec:** update `SPEC.md` 3 (data source), 5.9 (French content gaps) and the Settings section.
+
+### Tests and checks for B and C
+
+- `verify.py` and `everyRecordMatchesTheSource` pass with 3,582 hadiths.
+- **With the switch on:**
+  - An English search hides Arabic-only hadiths.
+  - A French search also hides hadiths with only an English translation.
+- **With the switch off:** an Arabic word search in the English interface finds Arabic-only hadiths.
+- The hidden count is correct.
+- Saved still lists a saved untranslated hadith after the switch is turned on.
+- The Arabic interface never shows the switch.
+- On a phone and a tablet, in all three languages, check that the reader, sharing and copying work for an Arabic-only hadith (for example 3057).
+
 ## Next
 
+0. Build Parts B and C of the feature above. Part A, the data, is done.
 1. Deploy the landing-site pages and verify https://mydailyreminder.ca/privacy publicly. Save that URL in Play Console, then reopen the Data safety draft and save the verified answer.
 2. Create or select a dedicated MyDailyHadith tester list and add the testers’ Play countries if they are outside Canada. Verify content rights and use Publishing overview to submit the staged changes. After approval, share the opt-in link. This account needs 12 testers opted in for 14 consecutive days before applying for production access.
 3. Keep the Android upload key and signing properties backed up securely. Build 1 is already in Play; the next Android upload uses version code 2. The current AAB was built with `cd android && ./gradlew :core:test :app:bundleRelease :app:lintRelease`.
@@ -126,5 +229,8 @@ Design system artifact (private to the owner): https://claude.ai/artifact/NxJSZu
 - Confirm HadeethEnc's republishing terms before submission (both stores ask about third-party content rights).
 - Landing-site deployment for `mydailyreminder.ca/privacy` and `mydailyreminder.ca/support` before store submission.
 - Review `data/grade-classes.json`.
+- **Hadith 65065:** HadeethEnc's newer Arabic export grades it `ضعيف` (weak). The English export, which the app uses, grades it `صحيح` ("Authentic hadith"). Decide whether to keep it as the English export gives it, or leave it out until HadeethEnc updates the English export. Never change its fields. Hadith 5457 differs by one vowel mark only.
+- Whether to show `word_meanings` (definitions of difficult words) from the Arabic export, as a new reader section. It is not part of this feature.
+- Review the four new grade classes Codex drafts in `data/grade-classes.json`.
 - Fluent review of the French and Arabic interface (`Shared/Localizable.xcstrings`) and store text (`fastlane/`).
 - Play Console service-account access is optional for automating later releases. The signed-in Console is available for this release.
