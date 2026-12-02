@@ -31,7 +31,9 @@ The owner's Mac runs other projects and agents at the same time.
 
 | Purpose | Command |
 |---|---|
-| Build the data | `python3 scripts/data/convert.py && swift run --package-path HadithCore build-db && python3 scripts/data/verify.py` |
+| Build the data | `python3 scripts/data/convert.py && swift run --package-path tools/build-db build-db && python3 scripts/data/verify.py` |
+| Update the source data (owner-approved only) | `python3 scripts/data/fetch.py`, review its summary, then build the data |
+| Regenerate shared test vectors | `python3 scripts/vectors/generate_core.py` (after building the data) |
 | Core tests | `cd HadithCore && swift test` |
 | Generate tokens | `python3 scripts/design/generate.py` |
 | Generate project | `xcodegen generate` |

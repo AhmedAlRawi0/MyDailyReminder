@@ -53,7 +53,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 
 **Grades** in `grade_ar` take about 45 distinct values: 2,099 are صحيح and 146 حسن, then a long tail of variants and scholarly notes, some multi-line and one that grades part of a narration ضعيف. Grades are displayed exactly as given. For filtering, `data/grade-classes.json` maps each distinct `grade_ar` value to one class: `authentic`, `good` or `detailed` (mixed or annotated). The owner reviews this file. A build with an unmapped value fails.
 
-**Collections** for filtering are detected from `takhrij_ar` by a fixed table (البخاري, مسلم, متفق عليه counted as both Bukhari and Muslim, أبو داود, الترمذي, النسائي, ابن ماجه, أحمد, مالك, الدارمي). 52 hadiths match none; they appear only when no collection filter is set.
+**Collections** for filtering are detected from `takhrij_ar` by a fixed table (البخاري, مسلم, متفق عليه or عليها counted as both Bukhari and Muslim, أبو داود or أبي داود, الترمذي, النسائي, ابن ماجه, أحمد, مالك, الدارمي), matched as whole words after normalisation, with a leading و or ل allowed (وأحمد، لمسلم) and مالك ignored after بن. 52 hadiths match none; they appear only when no collection filter is set.
 
 **Terms.** HadeethEnc's download terms reportedly allow republishing on condition of no modification and clear credit to HadeethEnc.com. This is not verified; the owner confirms it before release (section 10). Each export's header block ("PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION") is kept in the source files and shown in About.
 
@@ -71,7 +71,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 
 - One hadith per day for each language, the same for every user on the same date, in local time.
 - **Daily pool:** hadiths under HadeethEnc's "Virtues and Manners" root (751 at last count) that exist in the interface language. The owner may widen this (section 11).
-- **Order:** `data/daily-order.json` (committed) holds one shuffled order of the pool for all languages; each language uses the entries it has. Day *n* since 1 January 2027 (local date; earlier dates count backwards) shows entry *n* mod that language's pool size. The data build keeps the existing order, drops hadiths that left the pool, and appends new ones in shuffled order (SplitMix64, seed 20270101, Fisher–Yates), so the order already shown does not change.
+- **Order:** `data/daily-order.json` (committed) holds one shuffled order of the pool for all languages; each language uses the entries it has. Day *n* since 1 January 2027 (local date; earlier dates count backwards) shows entry *n* mod that language's pool size. The data build keeps the existing order, drops hadiths that left the pool, and appends new ones, sorted by id and then shuffled (SplitMix64 seeded with 20270101 plus the number of entries kept, Fisher–Yates), so the order already shown does not change.
 - **Card:** the dara and the date, the Arabic text, the translation (except in the Arabic interface), the source line (grade, takhrij, HadeethEnc link), then Save, Copy with reference and Share. Tapping the text opens the reader.
 - **Next hadith** and **Previous** step through the daily order without changing what the widget shows.
 
@@ -86,7 +86,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 ### 5.3 Find evidence: search and topics
 
 - **Search** covers titles, hadith text, explanations, benefits and takhrij, in Arabic and in the interface language.
-- **Arabic matching** ignores tashkeel and tatweel, and treats أ إ آ ٱ ا as one letter, ة ه as one, and ى ي as one. Latin matching ignores case and accents. The normalisation lives in `HadithCore` and is applied to the index at build time and to the query at search time.
+- **Arabic matching** ignores tashkeel and tatweel, and treats أ إ آ ٱ ا as one letter, ة ه as one, and ى ي as one; hamza on a seat (ؤ ئ) matches the bare seat (و ي). Arabic-Indic digits match ASCII digits. Latin matching ignores case and accents. The normalisation lives in `HadithCore` (`TextNormalizer`) and is applied to the index at build time and to the query at search time.
 - Several words match hadiths containing all of them; quotes match a phrase; the last word also matches as a prefix ("chari" finds "charity").
 - **Ranking:** title matches first, then hadith text, then explanation and benefits, then takhrij; ties by the daily order.
 - **HadeethEnc number:** typing a number opens that hadith if it exists, so a citation can be followed.
@@ -189,7 +189,7 @@ mydailyhadith-app/
 3. A Swift command-line tool, `tools/build-db` (macOS, a separate package that depends on `HadithCore`), builds `data/build/hadith.sqlite` from that JSON. It uses `HadithCore`'s normaliser for the index columns, so the index and the app normalise identically. It also updates `data/daily-order.json`, writes the widget pools (from milestone 3) and `MANIFEST.json` (source versions, counts, a SHA-256 of each language's displayed fields).
 4. `scripts/data/verify.py` reopens the xlsx files and the SQLite database and fails if any displayed field differs by a single byte, or if any source row is missing. It runs in CI and before every app build.
 
-The database is opened read-only by both apps. Display tables hold source fields only; index tables (FTS4, chosen because Android's built-in SQLite does not always include FTS5) hold normalised text and are never displayed.
+The database is opened read-only by both apps. Display tables hold source fields only. The search index is a contentless FTS4 table (FTS4 because Android's built-in SQLite does not always include FTS5) over normalised text; it returns document ids (`hadith_id * 4 + language`, ar 0, en 1, fr 2) and never text. The first build is 27 MB (about 10 MB compressed).
 
 ### 7.3 iOS
 
@@ -250,5 +250,5 @@ Each milestone is one or more small pull requests, ends with all tests passing, 
 - **Source terms not yet confirmed.** Release waits on the owner's check (section 10).
 - **Data updates.** HadeethEnc corrects texts between versions. Each update goes through the fetch summary and the verify script, and the owner approves the diff.
 - **Search quality in Arabic.** Normalisation without stemming misses some word forms (prefixes such as ال، و، ب). v1 accepts this; prefix matching on the last word softens it. Stemming would be a later, tested addition to the index only.
-- **App size.** The database with indexes is expected to be 30 to 40 MB. Measure in milestone 1; compress the index if needed.
+- **App size.** The database with its index is 27 MB (about 10 MB compressed in the download), measured in milestone 1.
 - **Play closed-test requirement** may add two weeks before production.

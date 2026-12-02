@@ -1,0 +1,2510 @@
+[
+ {
+  "id": "1",
+  "title": "Le Noble Coran et ses sciences",
+  "hadeeths_count": "55",
+  "parent_id": null
+ },
+ {
+  "id": "2",
+  "title": "Le hadith et ses sciences",
+  "hadeeths_count": "7",
+  "parent_id": null
+ },
+ {
+  "id": "3",
+  "title": "Le dogme",
+  "hadeeths_count": "364",
+  "parent_id": null
+ },
+ {
+  "id": "4",
+  "title": "La jurisprudence et son fondement",
+  "hadeeths_count": "904",
+  "parent_id": null
+ },
+ {
+  "id": "5",
+  "title": "Les vertus et les convenances",
+  "hadeeths_count": "527",
+  "parent_id": null
+ },
+ {
+  "id": "6",
+  "title": "La prédication et la police religieuse",
+  "hadeeths_count": "79",
+  "parent_id": null
+ },
+ {
+  "id": "7",
+  "title": "La biographie et l'histoire",
+  "hadeeths_count": "179",
+  "parent_id": null
+ },
+ {
+  "id": "8",
+  "title": "La révélation du Noble Coran et son rassemblement",
+  "hadeeths_count": "10",
+  "parent_id": "1"
+ },
+ {
+  "id": "9",
+  "title": "Les lectures et la récitation distincte",
+  "hadeeths_count": "6",
+  "parent_id": "1"
+ },
+ {
+  "id": "10",
+  "title": "L'exégèse du Coran",
+  "hadeeths_count": "12",
+  "parent_id": "1"
+ },
+ {
+  "id": "11",
+  "title": "Sujets coraniques généraux",
+  "hadeeths_count": "10",
+  "parent_id": "1"
+ },
+ {
+  "id": "12",
+  "title": "Les mérites du Coran",
+  "hadeeths_count": "20",
+  "parent_id": "1"
+ },
+ {
+  "id": "14",
+  "title": "Les causes de la révélation",
+  "hadeeths_count": "1",
+  "parent_id": "8"
+ },
+ {
+  "id": "16",
+  "title": "L'abrogé et l'abrogeant",
+  "hadeeths_count": "1",
+  "parent_id": "8"
+ },
+ {
+  "id": "17",
+  "title": "La compilation du Coran",
+  "hadeeths_count": "3",
+  "parent_id": "8"
+ },
+ {
+  "id": "18",
+  "title": "Les sept lettres",
+  "hadeeths_count": "3",
+  "parent_id": "9"
+ },
+ {
+  "id": "20",
+  "title": "La science de la récitation distincte",
+  "hadeeths_count": "2",
+  "parent_id": "9"
+ },
+ {
+  "id": "21",
+  "title": "Stops and Starts",
+  "hadeeths_count": "1",
+  "parent_id": "9"
+ },
+ {
+  "id": "24",
+  "title": "Rules and Principles of Exegesis",
+  "hadeeths_count": "1",
+  "parent_id": "10"
+ },
+ {
+  "id": "29",
+  "title": "Les règles du Coran et de ses manuscrits",
+  "hadeeths_count": "3",
+  "parent_id": "11"
+ },
+ {
+  "id": "31",
+  "title": "Les politesses de la lecture du Coran et de ses connaisseurs",
+  "hadeeths_count": "3",
+  "parent_id": "11"
+ },
+ {
+  "id": "32",
+  "title": "Réfutation des ambiguïtés au sujet du Coran",
+  "hadeeths_count": "3",
+  "parent_id": "11"
+ },
+ {
+  "id": "38",
+  "title": "Les déductions dans le Coran",
+  "hadeeths_count": "1",
+  "parent_id": "11"
+ },
+ {
+  "id": "39",
+  "title": "Le mérite de la considération du Coran",
+  "hadeeths_count": "11",
+  "parent_id": "12"
+ },
+ {
+  "id": "40",
+  "title": "Les mérites des sourates et des versets",
+  "hadeeths_count": "9",
+  "parent_id": "12"
+ },
+ {
+  "id": "44",
+  "title": "Travaux généraux sur le hadith",
+  "hadeeths_count": "7",
+  "parent_id": "2"
+ },
+ {
+  "id": "56",
+  "title": "L'importance de la Sunna et son rang",
+  "hadeeths_count": "6",
+  "parent_id": "44"
+ },
+ {
+  "id": "57",
+  "title": "Transcription de la tradition prophétique",
+  "hadeeths_count": "2",
+  "parent_id": "44"
+ },
+ {
+  "id": "59",
+  "title": "La foi en Allah (Exalté et Magnifié soit-Il)",
+  "hadeeths_count": "113",
+  "parent_id": "3"
+ },
+ {
+  "id": "60",
+  "title": "La foi dans les Anges.",
+  "hadeeths_count": "28",
+  "parent_id": "3"
+ },
+ {
+  "id": "61",
+  "title": "La foi dans les Livres.",
+  "hadeeths_count": "3",
+  "parent_id": "3"
+ },
+ {
+  "id": "62",
+  "title": "La foi dans les Messagers.",
+  "hadeeths_count": "43",
+  "parent_id": "3"
+ },
+ {
+  "id": "63",
+  "title": "La foi au Jour Dernier :",
+  "hadeeths_count": "76",
+  "parent_id": "3"
+ },
+ {
+  "id": "64",
+  "title": "La foi dans le Décret et le Destin",
+  "hadeeths_count": "22",
+  "parent_id": "3"
+ },
+ {
+  "id": "65",
+  "title": "Les noms et les jugements",
+  "hadeeths_count": "61",
+  "parent_id": "3"
+ },
+ {
+  "id": "66",
+  "title": "Les compagnons",
+  "hadeeths_count": "32",
+  "parent_id": "3"
+ },
+ {
+  "id": "67",
+  "title": "La famille du Prophète",
+  "hadeeths_count": "13",
+  "parent_id": "3"
+ },
+ {
+  "id": "68",
+  "title": "L'alliance et le désaveu",
+  "hadeeths_count": "10",
+  "parent_id": "3"
+ },
+ {
+  "id": "72",
+  "title": "L'unicité de la Seigneurie",
+  "hadeeths_count": "8",
+  "parent_id": "59"
+ },
+ {
+  "id": "73",
+  "title": "L'unicité de la divinité",
+  "hadeeths_count": "34",
+  "parent_id": "59"
+ },
+ {
+  "id": "74",
+  "title": "L'unicité des noms et des attributs",
+  "hadeeths_count": "61",
+  "parent_id": "59"
+ },
+ {
+  "id": "75",
+  "title": "Les Anges",
+  "hadeeths_count": "18",
+  "parent_id": "60"
+ },
+ {
+  "id": "76",
+  "title": "Les djinns",
+  "hadeeths_count": "8",
+  "parent_id": "60"
+ },
+ {
+  "id": "77",
+  "title": "Pre-Islamic Scriptures",
+  "hadeeths_count": "1",
+  "parent_id": "61"
+ },
+ {
+  "id": "78",
+  "title": "Le Coran",
+  "hadeeths_count": "1",
+  "parent_id": "61"
+ },
+ {
+  "id": "79",
+  "title": "La prophétie",
+  "hadeeths_count": "5",
+  "parent_id": "62"
+ },
+ {
+  "id": "80",
+  "title": "Les Prophètes et les Messagers antérieurs (paix et salut sur eux)",
+  "hadeeths_count": "21",
+  "parent_id": "62"
+ },
+ {
+  "id": "81",
+  "title": "Notre Prophète Muhammad (paix et salut sur lui)",
+  "hadeeths_count": "15",
+  "parent_id": "62"
+ },
+ {
+  "id": "82",
+  "title": "Les prodiges des saints",
+  "hadeeths_count": "2",
+  "parent_id": "62"
+ },
+ {
+  "id": "83",
+  "title": "La vie intermédiaire dans la tombe",
+  "hadeeths_count": "12",
+  "parent_id": "63"
+ },
+ {
+  "id": "84",
+  "title": "Les prodromes de l'Heure",
+  "hadeeths_count": "22",
+  "parent_id": "63"
+ },
+ {
+  "id": "85",
+  "title": "La vie de l'au-delà",
+  "hadeeths_count": "29",
+  "parent_id": "63"
+ },
+ {
+  "id": "86",
+  "title": "Les étapes du Décret et du Destin",
+  "hadeeths_count": "10",
+  "parent_id": "64"
+ },
+ {
+  "id": "87",
+  "title": "Les questions sur le Décret et le Destin",
+  "hadeeths_count": "7",
+  "parent_id": "64"
+ },
+ {
+  "id": "88",
+  "title": "L'Islam",
+  "hadeeths_count": "18",
+  "parent_id": "65"
+ },
+ {
+  "id": "89",
+  "title": "Les points annulatifs de l'Islam",
+  "hadeeths_count": "5",
+  "parent_id": "65"
+ },
+ {
+  "id": "90",
+  "title": "Les questions relatives à la période préislamique (Al Jâhiliyah)",
+  "hadeeths_count": "6",
+  "parent_id": "65"
+ },
+ {
+  "id": "92",
+  "title": "L'augmentation de la Foi et sa diminution",
+  "hadeeths_count": "5",
+  "parent_id": "65"
+ },
+ {
+  "id": "94",
+  "title": "Les branches / ramifications de la foi",
+  "hadeeths_count": "6",
+  "parent_id": "65"
+ },
+ {
+  "id": "96",
+  "title": "Les ramifications de la Foi",
+  "hadeeths_count": "3",
+  "parent_id": "65"
+ },
+ {
+  "id": "97",
+  "title": "Le polythéisme",
+  "hadeeths_count": "9",
+  "parent_id": "65"
+ },
+ {
+  "id": "98",
+  "title": "L'hypocrisie",
+  "hadeeths_count": "9",
+  "parent_id": "65"
+ },
+ {
+  "id": "99",
+  "title": "La perversion",
+  "hadeeths_count": "1",
+  "parent_id": "65"
+ },
+ {
+  "id": "100",
+  "title": "L'innovation",
+  "hadeeths_count": "5",
+  "parent_id": "65"
+ },
+ {
+  "id": "101",
+  "title": "Le mérite des compagnons (qu'Allah les agrée)",
+  "hadeeths_count": "27",
+  "parent_id": "66"
+ },
+ {
+  "id": "102",
+  "title": "La croyance envers les compagnons (qu'Allah les agrée)",
+  "hadeeths_count": "1",
+  "parent_id": "66"
+ },
+ {
+  "id": "103",
+  "title": "Les degrés des compagnons (qu'Allah les agrée)",
+  "hadeeths_count": "4",
+  "parent_id": "66"
+ },
+ {
+  "id": "105",
+  "title": "Le mérite de la famille du Prophète",
+  "hadeeths_count": "4",
+  "parent_id": "67"
+ },
+ {
+  "id": "106",
+  "title": "Le mérite des mères des croyants",
+  "hadeeths_count": "4",
+  "parent_id": "67"
+ },
+ {
+  "id": "107",
+  "title": "La croyance envers la famille du Prophète",
+  "hadeeths_count": "1",
+  "parent_id": "67"
+ },
+ {
+  "id": "108",
+  "title": "Les droits envers la famille du Prophète",
+  "hadeeths_count": "4",
+  "parent_id": "67"
+ },
+ {
+  "id": "109",
+  "title": "Les règles de l'alliance et du désaveu",
+  "hadeeths_count": "3",
+  "parent_id": "68"
+ },
+ {
+  "id": "110",
+  "title": "La notion d’imitation interdite",
+  "hadeeths_count": "4",
+  "parent_id": "68"
+ },
+ {
+  "id": "111",
+  "title": "L'Hégire et ses règles",
+  "hadeeths_count": "2",
+  "parent_id": "68"
+ },
+ {
+  "id": "112",
+  "title": "Le délaissement et ses conditions",
+  "hadeeths_count": "2",
+  "parent_id": "68"
+ },
+ {
+  "id": "121",
+  "title": "La jurisprudence des adorations",
+  "hadeeths_count": "570",
+  "parent_id": "4"
+ },
+ {
+  "id": "122",
+  "title": "La jurisprudence des transactions",
+  "hadeeths_count": "86",
+  "parent_id": "4"
+ },
+ {
+  "id": "123",
+  "title": "L'héritage",
+  "hadeeths_count": "6",
+  "parent_id": "4"
+ },
+ {
+  "id": "124",
+  "title": "La jurisprudence de la famille",
+  "hadeeths_count": "146",
+  "parent_id": "4"
+ },
+ {
+  "id": "125",
+  "title": "La médecine , la médication et la guérison légale (Ar Ruqiyah)",
+  "hadeeths_count": "15",
+  "parent_id": "4"
+ },
+ {
+  "id": "126",
+  "title": "Les aliments et les boissons",
+  "hadeeths_count": "34",
+  "parent_id": "4"
+ },
+ {
+  "id": "127",
+  "title": "Les crimes",
+  "hadeeths_count": "19",
+  "parent_id": "4"
+ },
+ {
+  "id": "128",
+  "title": "Les peines",
+  "hadeeths_count": "34",
+  "parent_id": "4"
+ },
+ {
+  "id": "129",
+  "title": "La justice",
+  "hadeeths_count": "13",
+  "parent_id": "4"
+ },
+ {
+  "id": "132",
+  "title": "Les fondements de la jurisprudence",
+  "hadeeths_count": "14",
+  "parent_id": "4"
+ },
+ {
+  "id": "133",
+  "title": "La Purification",
+  "hadeeths_count": "94",
+  "parent_id": "121"
+ },
+ {
+  "id": "134",
+  "title": "La prière",
+  "hadeeths_count": "276",
+  "parent_id": "121"
+ },
+ {
+  "id": "135",
+  "title": "Les funérailles",
+  "hadeeths_count": "26",
+  "parent_id": "121"
+ },
+ {
+  "id": "136",
+  "title": "L'impôt légal",
+  "hadeeths_count": "30",
+  "parent_id": "121"
+ },
+ {
+  "id": "137",
+  "title": "Le jeûne",
+  "hadeeths_count": "37",
+  "parent_id": "121"
+ },
+ {
+  "id": "138",
+  "title": "Le pèlerinage et la 'umrah",
+  "hadeeths_count": "55",
+  "parent_id": "121"
+ },
+ {
+  "id": "139",
+  "title": "Le Jihâd / La guerre sainte",
+  "hadeeths_count": "72",
+  "parent_id": "121"
+ },
+ {
+  "id": "140",
+  "title": "Les ventes",
+  "hadeeths_count": "18",
+  "parent_id": "122"
+ },
+ {
+  "id": "141",
+  "title": "Les conditions de la vente",
+  "hadeeths_count": "1",
+  "parent_id": "140"
+ },
+ {
+  "id": "142",
+  "title": "Les conditions dans la vente",
+  "hadeeths_count": "2",
+  "parent_id": "140"
+ },
+ {
+  "id": "143",
+  "title": "La vente de la terre et de ses fruits",
+  "hadeeths_count": "3",
+  "parent_id": "140"
+ },
+ {
+  "id": "144",
+  "title": "Le paiement anticipé (As Salam)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "145",
+  "title": "L'intérêt (Ar Ribâ)",
+  "hadeeths_count": "4",
+  "parent_id": "122"
+ },
+ {
+  "id": "146",
+  "title": "Le prêt (Al Qardh)",
+  "hadeeths_count": "2",
+  "parent_id": "122"
+ },
+ {
+  "id": "147",
+  "title": "Le gage (Ar Rahn) / l'hypothèque",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "148",
+  "title": "La caution (Ad Dhamân) et la tutelle (Al Kafâlah)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "150",
+  "title": "La conciliation (As Sulh) et les droits du voisinage (Ahkâm Al Jiwâr)",
+  "hadeeths_count": "2",
+  "parent_id": "122"
+ },
+ {
+  "id": "151",
+  "title": "La saisie (Al Hajr)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "153",
+  "title": "Le partenariat (As Sharikah)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "154",
+  "title": "Le métayage",
+  "hadeeths_count": "3",
+  "parent_id": "122"
+ },
+ {
+  "id": "156",
+  "title": "Les paris , les jeux de hasard (Al Qimâr , Al Maysir)",
+  "hadeeths_count": "2",
+  "parent_id": "122"
+ },
+ {
+  "id": "158",
+  "title": "La spoliation (Al Ghasb)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "159",
+  "title": "La préemption (As Shuf'ah)",
+  "hadeeths_count": "1",
+  "parent_id": "122"
+ },
+ {
+  "id": "163",
+  "title": "L'objet trouvé (Al Luqatah) et l'enfant trouvé (Al Laqît)",
+  "hadeeths_count": "2",
+  "parent_id": "122"
+ },
+ {
+  "id": "164",
+  "title": "Le don pieux aléniable (Al Waqf)",
+  "hadeeths_count": "3",
+  "parent_id": "122"
+ },
+ {
+  "id": "165",
+  "title": "La donation sans contre partie (Al Hibah) et la donation équitable (Al 'Atiyah)",
+  "hadeeths_count": "8",
+  "parent_id": "122"
+ },
+ {
+  "id": "166",
+  "title": "Le testament (Al Wasiyah)",
+  "hadeeths_count": "3",
+  "parent_id": "122"
+ },
+ {
+  "id": "167",
+  "title": "L'affranchissement (Al 'Itq)",
+  "hadeeths_count": "15",
+  "parent_id": "122"
+ },
+ {
+  "id": "169",
+  "title": "Les serments (Al Aymân) et les voeux pieux (An Nudhûr)",
+  "hadeeths_count": "19",
+  "parent_id": "122"
+ },
+ {
+  "id": "173",
+  "title": "Les conditions de l'héritage",
+  "hadeeths_count": "1",
+  "parent_id": "123"
+ },
+ {
+  "id": "174",
+  "title": "Les cas qui privent de l'héritage",
+  "hadeeths_count": "3",
+  "parent_id": "123"
+ },
+ {
+  "id": "176",
+  "title": "Les parents par les mâles (Al 'Asabah): ce sont les enfants du défunt , ou ses proches du coté de son père",
+  "hadeeths_count": "1",
+  "parent_id": "123"
+ },
+ {
+  "id": "182",
+  "title": "L'héritage des héritiers par les femmes (Mîrâth Dhâwy Al Arhâm)",
+  "hadeeths_count": "1",
+  "parent_id": "123"
+ },
+ {
+  "id": "183",
+  "title": "L'héritage de la grossesse (Mîrâth Al Haml)",
+  "hadeeths_count": "1",
+  "parent_id": "123"
+ },
+ {
+  "id": "191",
+  "title": "Le mariage (An Nikâh)",
+  "hadeeths_count": "55",
+  "parent_id": "124"
+ },
+ {
+  "id": "192",
+  "title": "La répudiation (At Talâq)",
+  "hadeeths_count": "12",
+  "parent_id": "124"
+ },
+ {
+  "id": "193",
+  "title": "La reprise de la vie conjugale (Ar Raj'ah)",
+  "hadeeths_count": "1",
+  "parent_id": "124"
+ },
+ {
+  "id": "194",
+  "title": "L’annulation du mariage (Al Khul')",
+  "hadeeths_count": "2",
+  "parent_id": "124"
+ },
+ {
+  "id": "195",
+  "title": "Faire le serment de s'abstenir de son épouse (Al Îlâ')",
+  "hadeeths_count": "3",
+  "parent_id": "124"
+ },
+ {
+  "id": "196",
+  "title": "S'interdire tout rapport charnel avec son épouse en la comparant à une femme interdite au mariage (Ad Dhihâr)",
+  "hadeeths_count": "3",
+  "parent_id": "124"
+ },
+ {
+  "id": "197",
+  "title": "La malédiction mutuelle (Al Li'ân)",
+  "hadeeths_count": "12",
+  "parent_id": "124"
+ },
+ {
+  "id": "198",
+  "title": "Délai de viduité",
+  "hadeeths_count": "13",
+  "parent_id": "124"
+ },
+ {
+  "id": "199",
+  "title": "L'allaitement",
+  "hadeeths_count": "9",
+  "parent_id": "124"
+ },
+ {
+  "id": "200",
+  "title": "La garde de l'enfant (Al Hadhânah)",
+  "hadeeths_count": "3",
+  "parent_id": "124"
+ },
+ {
+  "id": "201",
+  "title": "Les différentes prises en charge (An Nafaqât)",
+  "hadeeths_count": "8",
+  "parent_id": "124"
+ },
+ {
+  "id": "202",
+  "title": "Les habits et l'embellissement",
+  "hadeeths_count": "7",
+  "parent_id": "124"
+ },
+ {
+  "id": "204",
+  "title": "La société musulmane",
+  "hadeeths_count": "4",
+  "parent_id": "124"
+ },
+ {
+  "id": "205",
+  "title": "Les jugements relatifs aux femmes",
+  "hadeeths_count": "20",
+  "parent_id": "124"
+ },
+ {
+  "id": "206",
+  "title": "Les jugements relatifs au nouveau-né",
+  "hadeeths_count": "7",
+  "parent_id": "124"
+ },
+ {
+  "id": "207",
+  "title": "La médecine prophétique",
+  "hadeeths_count": "4",
+  "parent_id": "125"
+ },
+ {
+  "id": "208",
+  "title": "Les jugements sur la médication",
+  "hadeeths_count": "3",
+  "parent_id": "125"
+ },
+ {
+  "id": "211",
+  "title": "Le traitement légal par incantation (Ar Ruqyah As Shar'iyah)",
+  "hadeeths_count": "5",
+  "parent_id": "125"
+ },
+ {
+  "id": "212",
+  "title": "Les jugements au sujet de la nourriture et des boissons",
+  "hadeeths_count": "6",
+  "parent_id": "126"
+ },
+ {
+  "id": "213",
+  "title": "Ce qui est licite et illicite comme animaux et volatiles",
+  "hadeeths_count": "15",
+  "parent_id": "126"
+ },
+ {
+  "id": "215",
+  "title": "Le sacrifice",
+  "hadeeths_count": "7",
+  "parent_id": "126"
+ },
+ {
+  "id": "216",
+  "title": "La chasse",
+  "hadeeths_count": "5",
+  "parent_id": "126"
+ },
+ {
+  "id": "218",
+  "title": "Les boissons illicites",
+  "hadeeths_count": "5",
+  "parent_id": "126"
+ },
+ {
+  "id": "219",
+  "title": "L'application du talion (Al Qisâs)",
+  "hadeeths_count": "10",
+  "parent_id": "127"
+ },
+ {
+  "id": "220",
+  "title": "Les différents prix du sang (Ad Diyât)",
+  "hadeeths_count": "9",
+  "parent_id": "127"
+ },
+ {
+  "id": "221",
+  "title": "Les jugements sur les peines légales (Ahkâm Al Hudûd)",
+  "hadeeths_count": "2",
+  "parent_id": "128"
+ },
+ {
+  "id": "223",
+  "title": "Les conditions d'application des peines légales",
+  "hadeeths_count": "4",
+  "parent_id": "128"
+ },
+ {
+  "id": "224",
+  "title": "La peine du fornicateur",
+  "hadeeths_count": "11",
+  "parent_id": "128"
+ },
+ {
+  "id": "225",
+  "title": "La peine pour accusation de fornication",
+  "hadeeths_count": "4",
+  "parent_id": "128"
+ },
+ {
+  "id": "226",
+  "title": "La peine pour consommation d'alcool",
+  "hadeeths_count": "7",
+  "parent_id": "128"
+ },
+ {
+  "id": "227",
+  "title": "La peine pour vol",
+  "hadeeths_count": "6",
+  "parent_id": "128"
+ },
+ {
+  "id": "228",
+  "title": "La peine des bandits de grand chemin (Hadd Qutâ' At Turuq)",
+  "hadeeths_count": "1",
+  "parent_id": "128"
+ },
+ {
+  "id": "230",
+  "title": "La peine pour apostasie (Hadd Ar Riddah)",
+  "hadeeths_count": "1",
+  "parent_id": "128"
+ },
+ {
+  "id": "232",
+  "title": "Le statut de la justice , son mérite et ses risques",
+  "hadeeths_count": "1",
+  "parent_id": "129"
+ },
+ {
+  "id": "233",
+  "title": "La bienséance quand on juge (Adâb Al Qâdhy)",
+  "hadeeths_count": "2",
+  "parent_id": "129"
+ },
+ {
+  "id": "235",
+  "title": "Les accusations (Ad Da'âwah) et les preuves (Al Bâyyinât)",
+  "hadeeths_count": "6",
+  "parent_id": "129"
+ },
+ {
+  "id": "236",
+  "title": "Les témoignages (As Shahâdât)",
+  "hadeeths_count": "3",
+  "parent_id": "129"
+ },
+ {
+  "id": "249",
+  "title": "Le jugement légal",
+  "hadeeths_count": "4",
+  "parent_id": "132"
+ },
+ {
+  "id": "250",
+  "title": "Les règles de jurisprudence et de ses fondements",
+  "hadeeths_count": "2",
+  "parent_id": "132"
+ },
+ {
+  "id": "251",
+  "title": "Religious Assignment and its Conditions",
+  "hadeeths_count": "1",
+  "parent_id": "132"
+ },
+ {
+  "id": "253",
+  "title": "Le Livre (Le Coran)",
+  "hadeeths_count": "1",
+  "parent_id": "132"
+ },
+ {
+  "id": "258",
+  "title": "L'abrogé (An Naskh)",
+  "hadeeths_count": "2",
+  "parent_id": "132"
+ },
+ {
+  "id": "259",
+  "title": "Les significations des expressions et la manière de les déduire",
+  "hadeeths_count": "2",
+  "parent_id": "132"
+ },
+ {
+  "id": "260",
+  "title": "L'effort (Al Ijtihâd) et l'imitation ou le conformisme (At Taqlîd)",
+  "hadeeths_count": "1",
+  "parent_id": "132"
+ },
+ {
+  "id": "261",
+  "title": "L'opposition (At Ta'ârudh) et la préférence (At Tarjîh)",
+  "hadeeths_count": "2",
+  "parent_id": "132"
+ },
+ {
+  "id": "262",
+  "title": "Les objectifs de la législation islamique (Maqâsid Ashari'ah)",
+  "hadeeths_count": "2",
+  "parent_id": "132"
+ },
+ {
+  "id": "265",
+  "title": "Les mérites",
+  "hadeeths_count": "127",
+  "parent_id": "5"
+ },
+ {
+  "id": "266",
+  "title": "La jurisprudence relatives aux vertus",
+  "hadeeths_count": "96",
+  "parent_id": "5"
+ },
+ {
+  "id": "267",
+  "title": "La bienséance islamique",
+  "hadeeths_count": "152",
+  "parent_id": "5"
+ },
+ {
+  "id": "268",
+  "title": "La jurisrudence des invocations et des rappels (Fiqh Al Ad'iyyah wal Adhkâr)",
+  "hadeeths_count": "67",
+  "parent_id": "5"
+ },
+ {
+  "id": "269",
+  "title": "Les sensibilités et les sermons (Ar Raqâ'iq wal Mawâ'idh)",
+  "hadeeths_count": "125",
+  "parent_id": "5"
+ },
+ {
+  "id": "270",
+  "title": "Le mérite de la science",
+  "hadeeths_count": "12",
+  "parent_id": "265"
+ },
+ {
+  "id": "271",
+  "title": "Les mérites de l'unicité (Fadhâ'il At Tawhid)",
+  "hadeeths_count": "9",
+  "parent_id": "265"
+ },
+ {
+  "id": "272",
+  "title": "Les mérites du Noble Coran",
+  "hadeeths_count": "7",
+  "parent_id": "265"
+ },
+ {
+  "id": "273",
+  "title": "Les mérites de la piété filiale",
+  "hadeeths_count": "8",
+  "parent_id": "265"
+ },
+ {
+  "id": "274",
+  "title": "Des mérites d'entretenir les liens de parenté",
+  "hadeeths_count": "1",
+  "parent_id": "265"
+ },
+ {
+  "id": "275",
+  "title": "Des mérites de la famille du Prophète (qu'Allah les agrée)",
+  "hadeeths_count": "9",
+  "parent_id": "265"
+ },
+ {
+  "id": "276",
+  "title": "Des mérites des compagnons (qu'Allah les agrée)",
+  "hadeeths_count": "31",
+  "parent_id": "265"
+ },
+ {
+  "id": "277",
+  "title": "Des mérites des œuvres pieuses",
+  "hadeeths_count": "20",
+  "parent_id": "265"
+ },
+ {
+  "id": "278",
+  "title": "Des mérites du rappel (Fadhâ'il Ad Dhikr)",
+  "hadeeths_count": "17",
+  "parent_id": "265"
+ },
+ {
+  "id": "279",
+  "title": "Des mérites de l'invocation (Fadhâ'il Ad Du'â')",
+  "hadeeths_count": "2",
+  "parent_id": "265"
+ },
+ {
+  "id": "280",
+  "title": "Des mérites des oeuvres du coeur",
+  "hadeeths_count": "11",
+  "parent_id": "265"
+ },
+ {
+  "id": "281",
+  "title": "Des mérites des oeuvres des membres",
+  "hadeeths_count": "4",
+  "parent_id": "265"
+ },
+ {
+  "id": "282",
+  "title": "Les caractères louables",
+  "hadeeths_count": "65",
+  "parent_id": "266"
+ },
+ {
+  "id": "283",
+  "title": "Les caractères blâmables",
+  "hadeeths_count": "30",
+  "parent_id": "266"
+ },
+ {
+  "id": "284",
+  "title": "La bienséance du savant et de l'étudiant",
+  "hadeeths_count": "10",
+  "parent_id": "267"
+ },
+ {
+  "id": "285",
+  "title": "Les bonnes manières de la récitation du noble Coran",
+  "hadeeths_count": "1",
+  "parent_id": "267"
+ },
+ {
+  "id": "286",
+  "title": "La bienséance quand on salue et quand on demande la permission d'entrer",
+  "hadeeths_count": "18",
+  "parent_id": "267"
+ },
+ {
+  "id": "287",
+  "title": "La bienséance quand on parle et quand on se tait",
+  "hadeeths_count": "23",
+  "parent_id": "267"
+ },
+ {
+  "id": "288",
+  "title": "La bienséance quand on diverge",
+  "hadeeths_count": "2",
+  "parent_id": "267"
+ },
+ {
+  "id": "289",
+  "title": "La bienséance quand on débat",
+  "hadeeths_count": "1",
+  "parent_id": "267"
+ },
+ {
+  "id": "290",
+  "title": "La bienséance quand on mange et quand on boit",
+  "hadeeths_count": "31",
+  "parent_id": "267"
+ },
+ {
+  "id": "291",
+  "title": "La bienséance sur la route et au marché",
+  "hadeeths_count": "3",
+  "parent_id": "267"
+ },
+ {
+  "id": "292",
+  "title": "La bienséance et les règles à respecter quand on voyage",
+  "hadeeths_count": "20",
+  "parent_id": "267"
+ },
+ {
+  "id": "293",
+  "title": "La bienséance quand on dort et quand on se réveille",
+  "hadeeths_count": "5",
+  "parent_id": "267"
+ },
+ {
+  "id": "294",
+  "title": "La bienséance quand on a fait un rêve",
+  "hadeeths_count": "7",
+  "parent_id": "267"
+ },
+ {
+  "id": "295",
+  "title": "La bienséance quand on rend visite et quand on demande la permission d'entrer",
+  "hadeeths_count": "13",
+  "parent_id": "267"
+ },
+ {
+  "id": "296",
+  "title": "La bienséance quand on éternue et quand on baille",
+  "hadeeths_count": "2",
+  "parent_id": "267"
+ },
+ {
+  "id": "297",
+  "title": "La bienséance quand on rend visite au malade",
+  "hadeeths_count": "8",
+  "parent_id": "267"
+ },
+ {
+  "id": "298",
+  "title": "La bienséance quand on s'habille",
+  "hadeeths_count": "9",
+  "parent_id": "267"
+ },
+ {
+  "id": "299",
+  "title": "La guidée du Prophète (paix et salut sur lui) lors du rappel",
+  "hadeeths_count": "4",
+  "parent_id": "268"
+ },
+ {
+  "id": "300",
+  "title": "Les bienfaits du rappel d'Allah, le Glorieux, l'Exalté",
+  "hadeeths_count": "6",
+  "parent_id": "268"
+ },
+ {
+  "id": "301",
+  "title": "Les invocations du matin et du soir",
+  "hadeeths_count": "3",
+  "parent_id": "268"
+ },
+ {
+  "id": "302",
+  "title": "Les invocations sans limites",
+  "hadeeths_count": "6",
+  "parent_id": "268"
+ },
+ {
+  "id": "303",
+  "title": "Les invocations en entrant et sortant de la maison",
+  "hadeeths_count": "1",
+  "parent_id": "268"
+ },
+ {
+  "id": "305",
+  "title": "Les invocations en entrant et sortant des toilettes",
+  "hadeeths_count": "1",
+  "parent_id": "268"
+ },
+ {
+  "id": "307",
+  "title": "Les invocations que l'on prononce dans l'adversité",
+  "hadeeths_count": "3",
+  "parent_id": "268"
+ },
+ {
+  "id": "308",
+  "title": "Les invocations lorsque quelque chose advient",
+  "hadeeths_count": "15",
+  "parent_id": "268"
+ },
+ {
+  "id": "309",
+  "title": "Les jugements relatifs à l'invocation",
+  "hadeeths_count": "2",
+  "parent_id": "268"
+ },
+ {
+  "id": "310",
+  "title": "Les types d'invocation",
+  "hadeeths_count": "1",
+  "parent_id": "268"
+ },
+ {
+  "id": "311",
+  "title": "La bienséance quand on invoque",
+  "hadeeths_count": "3",
+  "parent_id": "268"
+ },
+ {
+  "id": "312",
+  "title": "Les causes de l'exaucement de l'invocation et ses empêchements",
+  "hadeeths_count": "8",
+  "parent_id": "268"
+ },
+ {
+  "id": "313",
+  "title": "Les invocations transmises par la tradition prophétique",
+  "hadeeths_count": "17",
+  "parent_id": "268"
+ },
+ {
+  "id": "314",
+  "title": "Les oeuvres du coeur",
+  "hadeeths_count": "15",
+  "parent_id": "269"
+ },
+ {
+  "id": "315",
+  "title": "Les maladies du coeur",
+  "hadeeths_count": "5",
+  "parent_id": "269"
+ },
+ {
+  "id": "316",
+  "title": "L'ascétisme (Az Zuhd) et le scrupule (Al Wara')",
+  "hadeeths_count": "8",
+  "parent_id": "269"
+ },
+ {
+  "id": "317",
+  "title": "les situations des vertueux",
+  "hadeeths_count": "9",
+  "parent_id": "269"
+ },
+ {
+  "id": "318",
+  "title": "Le blâme des désobéissances",
+  "hadeeths_count": "13",
+  "parent_id": "269"
+ },
+ {
+  "id": "319",
+  "title": "Le blâme de l'amour de la vie d'ici-bas",
+  "hadeeths_count": "12",
+  "parent_id": "269"
+ },
+ {
+  "id": "320",
+  "title": "Le blâme de la passion et des plaisirs",
+  "hadeeths_count": "8",
+  "parent_id": "269"
+ },
+ {
+  "id": "321",
+  "title": "Le repentir",
+  "hadeeths_count": "9",
+  "parent_id": "269"
+ },
+ {
+  "id": "322",
+  "title": "La purification des âmes",
+  "hadeeths_count": "12",
+  "parent_id": "269"
+ },
+ {
+  "id": "323",
+  "title": "Les horreurs de la tombe",
+  "hadeeths_count": "2",
+  "parent_id": "269"
+ },
+ {
+  "id": "324",
+  "title": "Les caractéristiques du Paradis et de l'Enfer",
+  "hadeeths_count": "38",
+  "parent_id": "269"
+ },
+ {
+  "id": "325",
+  "title": "La prédication à Allah",
+  "hadeeths_count": "30",
+  "parent_id": "6"
+ },
+ {
+  "id": "326",
+  "title": "L'appel au convenable et l'interdiction du blâmable",
+  "hadeeths_count": "8",
+  "parent_id": "6"
+ },
+ {
+  "id": "327",
+  "title": "La politique islamique",
+  "hadeeths_count": "42",
+  "parent_id": "6"
+ },
+ {
+  "id": "328",
+  "title": "La culture islamique",
+  "hadeeths_count": "1",
+  "parent_id": "6"
+ },
+ {
+  "id": "329",
+  "title": "Le jugement de la prédication à Allah",
+  "hadeeths_count": "1",
+  "parent_id": "325"
+ },
+ {
+  "id": "331",
+  "title": "La bienséance dans la prédication à Allah",
+  "hadeeths_count": "2",
+  "parent_id": "325"
+ },
+ {
+  "id": "334",
+  "title": "La biographies des précheurs et leurs obligations",
+  "hadeeths_count": "1",
+  "parent_id": "325"
+ },
+ {
+  "id": "338",
+  "title": "Le mérite de l'Islam et ses qualités",
+  "hadeeths_count": "12",
+  "parent_id": "325"
+ },
+ {
+  "id": "339",
+  "title": "La généralité de la religion islamique",
+  "hadeeths_count": "2",
+  "parent_id": "325"
+ },
+ {
+  "id": "340",
+  "title": "Les droits de l'homme en Islam",
+  "hadeeths_count": "4",
+  "parent_id": "325"
+ },
+ {
+  "id": "341",
+  "title": "Les droits des animaux en Islam",
+  "hadeeths_count": "9",
+  "parent_id": "325"
+ },
+ {
+  "id": "344",
+  "title": "Le jugement de l'appel au convenable et de l'interdiction au blâmable",
+  "hadeeths_count": "2",
+  "parent_id": "326"
+ },
+ {
+  "id": "345",
+  "title": "Le mérite de l'appel au convenable et de l'interdiction au blâmable",
+  "hadeeths_count": "1",
+  "parent_id": "326"
+ },
+ {
+  "id": "346",
+  "title": "La bienséance quand on appelle au convenable et quand on interdit le blâmable",
+  "hadeeths_count": "1",
+  "parent_id": "326"
+ },
+ {
+  "id": "347",
+  "title": "Principles of Enjoining Good and Forbidding Evil",
+  "hadeeths_count": "1",
+  "parent_id": "326"
+ },
+ {
+  "id": "348",
+  "title": "Les conditions de l'appel au convenable et de l'interdiction au blâmable",
+  "hadeeths_count": "2",
+  "parent_id": "326"
+ },
+ {
+  "id": "349",
+  "title": "Jugements et questions liés à l'appel au convenable et à l'interdiction au blâmable",
+  "hadeeths_count": "2",
+  "parent_id": "326"
+ },
+ {
+  "id": "350",
+  "title": "Les voies permettant de choisir l'imam pour la direction générale (le grand Imâmat)",
+  "hadeeths_count": "1",
+  "parent_id": "327"
+ },
+ {
+  "id": "351",
+  "title": "Les conditions du grand Imâmat",
+  "hadeeths_count": "3",
+  "parent_id": "327"
+ },
+ {
+  "id": "352",
+  "title": "Les devoirs de l'imam",
+  "hadeeths_count": "15",
+  "parent_id": "327"
+ },
+ {
+  "id": "353",
+  "title": "Le droit de l'imam envers ses sujets",
+  "hadeeths_count": "17",
+  "parent_id": "327"
+ },
+ {
+  "id": "354",
+  "title": "La révolte contre l'autorité de l'imam",
+  "hadeeths_count": "2",
+  "parent_id": "327"
+ },
+ {
+  "id": "355",
+  "title": "Les relations entre états dans l'Islam",
+  "hadeeths_count": "1",
+  "parent_id": "327"
+ },
+ {
+  "id": "356",
+  "title": "Le règlement de la consultation en Islam",
+  "hadeeths_count": "1",
+  "parent_id": "327"
+ },
+ {
+  "id": "365",
+  "title": "La civilisation islamique",
+  "hadeeths_count": "1",
+  "parent_id": "328"
+ },
+ {
+  "id": "367",
+  "title": "La biographie du Prophète",
+  "hadeeths_count": "163",
+  "parent_id": "7"
+ },
+ {
+  "id": "368",
+  "title": "L'histoire",
+  "hadeeths_count": "16",
+  "parent_id": "7"
+ },
+ {
+  "id": "392",
+  "title": "Ses épouses (paix et salut sur lui) et les situations dans la maison du Prophète",
+  "hadeeths_count": "13",
+  "parent_id": "367"
+ },
+ {
+  "id": "393",
+  "title": "Ses enfants (paix et salut sur lui)",
+  "hadeeths_count": "3",
+  "parent_id": "367"
+ },
+ {
+  "id": "398",
+  "title": "Sa vie avant l'avènement de la prophétie (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "367"
+ },
+ {
+  "id": "399",
+  "title": "L'avènement de sa prophétie (paix et salut sur lui)",
+  "hadeeths_count": "1",
+  "parent_id": "367"
+ },
+ {
+  "id": "400",
+  "title": "La période mecquoise",
+  "hadeeths_count": "5",
+  "parent_id": "367"
+ },
+ {
+  "id": "401",
+  "title": "L'émigration",
+  "hadeeths_count": "2",
+  "parent_id": "367"
+ },
+ {
+  "id": "402",
+  "title": "La période médinoise",
+  "hadeeths_count": "1",
+  "parent_id": "367"
+ },
+ {
+  "id": "403",
+  "title": "Ses expéditions militaires (paix et salut sur lui)",
+  "hadeeths_count": "26",
+  "parent_id": "367"
+ },
+ {
+  "id": "404",
+  "title": "Ses correspondances (paix et salut sur lui)",
+  "hadeeths_count": "1",
+  "parent_id": "367"
+ },
+ {
+  "id": "405",
+  "title": "Son décès (paix et salut sur lui)",
+  "hadeeths_count": "17",
+  "parent_id": "367"
+ },
+ {
+  "id": "406",
+  "title": "Les caractéristiques de Muhammad (paix et salut sur lui)",
+  "hadeeths_count": "78",
+  "parent_id": "367"
+ },
+ {
+  "id": "407",
+  "title": "Histoires des nations antérieures",
+  "hadeeths_count": "7",
+  "parent_id": "368"
+ },
+ {
+  "id": "409",
+  "title": "Les guerres et les batailles",
+  "hadeeths_count": "2",
+  "parent_id": "368"
+ },
+ {
+  "id": "413",
+  "title": "Biographies de gens illustres",
+  "hadeeths_count": "3",
+  "parent_id": "368"
+ },
+ {
+  "id": "414",
+  "title": "Les pays et les lieux",
+  "hadeeths_count": "1",
+  "parent_id": "368"
+ },
+ {
+  "id": "415",
+  "title": "Les occasions périodiques",
+  "hadeeths_count": "3",
+  "parent_id": "368"
+ },
+ {
+  "id": "418",
+  "title": "Ahl-us-Sunnah's (Sunni) Stance on Religious Innovators",
+  "hadeeths_count": "1",
+  "parent_id": "100"
+ },
+ {
+  "id": "431",
+  "title": "Les jugements des eaux",
+  "hadeeths_count": "4",
+  "parent_id": "133"
+ },
+ {
+  "id": "432",
+  "title": "Le nettoyage des impuretés",
+  "hadeeths_count": "8",
+  "parent_id": "133"
+ },
+ {
+  "id": "434",
+  "title": "Les coupes",
+  "hadeeths_count": "4",
+  "parent_id": "133"
+ },
+ {
+  "id": "435",
+  "title": "La bienséance quand on fait ses besoins",
+  "hadeeths_count": "6",
+  "parent_id": "133"
+ },
+ {
+  "id": "436",
+  "title": "Les recommandations de la nature saine",
+  "hadeeths_count": "4",
+  "parent_id": "133"
+ },
+ {
+  "id": "437",
+  "title": "Les ablutions",
+  "hadeeths_count": "31",
+  "parent_id": "133"
+ },
+ {
+  "id": "438",
+  "title": "Le grand lavage (Al Ghusl) / Les ablutions majeures",
+  "hadeeths_count": "21",
+  "parent_id": "133"
+ },
+ {
+  "id": "439",
+  "title": "L'ablution sèche (At Tayammum)",
+  "hadeeths_count": "6",
+  "parent_id": "133"
+ },
+ {
+  "id": "440",
+  "title": "Les menstrues , les lochies et les métrorragies",
+  "hadeeths_count": "9",
+  "parent_id": "133"
+ },
+ {
+  "id": "441",
+  "title": "Le mérite des ablutions mineures",
+  "hadeeths_count": "6",
+  "parent_id": "437"
+ },
+ {
+  "id": "442",
+  "title": "Les piliers des ablutions mineures",
+  "hadeeths_count": "2",
+  "parent_id": "437"
+ },
+ {
+  "id": "443",
+  "title": "La bienséance et les recommandations lors des ablutions",
+  "hadeeths_count": "8",
+  "parent_id": "437"
+ },
+ {
+  "id": "444",
+  "title": "La description des ablutions mineures",
+  "hadeeths_count": "9",
+  "parent_id": "437"
+ },
+ {
+  "id": "445",
+  "title": "Les annulatifs des ablutions mineures",
+  "hadeeths_count": "7",
+  "parent_id": "437"
+ },
+ {
+  "id": "448",
+  "title": "Ce qui oblige le grand lavage",
+  "hadeeths_count": "3",
+  "parent_id": "438"
+ },
+ {
+  "id": "450",
+  "title": "La bienséance et les recommandations lors du grand lavage",
+  "hadeeths_count": "1",
+  "parent_id": "438"
+ },
+ {
+  "id": "456",
+  "title": "Le caractère obligatoire de la prière et le jugement de celui qui l'abandonne",
+  "hadeeths_count": "4",
+  "parent_id": "134"
+ },
+ {
+  "id": "457",
+  "title": "Le mérite de la prière",
+  "hadeeths_count": "10",
+  "parent_id": "134"
+ },
+ {
+  "id": "458",
+  "title": "L'appel à la prière (Al Adhân) et le petit appel (Al Iqâmah)",
+  "hadeeths_count": "14",
+  "parent_id": "134"
+ },
+ {
+  "id": "459",
+  "title": "Les moments où il est interdit de prier",
+  "hadeeths_count": "5",
+  "parent_id": "134"
+ },
+ {
+  "id": "460",
+  "title": "Les conditions de la prière",
+  "hadeeths_count": "26",
+  "parent_id": "134"
+ },
+ {
+  "id": "461",
+  "title": "Les piliers de la prière",
+  "hadeeths_count": "1",
+  "parent_id": "134"
+ },
+ {
+  "id": "462",
+  "title": "Obligatory Acts of Prayer",
+  "hadeeths_count": "1",
+  "parent_id": "134"
+ },
+ {
+  "id": "463",
+  "title": "Les recommandations de la prière",
+  "hadeeths_count": "13",
+  "parent_id": "134"
+ },
+ {
+  "id": "464",
+  "title": "La description de la prière",
+  "hadeeths_count": "45",
+  "parent_id": "134"
+ },
+ {
+  "id": "465",
+  "title": "Les rappels de la prière",
+  "hadeeths_count": "17",
+  "parent_id": "134"
+ },
+ {
+  "id": "466",
+  "title": "Les annulatifs de la prière",
+  "hadeeths_count": "2",
+  "parent_id": "134"
+ },
+ {
+  "id": "467",
+  "title": "Les erreurs des fidèles en prière",
+  "hadeeths_count": "7",
+  "parent_id": "134"
+ },
+ {
+  "id": "468",
+  "title": "Les prosternations de distraction , de récitation et de remerciement",
+  "hadeeths_count": "15",
+  "parent_id": "134"
+ },
+ {
+  "id": "469",
+  "title": "Le mérite de la prière en groupe et ses jugements",
+  "hadeeths_count": "8",
+  "parent_id": "134"
+ },
+ {
+  "id": "470",
+  "title": "Les jugements de l'imam et du fidèle derrière lui",
+  "hadeeths_count": "23",
+  "parent_id": "134"
+ },
+ {
+  "id": "471",
+  "title": "La prière des gens qui ont une excuse (Salât Ahl Al A’dhâr)",
+  "hadeeths_count": "9",
+  "parent_id": "134"
+ },
+ {
+  "id": "472",
+  "title": "La prière du vendredi (Salât Al Jum'ah)",
+  "hadeeths_count": "8",
+  "parent_id": "134"
+ },
+ {
+  "id": "473",
+  "title": "La prière surérogatoire (Salât At Tatawou')",
+  "hadeeths_count": "51",
+  "parent_id": "134"
+ },
+ {
+  "id": "476",
+  "title": "La prière quand on a peur (Salât Al Khawf)",
+  "hadeeths_count": "3",
+  "parent_id": "134"
+ },
+ {
+  "id": "481",
+  "title": "Les jugements du sermon du vendredi",
+  "hadeeths_count": "2",
+  "parent_id": "472"
+ },
+ {
+  "id": "482",
+  "title": "Le mérite de la prière surérogatoire",
+  "hadeeths_count": "1",
+  "parent_id": "473"
+ },
+ {
+  "id": "483",
+  "title": "Les prières continuelles recommandées (As Sunnan Ar Rawâtib)",
+  "hadeeths_count": "3",
+  "parent_id": "473"
+ },
+ {
+  "id": "484",
+  "title": "La prière nocturne (Qiyâm Al Layl)",
+  "hadeeths_count": "27",
+  "parent_id": "473"
+ },
+ {
+  "id": "486",
+  "title": "La prière des deux fêtes (Salât Al 'Îdayn)",
+  "hadeeths_count": "2",
+  "parent_id": "473"
+ },
+ {
+  "id": "487",
+  "title": "La prière de l'éclipse lunaire et solaire (Salât Al Kusûf wal Khusûf)",
+  "hadeeths_count": "4",
+  "parent_id": "134"
+ },
+ {
+  "id": "488",
+  "title": "La prière de la demande de pluie (Salât Al Istisqâ')",
+  "hadeeths_count": "1",
+  "parent_id": "134"
+ },
+ {
+  "id": "489",
+  "title": "La prière de la matinée (Salât Ad Dhuhâ)",
+  "hadeeths_count": "4",
+  "parent_id": "473"
+ },
+ {
+  "id": "492",
+  "title": "La mort et ses règles",
+  "hadeeths_count": "10",
+  "parent_id": "135"
+ },
+ {
+  "id": "493",
+  "title": "Le lavage mortuaire",
+  "hadeeths_count": "1",
+  "parent_id": "135"
+ },
+ {
+  "id": "495",
+  "title": "Description de la prière sur le mort",
+  "hadeeths_count": "7",
+  "parent_id": "135"
+ },
+ {
+  "id": "496",
+  "title": "Le transport du mort et son enterrement",
+  "hadeeths_count": "2",
+  "parent_id": "135"
+ },
+ {
+  "id": "497",
+  "title": "Les condoléances",
+  "hadeeths_count": "3",
+  "parent_id": "135"
+ },
+ {
+  "id": "498",
+  "title": "La visite des tombes",
+  "hadeeths_count": "1",
+  "parent_id": "135"
+ },
+ {
+  "id": "500",
+  "title": "L'obligation de l'aumône légale et le statut de celui qui l'abandonne",
+  "hadeeths_count": "3",
+  "parent_id": "136"
+ },
+ {
+  "id": "503",
+  "title": "Jugements et questions sur l'aumône légale",
+  "hadeeths_count": "2",
+  "parent_id": "136"
+ },
+ {
+  "id": "504",
+  "title": "L'aumône légale sur les deux métaux : l'or et l'argent",
+  "hadeeths_count": "1",
+  "parent_id": "136"
+ },
+ {
+  "id": "505",
+  "title": "L'aumône légale sur les bêtes du cheptel ( les calémidés , les bovins et les ovins )",
+  "hadeeths_count": "1",
+  "parent_id": "136"
+ },
+ {
+  "id": "506",
+  "title": "L'aumône légale sur ce qui est produit par la terre",
+  "hadeeths_count": "2",
+  "parent_id": "136"
+ },
+ {
+  "id": "509",
+  "title": "L'aumône de rupture du jeûne (Zakât Al Fitr)",
+  "hadeeths_count": "1",
+  "parent_id": "136"
+ },
+ {
+  "id": "510",
+  "title": "Les catégories à qui sont destinés l'aumône",
+  "hadeeths_count": "2",
+  "parent_id": "136"
+ },
+ {
+  "id": "511",
+  "title": "L'aumône surérogatoire",
+  "hadeeths_count": "21",
+  "parent_id": "136"
+ },
+ {
+  "id": "512",
+  "title": "Obligation of Fasting and Ruling of Its Abandoning",
+  "hadeeths_count": "3",
+  "parent_id": "137"
+ },
+ {
+  "id": "513",
+  "title": "Le mérite du jeûne",
+  "hadeeths_count": "2",
+  "parent_id": "137"
+ },
+ {
+  "id": "514",
+  "title": "Les recommandations du jeûne",
+  "hadeeths_count": "4",
+  "parent_id": "137"
+ },
+ {
+  "id": "517",
+  "title": "Rattraper son jeûne",
+  "hadeeths_count": "2",
+  "parent_id": "137"
+ },
+ {
+  "id": "518",
+  "title": "Le jeûne des gens qui ont une excuse (Siyâm Ahl Al A'dhâr)",
+  "hadeeths_count": "2",
+  "parent_id": "137"
+ },
+ {
+  "id": "520",
+  "title": "Ce que le jeûneur doit obligatoirement accomplir",
+  "hadeeths_count": "1",
+  "parent_id": "137"
+ },
+ {
+  "id": "521",
+  "title": "Ce qui est permis au jeûneur",
+  "hadeeths_count": "2",
+  "parent_id": "137"
+ },
+ {
+  "id": "522",
+  "title": "Ce qui est interdit au jeûneur",
+  "hadeeths_count": "3",
+  "parent_id": "137"
+ },
+ {
+  "id": "523",
+  "title": "Ce qui est déconseillé au jeûneur",
+  "hadeeths_count": "1",
+  "parent_id": "137"
+ },
+ {
+  "id": "524",
+  "title": "Le jeûne surérogatoire",
+  "hadeeths_count": "11",
+  "parent_id": "137"
+ },
+ {
+  "id": "525",
+  "title": "La retraite spirituelle (AlI'tikâf)",
+  "hadeeths_count": "4",
+  "parent_id": "137"
+ },
+ {
+  "id": "526",
+  "title": "Les dix derniers jours du mois de Ramadan",
+  "hadeeths_count": "2",
+  "parent_id": "137"
+ },
+ {
+  "id": "531",
+  "title": "Obligation of Hajj and ‘Umrah and Ruling of Its Abandoner",
+  "hadeeths_count": "2",
+  "parent_id": "138"
+ },
+ {
+  "id": "532",
+  "title": "Le mérite du pèlerinage et de la 'Umrah",
+  "hadeeths_count": "5",
+  "parent_id": "138"
+ },
+ {
+  "id": "533",
+  "title": "Les dix jours du mois de Dhû Al Hijjah",
+  "hadeeths_count": "1",
+  "parent_id": "138"
+ },
+ {
+  "id": "534",
+  "title": "Les jugements relatifs à la mosquée sacrée (Masjid Al Harâm) , à la mosquée du Prophète (Al Masjid An Nabawy) et à la mosquée du Quds (Bayt Al Maqdis)",
+  "hadeeths_count": "5",
+  "parent_id": "138"
+ },
+ {
+  "id": "536",
+  "title": "Les jugements relatifs à l'état de sacralisation (Al Ihrâm)",
+  "hadeeths_count": "1",
+  "parent_id": "138"
+ },
+ {
+  "id": "537",
+  "title": "Les interdits quand on est en état de sacralisation (Mahdhûrât Al Ihrâm) :",
+  "hadeeths_count": "6",
+  "parent_id": "138"
+ },
+ {
+  "id": "538",
+  "title": "L'expiation (Al Fidyah) et le sacrifice d'une bête équivalente pour avoir chassé",
+  "hadeeths_count": "2",
+  "parent_id": "138"
+ },
+ {
+  "id": "539",
+  "title": "Les différents types de rites du pèlerinage",
+  "hadeeths_count": "2",
+  "parent_id": "138"
+ },
+ {
+  "id": "544",
+  "title": "La description du pèlerinage",
+  "hadeeths_count": "9",
+  "parent_id": "138"
+ },
+ {
+  "id": "545",
+  "title": "Les piliers du pèlerinage",
+  "hadeeths_count": "1",
+  "parent_id": "138"
+ },
+ {
+  "id": "546",
+  "title": "Les obligations du pèlerinage",
+  "hadeeths_count": "1",
+  "parent_id": "138"
+ },
+ {
+  "id": "550",
+  "title": "Le sacrifice (Al Hadyi) et les expiations (Al Kafârâte)",
+  "hadeeths_count": "6",
+  "parent_id": "138"
+ },
+ {
+  "id": "551",
+  "title": "Le sacrifice rituel du jour de l'Aîd (Al Udhiyah)",
+  "hadeeths_count": "3",
+  "parent_id": "138"
+ },
+ {
+  "id": "554",
+  "title": "Jugements et questions relatifs au pèlerinage et à la 'Umrah",
+  "hadeeths_count": "15",
+  "parent_id": "138"
+ },
+ {
+  "id": "556",
+  "title": "Le mérite du Jihâd",
+  "hadeeths_count": "30",
+  "parent_id": "139"
+ },
+ {
+  "id": "557",
+  "title": "Les types de Jihâd",
+  "hadeeths_count": "1",
+  "parent_id": "139"
+ },
+ {
+  "id": "558",
+  "title": "Jugements et questions relatifs au Jihâd",
+  "hadeeths_count": "30",
+  "parent_id": "139"
+ },
+ {
+  "id": "559",
+  "title": "La bienséance dans le Jihâd",
+  "hadeeths_count": "4",
+  "parent_id": "139"
+ },
+ {
+  "id": "560",
+  "title": "Les jugements relatifs aux personnes à qui la protectection a été accordée (Ahl Ad Dhimmah)",
+  "hadeeths_count": "1",
+  "parent_id": "139"
+ },
+ {
+  "id": "561",
+  "title": "Les jugements de la trêve (Al Hudnah) et du droit de laisser-passer (Al Amâne)",
+  "hadeeths_count": "3",
+  "parent_id": "139"
+ },
+ {
+  "id": "564",
+  "title": "Les ventes interdites",
+  "hadeeths_count": "10",
+  "parent_id": "140"
+ },
+ {
+  "id": "566",
+  "title": "La foi",
+  "hadeeths_count": "2",
+  "parent_id": "169"
+ },
+ {
+  "id": "567",
+  "title": "Les voeux pieux (An Nudhûr)",
+  "hadeeths_count": "3",
+  "parent_id": "169"
+ },
+ {
+  "id": "571",
+  "title": "La bienséance quand on se marie",
+  "hadeeths_count": "6",
+  "parent_id": "191"
+ },
+ {
+  "id": "572",
+  "title": "Jugements et conditions du mariage",
+  "hadeeths_count": "4",
+  "parent_id": "191"
+ },
+ {
+  "id": "573",
+  "title": "Les interdits du mariage",
+  "hadeeths_count": "4",
+  "parent_id": "191"
+ },
+ {
+  "id": "574",
+  "title": "Les conditions dans le mariage",
+  "hadeeths_count": "1",
+  "parent_id": "191"
+ },
+ {
+  "id": "576",
+  "title": "Le mariage des mécréants",
+  "hadeeths_count": "3",
+  "parent_id": "191"
+ },
+ {
+  "id": "577",
+  "title": "Les mariages interdits",
+  "hadeeths_count": "3",
+  "parent_id": "191"
+ },
+ {
+  "id": "579",
+  "title": "La dot (As Sadâq)",
+  "hadeeths_count": "7",
+  "parent_id": "191"
+ },
+ {
+  "id": "580",
+  "title": "Le repas de noces",
+  "hadeeths_count": "5",
+  "parent_id": "191"
+ },
+ {
+  "id": "581",
+  "title": "Les rapports conjugaux entre les époux",
+  "hadeeths_count": "13",
+  "parent_id": "191"
+ },
+ {
+  "id": "585",
+  "title": "La répudiation conforme à la tradition prophétique (At Talâq As Sunni) et la répudiation innovée (At Talâq Al Bid'i)",
+  "hadeeths_count": "3",
+  "parent_id": "192"
+ },
+ {
+  "id": "586",
+  "title": "La répudiation avec possibilité de reprise (At Talâq Ar Raj'i) ou sans possibilité de reprise (At Talâq Al Bâ' ine)",
+  "hadeeths_count": "3",
+  "parent_id": "192"
+ },
+ {
+  "id": "587",
+  "title": "Jugements et questions sur la répudiation",
+  "hadeeths_count": "5",
+  "parent_id": "192"
+ },
+ {
+  "id": "588",
+  "title": "Les règles de la période de retraite (Ahkâm Al 'Iddah)",
+  "hadeeths_count": "1",
+  "parent_id": "198"
+ },
+ {
+  "id": "590",
+  "title": "La période de retraite de la femme repudiée",
+  "hadeeths_count": "2",
+  "parent_id": "198"
+ },
+ {
+  "id": "591",
+  "title": "La période de retraite de l'épouse du disparu",
+  "hadeeths_count": "1",
+  "parent_id": "198"
+ },
+ {
+  "id": "593",
+  "title": "La période de viduité (Al Istibrâ')",
+  "hadeeths_count": "1",
+  "parent_id": "198"
+ },
+ {
+  "id": "594",
+  "title": "Le jugement de l'allaitement",
+  "hadeeths_count": "1",
+  "parent_id": "199"
+ },
+ {
+  "id": "596",
+  "title": "Les conditions de l'allaitement",
+  "hadeeths_count": "2",
+  "parent_id": "199"
+ },
+ {
+  "id": "597",
+  "title": "Les conséquences de l'allaitement",
+  "hadeeths_count": "1",
+  "parent_id": "199"
+ },
+ {
+  "id": "604",
+  "title": "La mixité (Al Ikhtilât)",
+  "hadeeths_count": "1",
+  "parent_id": "205"
+ },
+ {
+  "id": "605",
+  "title": "La polygamie",
+  "hadeeths_count": "1",
+  "parent_id": "205"
+ },
+ {
+  "id": "607",
+  "title": "Les relations entre hommes et femmes",
+  "hadeeths_count": "6",
+  "parent_id": "205"
+ },
+ {
+  "id": "608",
+  "title": "L'appellation du nouveau-né et lui donner un surnom",
+  "hadeeths_count": "2",
+  "parent_id": "206"
+ },
+ {
+  "id": "609",
+  "title": "Le sacrifice lié à une naissance (Al 'Âqîqah)",
+  "hadeeths_count": "3",
+  "parent_id": "206"
+ },
+ {
+  "id": "611",
+  "title": "L'éducation des enfants",
+  "hadeeths_count": "1",
+  "parent_id": "206"
+ },
+ {
+  "id": "612",
+  "title": "Jugements relatifs au traitement par incantation (Ahkâm Ar Ruqyah)",
+  "hadeeths_count": "1",
+  "parent_id": "211"
+ },
+ {
+  "id": "629",
+  "title": "Merit and Significance of Knowledge",
+  "hadeeths_count": "2",
+  "parent_id": "270"
+ },
+ {
+  "id": "631",
+  "title": "Merits of the Rightly Guided Caliphs",
+  "hadeeths_count": "1",
+  "parent_id": "276"
+ },
+ {
+  "id": "636",
+  "title": "Les expressions interdites et les dégâts de la langue",
+  "hadeeths_count": "8",
+  "parent_id": "287"
+ },
+ {
+  "id": "639",
+  "title": "Ses caractéristiques physiques",
+  "hadeeths_count": "1",
+  "parent_id": "406"
+ },
+ {
+  "id": "640",
+  "title": "Son habillement (paix et salut sur lui)",
+  "hadeeths_count": "5",
+  "parent_id": "406"
+ },
+ {
+  "id": "641",
+  "title": "Ses meubles , ses biens et ses armes (paix et salut sur lui)",
+  "hadeeths_count": "1",
+  "parent_id": "406"
+ },
+ {
+  "id": "642",
+  "title": "Sa nourriture et sa boisson (paix et salut sur lui)",
+  "hadeeths_count": "8",
+  "parent_id": "406"
+ },
+ {
+  "id": "645",
+  "title": "Ses voyages (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "406"
+ },
+ {
+  "id": "646",
+  "title": "Son caractère",
+  "hadeeths_count": "47",
+  "parent_id": "406"
+ },
+ {
+  "id": "647",
+  "title": "La guidée prophétique",
+  "hadeeths_count": "18",
+  "parent_id": "406"
+ },
+ {
+  "id": "648",
+  "title": "Sa noblesse (paix et salut sur lui)",
+  "hadeeths_count": "5",
+  "parent_id": "646"
+ },
+ {
+  "id": "650",
+  "title": "Son humilité (paix et salut sur lui)",
+  "hadeeths_count": "7",
+  "parent_id": "646"
+ },
+ {
+  "id": "652",
+  "title": "Sa douceur (paix et salut sur lui)",
+  "hadeeths_count": "5",
+  "parent_id": "646"
+ },
+ {
+  "id": "653",
+  "title": "Son pardon (paix et salut sur lui)",
+  "hadeeths_count": "1",
+  "parent_id": "646"
+ },
+ {
+  "id": "654",
+  "title": "Sa clémence (paix et salut sur lui)",
+  "hadeeths_count": "15",
+  "parent_id": "646"
+ },
+ {
+  "id": "655",
+  "title": "Ses paroles (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "646"
+ },
+ {
+  "id": "657",
+  "title": "Ses pleurs ( paix et salut sur lui )",
+  "hadeeths_count": "1",
+  "parent_id": "646"
+ },
+ {
+  "id": "659",
+  "title": "Sa compassion (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "646"
+ },
+ {
+  "id": "660",
+  "title": "Son ascétisme (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "646"
+ },
+ {
+  "id": "661",
+  "title": "Son équité (paix et salut sur lui)",
+  "hadeeths_count": "2",
+  "parent_id": "646"
+ },
+ {
+  "id": "662",
+  "title": "Sa mansuétude (paix et salut sur lui)",
+  "hadeeths_count": "3",
+  "parent_id": "646"
+ },
+ {
+  "id": "666",
+  "title": "Sa guidée (paix et salut sur lui) lors de son sermon",
+  "hadeeths_count": "2",
+  "parent_id": "647"
+ },
+ {
+  "id": "667",
+  "title": "Sa guidée (paix et salut sur lui) lors de la purification",
+  "hadeeths_count": "1",
+  "parent_id": "647"
+ },
+ {
+  "id": "668",
+  "title": "Sa guidée (paix et salut sur lui) lors de la prière",
+  "hadeeths_count": "11",
+  "parent_id": "647"
+ },
+ {
+  "id": "669",
+  "title": "Sa guidée (paix et salut sur lui) lors du jeûne",
+  "hadeeths_count": "2",
+  "parent_id": "647"
+ },
+ {
+  "id": "671",
+  "title": "Sa guidée (paix et salut sur lui) lors des funérailles",
+  "hadeeths_count": "1",
+  "parent_id": "647"
+ },
+ {
+  "id": "678",
+  "title": "Sa guidée (paix et salut sur lui) lors du mariage et des rapports conjugaux",
+  "hadeeths_count": "2",
+  "parent_id": "647"
+ },
+ {
+  "id": "679",
+  "title": "La bataille d'Al Yamâmah",
+  "hadeeths_count": "1",
+  "parent_id": "409"
+ },
+ {
+  "id": "721",
+  "title": "Jugements et bienséance relatifs à l'Aïd",
+  "hadeeths_count": "1",
+  "parent_id": "415"
+ },
+ {
+  "id": "725",
+  "title": "Décrets liés aux mosquées",
+  "hadeeths_count": "23",
+  "parent_id": "134"
+ },
+ {
+  "id": "727",
+  "title": "L'essuyage sur les chaussettes (Al Khufayn) ou ce qui y ressemble",
+  "hadeeths_count": "7",
+  "parent_id": "133"
+ },
+ {
+  "id": "735",
+  "title": "Les particularités de la Prophétie",
+  "hadeeths_count": "18",
+  "parent_id": "367"
+ },
+ {
+  "id": "738",
+  "title": "Exégèse des versets",
+  "hadeeths_count": "8",
+  "parent_id": "10"
+ }
+]

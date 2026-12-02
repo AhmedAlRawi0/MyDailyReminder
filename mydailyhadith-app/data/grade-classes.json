@@ -1,0 +1,320 @@
+{
+ "note": "Maps each distinct grade_ar value in the source to a filter class: authentic, good or detailed. Used only for filtering; the grade text is always displayed as the source gives it. Drafted by Claude on 2026-12-01 for the owner's review. 'hadiths' and the examples are for review only.",
+ "classes": [
+  {
+   "grade_ar": "صحيح",
+   "class": "authentic",
+   "hadiths": 2099,
+   "example_id": 1751,
+   "example_grade_en": "[Authentic]"
+  },
+  {
+   "grade_ar": "حسن",
+   "class": "good",
+   "hadiths": 146,
+   "example_id": 3032,
+   "example_grade_en": "[Good hadith]"
+  },
+  {
+   "grade_ar": "حسن لغيره",
+   "class": "good",
+   "hadiths": 9,
+   "example_id": 3045,
+   "example_grade_en": "[Hasan/Sound by virtue of corroborating evidence]"
+  },
+  {
+   "grade_ar": "صحيحان",
+   "class": "authentic",
+   "hadiths": 9,
+   "example_id": 3058,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح لغيره",
+   "class": "authentic",
+   "hadiths": 6,
+   "example_id": 2932,
+   "example_grade_en": "[Sahih/Authentic by virtue of corroborating evidence]"
+  },
+  {
+   "grade_ar": "صحيح بشواهده",
+   "class": "authentic",
+   "hadiths": 6,
+   "example_id": 4711,
+   "example_grade_en": "[Sahih/Authentic by virtue of other supportive narrations]"
+  },
+  {
+   "grade_ar": "إسناده حسن",
+   "class": "good",
+   "hadiths": 6,
+   "example_id": 5494,
+   "example_grade_en": "[Good chain of narrators]"
+  },
+  {
+   "grade_ar": "قال النووي: حديث حسن",
+   "class": "good",
+   "hadiths": 4,
+   "example_id": 4216,
+   "example_grade_en": "[An-Nawawi said: It is a Hasan (sound) Hadīth]"
+  },
+  {
+   "grade_ar": "صحيح بمجموع طرقه",
+   "class": "authentic",
+   "hadiths": 3,
+   "example_id": 3352,
+   "example_grade_en": "[Sahīh (authentic) based on its overall chains of transmission]"
+  },
+  {
+   "grade_ar": "إسناده صحيح",
+   "class": "authentic",
+   "hadiths": 3,
+   "example_id": 5473,
+   "example_grade_en": "[Its chain of narrators is Sahih/Authentic]"
+  },
+  {
+   "grade_ar": "صحيح بطرقه وشواهده",
+   "class": "authentic",
+   "hadiths": 2,
+   "example_id": 3346,
+   "example_grade_en": "[Sahih/Authentic by virtue of its parallel channels of transmission and supportive narrations]"
+  },
+  {
+   "grade_ar": "حسن بشواهده",
+   "class": "good",
+   "hadiths": 2,
+   "example_id": 3791,
+   "example_grade_en": "[Hasan (sound) by virtue of other supportive narrations]"
+  },
+  {
+   "grade_ar": "الحديثان صحيحان",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 3019,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح موقوفًا على أبي بكر الصديق -رضي الله عنه",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 3041,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيحة",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 3066,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح على شرط البخاري",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 3270,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح وهو موقوف هلى أنس بن مالك",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 3300,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح.\nملحوظة: لم نجد له حكما للألباني، ولكن قال ابن حجر: (سنده قوي). وقال سليمان آل الشيخ: (وسنده جيد).\nالعجاب في بيان الأسباب (ص 51)، تيسير العزيز الحميد (ص587)",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 3334,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "نقل الألباني تصحيحه عن ابن تيمية ولم يتعقبه",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 3412,
+   "example_grade_en": "[Al-Albaani reported from Ibn Taymiyyah that it is Sahih/Authentic, but he left no comment on it]"
+  },
+  {
+   "grade_ar": "حسن غريب",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 3492,
+   "example_grade_en": "[Hasan Ghareeb/Sound-Rare]"
+  },
+  {
+   "grade_ar": "حديث أبي قتادة: صحيح.\nحديث ابن أبي أوفى: صحيح",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 4299,
+   "example_grade_en": "[Sahih/Authentic with its two versions]"
+  },
+  {
+   "grade_ar": "حديث ابن عباس: صحيح.\nحديث النزال: صحيح.\nحديث عبد الله بن عمرو: حسن",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 4300,
+   "example_grade_en": "Good hadith"
+  },
+  {
+   "grade_ar": "قال الترمذي: حديث حسن",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 4302,
+   "example_grade_en": "[At-Tirmidhi said: It is a Hasan (sound) Hadīth]"
+  },
+  {
+   "grade_ar": "صحيحان، والحديث الأول موقوف على أبي هريرة، والثاني مرفوع",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 4932,
+   "example_grade_en": "[Sahih/Authentic with its two versions]"
+  },
+  {
+   "grade_ar": "صحيح.\nرواية جابر: صحيحة",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 5399,
+   "example_grade_en": "[Sahih/Authentic with its two versions]"
+  },
+  {
+   "grade_ar": "حسن صحيح",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 5476,
+   "example_grade_en": "[Hasan Sahih /Sound-Authentic]"
+  },
+  {
+   "grade_ar": "الآثار صحيحة.\nتنبيه:\nأثر عمر صححه الألباني -رحمه الله-.\nوأما أثر حفصة؛ فصححه الإمام محمد بن عبد الوهاب -رحمه الله-.\nوأما أثر جُنْدُب؛ فصححه الإمام محمد بن عبد الوهاب -رحمه الله-، والألباني",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 5946,
+   "example_grade_en": "[Sahih/Authentic with all its versions]"
+  },
+  {
+   "grade_ar": "صحيح موقوفًا على ابن عباس -رضي الله عنهما",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 6330,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "قال النووي: بإسناد حسن",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 6372,
+   "example_grade_en": "[Good chain of narrators]"
+  },
+  {
+   "grade_ar": "صحيح بروايتيه",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 6386,
+   "example_grade_en": "[Sahih/Authentic with its two versions]"
+  },
+  {
+   "grade_ar": "صحيح، وزيادة أبي داود صحيحة",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 8363,
+   "example_grade_en": "Authentic hadith"
+  },
+  {
+   "grade_ar": "حديث أبي ذر حسن.\nحديث قتادة صحيح.\nحديث ابن عباس حسن",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 10108,
+   "example_grade_en": "Good hadith"
+  },
+  {
+   "grade_ar": "سنده صحيح",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 10110,
+   "example_grade_en": "[Its chain of narrators is Sahih/Authentic]"
+  },
+  {
+   "grade_ar": "صحيح دون قوله: (ولم يستدر)",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 10618,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح موقوفاً على علي -رضي الله عنه",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 10633,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "حديث أبي ذر ضعيف، وحديث معيقيب صحيح",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 10877,
+   "example_grade_en": "Authentic hadith"
+  },
+  {
+   "grade_ar": "صحيح بكل رواياته",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 10911,
+   "example_grade_en": "[Sahih/Authentic with all its versions]"
+  },
+  {
+   "grade_ar": "صحيح، دون الجملة الأخيرة (فإن الزانية...)",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 58069,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "صحيح الإسناد",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 58073,
+   "example_grade_en": "[Its chain of narrators is Sahih/Authentic]"
+  },
+  {
+   "grade_ar": "صحيح دون ذكر السنين",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 58084,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "قال الهيثمي في مجمع الزوائد: رجاله رجال الصحيح",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 58153,
+   "example_grade_en": "[No judgment by Shaykh Al-Albaani is available]"
+  },
+  {
+   "grade_ar": "صححه الحافظ ابن حجر",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 58170,
+   "example_grade_en": "[No judgment by Shaykh Al-Albaani is available]"
+  },
+  {
+   "grade_ar": "صحيح, لكن قوله: ((تقول امرأته ..... )) مدرجٌ من قول أبي هريرة",
+   "class": "detailed",
+   "hadiths": 1,
+   "example_id": 58185,
+   "example_grade_en": "[Authentic hadith]"
+  },
+  {
+   "grade_ar": "حسن بمجموع طرقه",
+   "class": "good",
+   "hadiths": 1,
+   "example_id": 65613,
+   "example_grade_en": "[Hasan (good) based on its overall chains of transmission]"
+  },
+  {
+   "grade_ar": "قال النووي: حديث صحيح",
+   "class": "authentic",
+   "hadiths": 1,
+   "example_id": 66535,
+   "example_grade_en": "[An-Nawawi said: This is an authentic Hadīth]"
+  }
+ ]
+}
