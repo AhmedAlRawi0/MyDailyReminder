@@ -26,6 +26,7 @@ RELATIVE_TO = {
     "hadith": "title3", "hadith-compact": "callout", "explanation": "body",
     "display": "largeTitle", "title": "title3", "headline": "headline", "body": "body",
     "label": "subheadline", "caption": "footnote",
+    "widget-title-ar": "body", "widget-title": "subheadline", "widget-title-sm": "footnote",
 }
 
 

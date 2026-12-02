@@ -183,6 +183,17 @@ def daily_pick(order, available, day):
     return kept[day % len(kept)] if kept else None
 
 
+def widget_pick(order, available, fitting, day):
+    today = daily_pick(order, available, day)
+    if today is not None and today in set(fitting):
+        return today
+    return fitting[day % len(fitting)] if fitting else None
+
+
+def reminder_body(title):
+    return title if has_content(title) and len(title) <= 110 else None
+
+
 def main():
     for given, want in HAND:
         got = normalize(given)
@@ -234,6 +245,16 @@ def main():
         "cases": [{"day": d, "all": daily_pick(order, set(order), d), "available": daily_pick(order, fr_ids, d)}
                   for d in [0, 1, 39, 40, -1, 1000, -9863]],
     }
+    fitting = [i for i in order if i % 3 == 0]  # an arbitrary subset, kept in daily order
+    vectors["widgetPick"] = {
+        "order": order, "available": sorted(i for i in order if i in fr_ids), "fitting": fitting,
+        "cases": [{"day": d, "all": widget_pick(order, set(order), fitting, d),
+                   "available": widget_pick(order, fr_ids, fitting, d)} for d in [0, 1, 2, 3, 39, -1, 1000]],
+    }
+    titles = [h["en"]["title"] for h in data]
+    near = sorted(titles, key=lambda t: abs(len(t) - 110))[:6]
+    vectors["reminderBody"] = [{"in": t, "out": reminder_body(t)} for t in near + ["", " ", titles[0]]]
+    assert any(v["out"] is None for v in vectors["reminderBody"]) and any(v["out"] for v in vectors["reminderBody"])
     rng = SplitMix64(20270101)
     vectors["splitmix64"] = [{"seed": 20270101, "first": [str(rng.next()) for _ in range(5)]}]
     os.makedirs(os.path.join(APP, "tests", "vectors"), exist_ok=True)

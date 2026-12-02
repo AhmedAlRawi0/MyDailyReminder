@@ -84,13 +84,36 @@ def main():
     if not set(order_db) <= ids or len(set(order_db)) != len(order_db):
         problems.append("daily order has unknown or repeated hadiths")
 
+    # The widgets' file carries titles, grades and takhrij outside the database: same check.
+    pool_path = os.path.join(APP, "data", "build", "widget-pool.json")
+    widget_fields = 0
+    if not os.path.exists(pool_path):
+        problems.append("data/build/widget-pool.json is missing")
+    else:
+        pool = json.load(open(pool_path, encoding="utf-8"))
+        for hid, langs in pool["records"].items():
+            for lang, rec in langs.items():
+                src = expected.get((int(hid), lang))
+                if src is None:
+                    problems.append(f"widget record {hid} [{lang}] has no source")
+                    continue
+                for c in ("title", "grade", "takhrij", "link"):
+                    widget_fields += 1
+                    if rec.get(c) != src[c]:
+                        problems.append(f"widget record {hid} [{lang}] {c} differs from the source")
+        for lang, lp in pool["languages"].items():
+            for kind, entries in lp["pools"].items():
+                if not {e["id"] for e in entries} <= set(lp["order"]) <= set(order_file):
+                    problems.append(f"widget pool {lang}/{kind} has hadiths outside the daily order")
+
     checked = len(expected.keys() & actual.keys())
     if problems:
         print("VERIFY FAILED")
         for p in problems:
             print("  " + p)
         sys.exit(1)
-    print(f"verified: {checked} records ({len(ids)} hadiths), {checked * len(COLUMNS)} fields identical to the source")
+    print(f"verified: {checked} records ({len(ids)} hadiths), {checked * len(COLUMNS)} fields identical to the source; "
+          f"widget pools: {widget_fields} fields identical")
 
 
 if __name__ == "__main__":

@@ -37,6 +37,7 @@ The owner's Mac runs other projects and agents at the same time.
 | Core tests | `cd HadithCore && swift test` |
 | Generate tokens | `python3 scripts/design/generate.py` |
 | Redraw the app icon | `swift scripts/design/make_icon.swift` |
+| Widget gallery, worst cases at iPhone SE sizes (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHWidgetGallery YES -MDHGalleryLanguage en` (or `ar`, `fr`) |
 | Screenshot the reader (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHOpenHadith <id>` |
 | Generate project | `xcodegen generate` |
 | App tests | `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=MyDailyHadith_iPhone' -derivedDataPath .build/DerivedData` |

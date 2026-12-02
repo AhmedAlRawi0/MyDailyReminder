@@ -121,11 +121,16 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 
 ### 5.6 Widgets
 
-- **iOS:** small, medium and large home screen widgets; rectangular and inline Lock Screen widgets.
+- **iOS:** small, medium and large home screen widgets; a rectangular Lock Screen widget. (An inline Lock Screen widget was dropped in milestone 3: only 4 of the 751 daily hadiths fit its single line, and the system would cut the rest.)
 - **Android:** a resizable home screen widget (Glance).
-- Content as in DESIGN.md (Widgets): the dara, the Arabic title, the translated title, and the grade (small) or the source line (medium, large).
-- **Widget pool:** the data build writes, per language and size, the hadiths from the daily pool whose titles fit that size whole, with limits measured for each language and size and stored in `HadithCore`. Today's widget shows today's hadith if it is in that size's pool, otherwise the most recent day's hadith that is.
-- Refresh at local midnight. Tapping opens the reader on that hadith.
+- **Content** (DESIGN.md, Widget), set at fixed sizes:
+  - Small: the dara and the title in the interface language. A glance; the grade does not fit beside it.
+  - Medium: the title in the interface language, then the dara, the grade, and " · takhrij" when the whole line fits.
+  - Large: the Arabic title, the translated title, then the dara, grade and takhrij on up to two lines.
+  - Lock Screen: the title only.
+- **Widget pools:** `tools/build-db` measures every daily-pool title with the bundled fonts (CoreText), at the content widths of the smallest supported iPhone (iPhone SE) and the line limits in `HadithCore`'s `WidgetLayout`, and writes `data/build/widget-pool.json`. A hadith enters a size's pool only when its titles and grade fit whole. First build (English): small 123, medium 426, large 523, Lock Screen 178 of 751; Arabic and French in `MANIFEST`. `AppTests` re-measures every pooled title with the phone's own text layout at full width.
+- **Which hadith:** today's hadith when it is in that size's pool; otherwise the pooled hadith at the day's position in that pool (`WidgetPick`), so every size still changes daily. The text is never shrunk below `caption` or cut.
+- Refresh at local midnight (a week of entries per timeline). Tapping opens the reader on that hadith.
 
 ### 5.7 Daily reminder
 
@@ -135,6 +140,7 @@ The copy in `MyDailyReminder-Backend/data/Hadeeths.xlsx` is older (v1.16.0, Janu
 
 ### 5.8 Onboarding, Settings and About
 
+- **Until milestone 6**, the reminder is set from a bell on the Today screen; it moves into Settings then.
 - **Onboarding:** one screen: choose the language, see today's hadith, optionally turn on the daily reminder, a pointer to adding the widget. Skippable.
 - **Settings:** language; show Arabic with the translation; hadith text size; appearance (system, Day, Night); daily reminder on/off and time; how to add the widget.
 - **About:** what the app is, the source (HadeethEnc.com, each export's header block and version), the fonts and their licences, the privacy statement, app version and data version.

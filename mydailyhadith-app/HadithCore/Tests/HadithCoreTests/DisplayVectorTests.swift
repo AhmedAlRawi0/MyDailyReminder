@@ -73,3 +73,52 @@ struct DisplayVectors: Decodable {
     #expect(r.translation(for: .fr)?.language == .en)
     #expect(r.translation(for: .fr)?.isFallback == true)
 }
+
+struct WidgetVectors: Decodable {
+    struct Pick: Decodable {
+        struct Case: Decodable { let day: Int; let all: Int?; let available: Int? }
+        let order: [Int]; let available: [Int]; let fitting: [Int]; let cases: [Case]
+    }
+    struct Reminder: Decodable { let `in`: String; let out: String? }
+    let widgetPick: Pick
+    let reminderBody: [Reminder]
+
+    static let shared: WidgetVectors = {
+        let url = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("tests/vectors/core.json")
+        return try! JSONDecoder().decode(WidgetVectors.self, from: Data(contentsOf: url))
+    }()
+}
+
+@Test func widgetPickMatchesVectors() {
+    let v = WidgetVectors.shared.widgetPick
+    let all = WidgetPick(daily: DailyPick(order: v.order, available: { _ in true }), fitting: v.fitting)
+    let some = WidgetPick(daily: DailyPick(order: v.order, available: Set(v.available).contains), fitting: v.fitting)
+    for c in v.cases {
+        #expect(all.hadithID(dayNumber: c.day) == c.all, "day \(c.day)")
+        #expect(some.hadithID(dayNumber: c.day) == c.available, "day \(c.day), French")
+    }
+    #expect(WidgetPick(daily: DailyPick(order: [], available: { _ in true }), fitting: []).hadithID(dayNumber: 0) == nil)
+}
+
+@Test func reminderBodyMatchesVectors() {
+    for v in WidgetVectors.shared.reminderBody { #expect(ReminderText.body(forTitle: v.in) == v.out, "\(v.in)") }
+}
+
+@Test func reminderSettingsDecodeFromOlderFiles() throws {
+    let old = Data(#"{"showArabic":false,"textScale":1.2}"#.utf8)
+    let s = try JSONDecoder().decode(Settings.self, from: old)
+    #expect(s == Settings(textScale: 1.2, showArabic: false, reminderEnabled: false, reminderMinutes: 420))
+    #expect(Settings(textScale: 1, showArabic: true, reminderEnabled: true, reminderMinutes: 5000).reminderMinutes == 1439)
+}
+
+@Test func everyLayoutShowsATitle() {
+    for kind in WidgetKind.allCases {
+        for lang in ContentLanguage.allCases {
+            let l = WidgetLayout.layout(kind, interface: lang)
+            #expect(l.arabic != nil || l.translation != nil)
+            #expect(lang == .ar ? l.arabic != nil : l.translation != nil)
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import Foundation
 import HadithCore
 import Observation
+import WidgetKit
 
 /// App state: the database, the day, the daily order in the interface language, and settings.
 @MainActor
@@ -10,8 +11,8 @@ final class AppModel {
     private(set) var dayNumber: Int
     private(set) var settings: Settings
     private(set) var dailyPick = DailyPick(order: [], available: { _ in true })
-    /// The interface language. English until milestone 6, which follows the app language.
-    let interfaceLanguage: ContentLanguage = .en
+    /// The interface language (milestone 6 follows the app's language).
+    let interfaceLanguage: ContentLanguage = InterfaceLanguage.current
 
     @ObservationIgnored private var database: HadithDatabase?
     @ObservationIgnored private let settingsStore: SettingsStore
@@ -19,8 +20,7 @@ final class AppModel {
     @ObservationIgnored private var topicCache: [Int: [Topic]] = [:]
 
     init() {
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        settingsStore = SettingsStore(directory: support)
+        settingsStore = AppGroup.settingsStore
         settings = settingsStore.load()
         dayNumber = Self.dayNumber(for: .now)
         do {
@@ -67,9 +67,19 @@ final class AppModel {
     func updateSettings(_ change: (inout Settings) -> Void) {
         var s = settings
         change(&s)
-        s = Settings(textScale: s.textScale, showArabic: s.showArabic)  // re-clamp
+        s = s.normalized()
         guard s != settings else { return }
+        let reminderChanged = s.reminderEnabled != settings.reminderEnabled || s.reminderMinutes != settings.reminderMinutes
         settings = s
         try? settingsStore.save(s)
+        WidgetCenter.shared.reloadAllTimelines()
+        if reminderChanged { Task { await ReminderScheduler.reschedule(self) } }
+    }
+
+    /// Route to the reader for a hadith opened from the widget or a notification.
+    func route(toHadith id: Int) -> ReaderRoute {
+        let ids = dailyPick.order
+        if let i = ids.firstIndex(of: id) { return ReaderRoute(ids: ids, index: i) }
+        return ReaderRoute(ids: [id], index: 0)
     }
 }

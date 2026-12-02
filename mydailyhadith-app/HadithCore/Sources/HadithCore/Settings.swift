@@ -6,21 +6,34 @@ public struct Settings: Codable, Equatable, Sendable {
     public var textScale: Double
     /// Show the Arabic beside the translation in English and French.
     public var showArabic: Bool
+    /// The daily reminder (SPEC 5.7): off until the user turns it on.
+    public var reminderEnabled: Bool
+    /// Minutes after local midnight; 07:00 by default.
+    public var reminderMinutes: Int
 
     public static let textScaleRange: ClosedRange<Double> = 0.8...2.0
     public static let textScaleStep = 0.1
-    public static let `default` = Settings(textScale: 1.0, showArabic: true)
+    public static let `default` = Settings(textScale: 1.0, showArabic: true, reminderEnabled: false, reminderMinutes: 7 * 60)
 
-    public init(textScale: Double, showArabic: Bool) {
+    public init(textScale: Double, showArabic: Bool, reminderEnabled: Bool = false, reminderMinutes: Int = 7 * 60) {
         self.textScale = Self.clampedScale(textScale)
         self.showArabic = showArabic
+        self.reminderEnabled = reminderEnabled
+        self.reminderMinutes = min(max(reminderMinutes, 0), 24 * 60 - 1)
     }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = Settings.default
         self.init(textScale: (try? c.decode(Double.self, forKey: .textScale)) ?? d.textScale,
-                  showArabic: (try? c.decode(Bool.self, forKey: .showArabic)) ?? d.showArabic)
+                  showArabic: (try? c.decode(Bool.self, forKey: .showArabic)) ?? d.showArabic,
+                  reminderEnabled: (try? c.decode(Bool.self, forKey: .reminderEnabled)) ?? d.reminderEnabled,
+                  reminderMinutes: (try? c.decode(Int.self, forKey: .reminderMinutes)) ?? d.reminderMinutes)
+    }
+
+    /// The same settings with every value clamped to its range.
+    public func normalized() -> Settings {
+        Settings(textScale: textScale, showArabic: showArabic, reminderEnabled: reminderEnabled, reminderMinutes: reminderMinutes)
     }
 
     /// Rounds to the step and clamps to the range, so stepping never drifts.

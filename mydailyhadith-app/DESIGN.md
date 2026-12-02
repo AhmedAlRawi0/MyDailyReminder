@@ -85,6 +85,9 @@ Rules:
 | `hadith` | Literata | 19 / 30 | 400 | English and French hadith text. |
 | `hadith-compact` | Literata | 16 / 24 | 500 | Titles in widgets and search results. |
 | `explanation` | Literata | 17 / 28 | 400 | Explanation and benefits. |
+| `widget-title-ar` | Amiri | 17 / 28 | 400 | Arabic titles in the small widget. Fixed size. |
+| `widget-title` | Literata | 15 / 21 | 500 | English and French titles in the medium widget. Fixed size. |
+| `widget-title-sm` | Literata | 13 / 17 | 500 | English and French titles in the small widget. Fixed size. |
 | `display` | Readex Pro | 32 / 38 | 600 | One screen title per screen. |
 | `title` | Readex Pro | 20 / 26 | 600 | Section and sheet titles, topic names. |
 | `headline` | Readex Pro | 17 / 24 | 500 | Button labels, settings row titles. |
@@ -93,7 +96,7 @@ Rules:
 | `caption` | Readex Pro | 13 / 18 | 400 | The takhrij, dates, result counts. The smallest text. |
 
 - Amiri's tall leading keeps the tashkeel clear; never tighten it. No letter spacing on Arabic. `display` has -0.01em tracking in Latin only.
-- Every style scales with Dynamic Type and the Android font scale. The reader's text-size control (80% to 200%) scales the hadith faces on top of that.
+- Every style scales with Dynamic Type and the Android font scale, except the widget styles: widgets are fixed so each size can choose hadiths that fit it whole. The reader's text-size control (80% to 200%) scales the hadith faces on top of that.
 - Hadith text runs at most about 34em wide.
 
 ## 6. Layout, spacing and shape
@@ -122,7 +125,7 @@ Each has a preview and guidelines in the design system artifact. App code builds
 | `Button` | Actions | Primary `lapis` (at most one per screen), secondary `surface` with `edge`, quiet `lapis` text, danger `danger` text. Pressed darkens, focus 2px `lapis` ring offset 2, disabled 45% opacity. Stack at accessibility sizes. |
 | `LanguageSwitch` | العربية, English, Français | Each option written in its own language. Selected: `surface` with `lapis` text and `edge` outline on the `surface-sunk` track. |
 | `TabBar` | Today, Search, Saved, Settings | Platform tab bar styled with tokens. Selected `lapis`, others `ink-muted`. |
-| `Widget` | Home screen and Lock Screen | `paper`, `hairline`, `radius-lg`; `dara-sm` with a `gold` rule; Arabic title, translated title, grade (small) or source line (medium, large). Lock Screen: the title only. Only hadiths that fit whole (`SPEC.md` 5.6). |
+| `Widget` | Home screen and Lock Screen | `paper` ground. Small: `dara-sm` with a `gold` rule, then the title (`widget-title-sm`, or `widget-title-ar` in Arabic). Medium: the title (`widget-title`, or `hadith-ar-compact`), then a footer of `dara-sm`, the grade and, when the line fits whole, " · " and the takhrij, in `caption`. Large: the Arabic title (`hadith-ar-compact`), the translated title (`hadith-compact`), and a two-line footer. Lock Screen: the title only, in the system font. Fixed sizes; only hadiths measured to fit whole (`SPEC.md` 5.6). |
 
 ## 8. Iconography
 

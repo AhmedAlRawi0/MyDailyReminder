@@ -1052,6 +1052,166 @@
    }
   ]
  },
+ "widgetPick": {
+  "order": [
+   4709,
+   5384,
+   5488,
+   6163,
+   5905,
+   3728,
+   3602,
+   5351,
+   8895,
+   3367,
+   58120,
+   5840,
+   3345,
+   3718,
+   65054,
+   65821,
+   66537,
+   3383,
+   6177,
+   5807,
+   3502,
+   3492,
+   6047,
+   8344,
+   3552,
+   6005,
+   3466,
+   5458,
+   4706,
+   3350,
+   3474,
+   65114,
+   66515,
+   65124,
+   58261,
+   5219,
+   5374,
+   3703,
+   8896,
+   8898
+  ],
+  "available": [
+   3350,
+   3466,
+   3474,
+   3492,
+   3502,
+   3728,
+   4706,
+   4709,
+   5219,
+   5351,
+   5374,
+   5384,
+   5458,
+   5807,
+   5905,
+   6005,
+   6047,
+   6163,
+   6177,
+   8895,
+   8896,
+   8898,
+   58120,
+   58261,
+   65054,
+   65124,
+   66515,
+   66537
+  ],
+  "fitting": [
+   8895,
+   3345,
+   66537,
+   6177,
+   3492,
+   3552,
+   3474,
+   65124,
+   8898
+  ],
+  "cases": [
+   {
+    "day": 0,
+    "all": 8895,
+    "available": 8895
+   },
+   {
+    "day": 1,
+    "all": 3345,
+    "available": 3345
+   },
+   {
+    "day": 2,
+    "all": 66537,
+    "available": 66537
+   },
+   {
+    "day": 3,
+    "all": 6177,
+    "available": 6177
+   },
+   {
+    "day": 39,
+    "all": 8898,
+    "available": 6177
+   },
+   {
+    "day": -1,
+    "all": 8898,
+    "available": 8898
+   },
+   {
+    "day": 1000,
+    "all": 3345,
+    "available": 3474
+   }
+  ]
+ },
+ "reminderBody": [
+  {
+   "in": "and performed ablution like that of the Prophet (may Allah's peace and blessings be upon him) in front of them",
+   "out": "and performed ablution like that of the Prophet (may Allah's peace and blessings be upon him) in front of them"
+  },
+  {
+   "in": "When the funeral is placed and men carry it on their shoulders, if it was righteous, it says: Take me forward,",
+   "out": "When the funeral is placed and men carry it on their shoulders, if it was righteous, it says: Take me forward,"
+  },
+  {
+   "in": "I see that your visions have agreed on the last seven, so, whoever seeks it, let him seek it in the last seven",
+   "out": "I see that your visions have agreed on the last seven, so, whoever seeks it, let him seek it in the last seven"
+  },
+  {
+   "in": "Do not say \"upon you be peace\"; \"Upon you be peace\" is how you greet the dead. Say instead \"peace be upon you\"",
+   "out": "Do not say \"upon you be peace\"; \"Upon you be peace\" is how you greet the dead. Say instead \"peace be upon you\""
+  },
+  {
+   "in": "The Messenger of Allah dispatched a secret troop of ten men under the leadership of ‘Āsim ibn Thābit al-Ansāri",
+   "out": "The Messenger of Allah dispatched a secret troop of ten men under the leadership of ‘Āsim ibn Thābit al-Ansāri"
+  },
+  {
+   "in": "The Messenger of Allah (may Allah's peace and blessings be upon him) was the best of people in terms of morals",
+   "out": "The Messenger of Allah (may Allah's peace and blessings be upon him) was the best of people in terms of morals"
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": " ",
+   "out": null
+  },
+  {
+   "in": "Wash her three times, or five times, or more if you find that necessary. Wash her with water and Sidr (ground lote leaves), add camphor—or a pinch of camphor—to water in the last time, and let me know when you finish",
+   "out": null
+  }
+ ],
  "splitmix64": [
   {
    "seed": 20270101,

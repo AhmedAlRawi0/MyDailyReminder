@@ -35,14 +35,12 @@ targets:
       - path: data/build/hadith.sqlite
         buildPhase: resources
         optional: true
+      - path: data/build/widget-pool.json
+        buildPhase: resources
+        optional: true
     dependencies:
       - package: HadithCore
-    preBuildScripts:
-      - name: Build and verify hadith data
-        basedOnDependencyAnalysis: false
-        script: |
-          # A clean environment: Xcode's iOS SDK variables must not reach the macOS data tools.
-          env -i HOME="$HOME" PATH="/usr/bin:/bin:/usr/sbin:/sbin" /bin/sh "$PROJECT_DIR/scripts/data/build.sh"
+      - target: WidgetExtension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.buildnest.mydailyhadith
@@ -50,7 +48,6 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: lapis
-        ENABLE_USER_SCRIPT_SANDBOXING: NO
     info:
       path: App/Info.plist
       properties:
@@ -71,6 +68,64 @@ targets:
           UIColorName: paper
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        CFBundleURLTypes:
+          - CFBundleURLName: com.buildnest.mydailyhadith
+            CFBundleURLSchemes: [mydailyhadith]
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.buildnest.mydailyhadith
+
+  WidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+      - path: App/Fonts/Amiri-Regular.ttf
+        buildPhase: resources
+      - path: App/Fonts/Literata-12pt-Medium.ttf
+        buildPhase: resources
+      - path: App/Fonts/ReadexPro-Regular.ttf
+        buildPhase: resources
+      - path: data/build/widget-pool.json
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: HadithCore
+    # The widget builds before the app, so the data is built and verified here, before either copies it.
+    preBuildScripts:
+      - name: Build and verify hadith data
+        basedOnDependencyAnalysis: false
+        script: |
+          # A clean environment: Xcode's iOS SDK variables must not reach the macOS data tools.
+          env -i HOME="$HOME" PATH="/usr/bin:/bin:/usr/sbin:/sbin" /bin/sh "$PROJECT_DIR/scripts/data/build.sh"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.buildnest.mydailyhadith.widget
+        PRODUCT_NAME: MyDailyHadithWidget
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: MyDailyHadith
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr, ar]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        UIAppFonts:
+          - Amiri-Regular.ttf
+          - Literata-12pt-Medium.ttf
+          - ReadexPro-Regular.ttf
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.buildnest.mydailyhadith
 
   AppTests:
     type: bundle.unit-test

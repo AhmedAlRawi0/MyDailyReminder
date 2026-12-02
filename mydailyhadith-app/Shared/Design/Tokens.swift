@@ -38,12 +38,18 @@ extension MDHTextStyle {
     static let hadithArCompact = MDHTextStyle(fontName: "Amiri-Regular", size: 19, lineHeight: 34, trackingEm: 0, relativeTo: .title3)
     /// Arabic explanation and benefits in the reader.
     static let explanationAr = MDHTextStyle(fontName: "Amiri-Regular", size: 19, lineHeight: 36, trackingEm: 0, relativeTo: .title3)
+    /// Arabic titles in the small widget. Fixed size: widgets choose hadiths that fit whole instead of scaling.
+    static let widgetTitleAr = MDHTextStyle(fontName: "Amiri-Regular", size: 17, lineHeight: 28, trackingEm: 0, relativeTo: .body)
     /// English and French hadith text in the reader and on the Today card.
     static let hadith = MDHTextStyle(fontName: "Literata-12pt", size: 19, lineHeight: 30, trackingEm: 0, relativeTo: .title3)
     /// Titles in widgets and search results.
     static let hadithCompact = MDHTextStyle(fontName: "Literata-12ptMedium", size: 16, lineHeight: 24, trackingEm: 0, relativeTo: .callout)
     /// Explanation and benefits in the reader.
     static let explanation = MDHTextStyle(fontName: "Literata-12pt", size: 17, lineHeight: 28, trackingEm: 0, relativeTo: .body)
+    /// English and French titles in the medium widget. Fixed size.
+    static let widgetTitle = MDHTextStyle(fontName: "Literata-12ptMedium", size: 15, lineHeight: 21, trackingEm: 0, relativeTo: .subheadline)
+    /// English and French titles in the small widget. Fixed size; the smallest hadith text in the system.
+    static let widgetTitleSm = MDHTextStyle(fontName: "Literata-12ptMedium", size: 13, lineHeight: 17, trackingEm: 0, relativeTo: .footnote)
     /// One screen title per screen: Today, Search, Saved, Settings.
     static let display = MDHTextStyle(fontName: "ReadexPro-SemiBold", size: 32, lineHeight: 38, trackingEm: -0.01, relativeTo: .largeTitle)
     /// Section and sheet titles, topic names at the top of a topic page.
