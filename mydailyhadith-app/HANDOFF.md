@@ -7,7 +7,7 @@ For the next agent (Codex) taking over from Claude on 1 December 2026. Read this
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding. 58 tests pass (33 in `HadithCore`, 25 app tests).
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
 - **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. In milestone 7, use حديث اليوم as the Android app label in Arabic; the Play title in `fastlane/android/metadata/ar/title.txt` is set to it but not yet uploaded (Play may also refuse it).
-- **TestFlight**: version 1.0.0, build 1, uploaded 1 December 2026 from what is now the `hadith-app` branch. The owner adds testers in App Store Connect › TestFlight.
+- **TestFlight**: version 1.0.0, build 1 (milestones 1–6) and **build 2** (adds the Arabic name حديث اليوم), both uploaded 1 December 2026 from the `hadith-app` branch. The owner adds testers in App Store Connect › TestFlight. **The next upload must be build 3.**
 - **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Not set yet: privacy policy, support and marketing URLs (pages don't exist), screenshots, age rating, price, content rights, review notes, copyright.
 - **Not started**: milestone 7 (Android), milestone 8 (release prep).
 - **Owner has tested on an iPhone 13 mini** up to milestone 5 and liked it; milestone 6 not yet confirmed on the phone.
@@ -32,7 +32,7 @@ cd HadithCore && swift test
 
 The widget target's pre-build step rebuilds the hadith database when inputs change and runs `scripts/data/verify.py` on every build (a clean environment via `env -i`, so Xcode's iOS SDK variables don't reach the macOS tools).
 
-**TestFlight upload** (what produced build 1). Bump `CURRENT_PROJECT_VERSION` in `project.yml` first; build 1 is taken.
+**TestFlight upload** (what produced build 1). Bump `CURRENT_PROJECT_VERSION` in `project.yml` first; builds 1 and 2 are taken.
 
 ```sh
 xcodegen generate
