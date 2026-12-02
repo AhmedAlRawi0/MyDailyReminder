@@ -143,7 +143,7 @@ A new hadith cross-fades in over 0.25 seconds. Sheets use the platform transitio
 
 ## 10. App icon
 
-The dara on `lapis`: a `gold` ring and dot, centred, on a solid `lapis` (Day value) square. No lettering. Android adaptive icon: the same mark in the safe zone; monochrome variant: the mark alone.
+The word حديث (hadith) in Ruqʿah calligraphy, set in Aref Ruqaa Bold, `gold` (Night value) on a solid `lapis` (Day value) square, sized by its ink to 64% of the width and centred optically. Chosen by the owner on 1 December 2026 from five calligraphic styles. Drawn by `scripts/design/make_icon.swift`; the font (SIL Open Font License) lives beside it and is not bundled in the app. Android adaptive icon: the same word inside the safe zone; monochrome variant: the word alone. Inside the app, the dara stays the mark for each hadith.
 
 ## 11. Accessibility
 
