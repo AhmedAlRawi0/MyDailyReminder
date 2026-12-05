@@ -41,6 +41,7 @@
     <string name="edit">"Modifier"</string>
     <string name="english_data_updated">"Données anglaises %1$s, mises à jour le %2$s"</string>
     <string name="english_translation">"Traduction anglaise"</string>
+    <string name="exit_full_screen">"Quitter le plein écran"</string>
     <string name="explanation">"Explication"</string>
     <string name="filters">"Filtres"</string>
     <string name="folder_empty">"Ajoutez des hadiths à ce dossier avec « Dossiers » sous chaque hadith."</string>
@@ -50,6 +51,7 @@
     <string name="fonts">"Polices"</string>
     <string name="french_data_updated">"Données françaises %1$s, mises à jour le %2$s"</string>
     <string name="french_fallback">"La source ne propose pas encore de traduction française de ce hadith."</string>
+    <string name="full_screen">"Plein écran"</string>
     <string name="good">"Bon"</string>
     <string name="grade">"Degré d’authenticité"</string>
     <string name="hadeethenc_no">"HadeethEnc n° %1$s"</string>
@@ -162,6 +164,4 @@
     <string name="widget_description">"Le hadith du jour, par MyDailyHadith."</string>
     <string name="widget_instructions">"Appuyez longuement sur un espace vide de l’écran d’accueil. Ouvrez Widgets, recherchez MyDailyHadith et faites glisser son widget sur l’écran d’accueil."</string>
     <string name="your_note">"Votre note"</string>
-    <string name="zoom_in">"Agrandir"</string>
-    <string name="zoom_out">"Réduire"</string>
 </resources>

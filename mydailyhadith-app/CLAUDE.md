@@ -39,7 +39,7 @@ The owner's Mac runs other projects and agents at the same time.
 | App Store listing text | `swift scripts/store/asc_metadata.swift` (plan), then `--apply` |
 | Generate tokens | `python3 scripts/design/generate.py` |
 | Pull new interface strings into the catalog (after a simulator build) | `scripts/i18n/sync.sh`, then translate the keys it lists |
-| Open the Qur’an tab for simulator screenshots | `... launch ... -MDHTab quran -MDHOnboarding NO` |
+| Open the Qur’an tab for simulator screenshots | `... launch ... -MDHTab quran -MDHOnboarding NO`; add `-MDHQuranFullScreen YES` to start full screen |
 | Run in another language (simulator) | `... launch ... -AppleLanguages "(ar)" -AppleLocale ar_SA` (or `(fr)`, `fr_FR`); `-MDHOnboarding NO` skips the welcome |
 | Redraw the app icon | `swift scripts/design/make_icon.swift` |
 | Widget gallery, worst cases at iPhone SE sizes (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHWidgetGallery YES -MDHGalleryLanguage en` (or `ar`, `fr`) |

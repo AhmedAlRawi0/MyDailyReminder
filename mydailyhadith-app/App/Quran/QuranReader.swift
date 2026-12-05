@@ -3,34 +3,47 @@ import SwiftUI
 import UIKit
 
 struct QuranReader: View {
+    let fullScreen: Bool
+    let toggleFullScreen: () -> Void
     @AppStorage("quran.ayah") private var position = 0
-    @AppStorage("quran.mushaf") private var printed = false
+    @AppStorage("quran.mushaf") private var printed = true
     @AppStorage("quran.textScale") private var scale = 1.0
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
-    @State private var controls = true
-    @State private var zoomed = false
+    @State private var controls: Bool
     @State private var sheet: QuranSheet?
+
+    init(fullScreen: Bool, toggleFullScreen: @escaping () -> Void) {
+        self.fullScreen = fullScreen
+        self.toggleFullScreen = toggleFullScreen
+        _controls = State(initialValue: !fullScreen)
+    }
 
     var body: some View {
         GeometryReader { geometry in
             if let edition = QuranAssets.edition {
                 let wide = geometry.size.width >= 2 * ReadingMeasure.minimumPassage + MDHSpacing.space3
                 let paging = QuranPaging(pageCount: edition.pages.count,
-                                         spreads: wide && !textSize.isAccessibilitySize && !voiceOver && !zoomed)
+                                         spreads: wide && !textSize.isAccessibilitySize && !voiceOver)
                 let page = edition.page(at: position)
+                let group = paging.group(for: page)
                 VStack(spacing: 0) {
                     if controls || voiceOver { header(page: page, total: edition.pages.count) }
 
                     QuranPager(edition: edition, paging: paging, printed: printed && !voiceOver,
-                               zoomed: zoomed && printed && !voiceOver, scale: scale, position: $position)
+                               scale: scale, position: $position) {
+                        if !voiceOver { controls.toggle() }
+                    }
                         .id(paging.spreads)
-                        .simultaneousGesture(TapGesture().onEnded {
-                            if !voiceOver { controls.toggle() }
-                        })
                         .accessibilityAction(named: Text("Show reading controls")) { controls = true }
-
-                    if controls || voiceOver { pageControls(edition: edition, paging: paging, page: page) }
+                        .accessibilityActions {
+                            if group > 0 {
+                                Button("Previous") { position = edition.pages[paging.pages(in: group - 1).lowerBound] }
+                            }
+                            if group + 1 < paging.count {
+                                Button("Next") { position = edition.pages[paging.pages(in: group + 1).lowerBound] }
+                            }
+                        }
                 }
                 .sheet(item: $sheet) {
                     switch $0 {
@@ -40,7 +53,6 @@ struct QuranReader: View {
                         options
                     }
                 }
-                .onChange(of: printed) { zoomed = false }
                 .onAppear {
                     if !edition.ayahs.indices.contains(position) { position = 0 }
                 }
@@ -48,8 +60,15 @@ struct QuranReader: View {
                 ContentUnavailableView("The Qur’an could not be loaded", systemImage: "book.closed")
             }
         }
-        .background(MDHColor.paper)
-        .toolbar(controls || voiceOver ? .visible : .hidden, for: .tabBar)
+        .background { MDHColor.paper.ignoresSafeArea() }
+        .overlay(alignment: .topTrailing) {
+            if fullScreen && !controls && !voiceOver {
+                fullScreenButton(showsTitle: false)
+                    .background(MDHColor.paper, in: RoundedRectangle(cornerRadius: MDHRadius.radiusSm))
+                    .padding(MDHSpacing.space3)
+            }
+        }
+        .toolbar(!fullScreen && (controls || voiceOver) ? .visible : .hidden, for: .tabBar)
         .onDisappear { controls = true }
     }
 
@@ -60,7 +79,7 @@ struct QuranReader: View {
         }
         .padding(.horizontal, MDHSpacing.space4)
         .padding(.vertical, MDHSpacing.space1)
-        .background(MDHColor.surface)
+        .background(MDHColor.paper)
     }
 
     private func pageTitle(_ page: Int, _ total: Int) -> some View {
@@ -75,42 +94,29 @@ struct QuranReader: View {
         HStack(spacing: MDHSpacing.space1) {
             action("Contents", icon: "list.bullet") { sheet = .contents }
             action("Reading options", icon: "textformat.size") { sheet = .options }
+            fullScreenButton(showsTitle: true)
         }
     }
 
-    private func action(_ title: LocalizedStringKey, icon: String, perform: @escaping () -> Void) -> some View {
+    private func fullScreenButton(showsTitle: Bool) -> some View {
+        action(fullScreen ? "Exit full screen" : "Full screen",
+               icon: fullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
+               showsTitle: showsTitle, perform: toggleFullScreen)
+    }
+
+    private func action(_ title: LocalizedStringKey, icon: String, showsTitle: Bool = false,
+                        perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
-            Label(title, systemImage: icon)
-                .labelStyle(.iconOnly)
-                .frame(minWidth: MDHSize.targetMin, minHeight: MDHSize.targetMin)
-                .contentShape(Rectangle())
+            HStack(spacing: MDHSpacing.space1) {
+                Image(systemName: icon)
+                if showsTitle { Text(title).mdhText(.label) }
+            }
+            .frame(minWidth: MDHSize.targetMin, minHeight: MDHSize.targetMin)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .foregroundStyle(MDHColor.lapis)
-    }
-
-    private func pageControls(edition: QuranEdition, paging: QuranPaging, page: Int) -> some View {
-        let group = paging.group(for: page)
-        return HStack {
-            action("Previous", icon: "chevron.backward") {
-                position = edition.pages[paging.pages(in: group - 1).lowerBound]
-            }
-            .disabled(group == 0)
-            Spacer()
-            if printed && !voiceOver {
-                action(zoomed ? "Zoom out" : "Zoom in", icon: zoomed ? "minus.magnifyingglass" : "plus.magnifyingglass") {
-                    zoomed.toggle()
-                }
-            }
-            Spacer()
-            action("Next", icon: "chevron.forward") {
-                position = edition.pages[paging.pages(in: group + 1).lowerBound]
-            }
-            .disabled(group == paging.count - 1)
-        }
-        .environment(\.layoutDirection, .rightToLeft)
-        .padding(.horizontal, MDHSpacing.space4)
-        .background(MDHColor.surface)
+        .accessibilityLabel(Text(title))
     }
 
     private var options: some View {
@@ -148,64 +154,77 @@ private struct QuranPager: View {
     let edition: QuranEdition
     let paging: QuranPaging
     let printed: Bool
-    let zoomed: Bool
     let scale: Double
     @Binding var position: Int
+    let tap: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection: Int?
+    @State private var zoomedPage: Int?
 
     var body: some View {
-        let animates = !reduceMotion
-        GeometryReader { window in
-            if zoomed {
-                let page = edition.page(at: position)
-                ScrollView([.horizontal, .vertical]) {
-                    PrintedQuranPage(page: page)
-                        .frame(width: window.size.width * 1.65, height: window.size.height * 1.65)
+        Group {
+            if printed && !reduceMotion {
+                let current = paging.group(for: edition.page(at: position))
+                let first = paging.pages(in: current).lowerBound
+                QuranBookCurl(selected: first, count: edition.pages.count, facing: paging.spreads,
+                              zoomed: zoomedPage != nil, didTurn: { turn(to: paging.group(for: $0)) }) { page in
+                    printedLeaf(page, isCurrent: paging.group(for: page) == current)
+                        .padding(.horizontal, MDHSpacing.space3)
+                        .frame(maxWidth: paging.spreads ? ReadingMeasure.spread / 2 : ReadingMeasure.single)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(MDHColor.paper)
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(TapGesture().onEnded(tap))
                 }
-                .id(page)
             } else {
-                ScrollView(.horizontal) {
-                    LazyHStack(spacing: 0) {
-                        ForEach(0..<paging.count, id: \.self) { group in
-                            spread(group)
-                                .frame(width: window.size.width, height: window.size.height)
-                                .scrollTransition(.interactive, axis: .horizontal) { content, phase in
-                                    content.rotation3DEffect(.degrees(animates ? 10 * phase.value : 0),
-                                                             axis: (x: 0, y: 1, z: 0),
-                                                             anchor: phase.value < 0 ? .leading : .trailing)
-                                        .opacity(animates ? 1 - abs(phase.value) * 0.12 : 1)
-                                }
-                        }
-                    }
-                    .scrollTargetLayout()
-                }
-                .scrollIndicators(.hidden)
-                .scrollTargetBehavior(.paging)
-                .scrollPosition(id: $selection)
-                .onAppear { selection = paging.group(for: edition.page(at: position)) }
-                .onChange(of: selection) {
-                    guard let selection, (0..<paging.count).contains(selection),
-                          paging.group(for: edition.page(at: position)) != selection else { return }
-                    position = edition.pages[paging.pages(in: selection).lowerBound]
-                }
-                .onChange(of: position) {
-                    let group = paging.group(for: edition.page(at: position))
-                    if group != selection { selection = group }
-                }
+                scrollingPages
             }
         }
+        .onChange(of: printed) { zoomedPage = nil }
         .environment(\.layoutDirection, .rightToLeft)
     }
 
-    private func spread(_ group: Int) -> some View {
+    private var scrollingPages: some View {
+        GeometryReader { window in
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 0) {
+                    ForEach(0..<paging.count, id: \.self) { group in
+                        spread(group, isCurrent: group == selection)
+                            .frame(width: window.size.width, height: window.size.height)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollIndicators(.hidden)
+            .scrollDisabled(zoomedPage != nil)
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $selection)
+            .onAppear { selection = paging.group(for: edition.page(at: position)) }
+            .onChange(of: selection) {
+                guard let selection, (0..<paging.count).contains(selection),
+                      paging.group(for: edition.page(at: position)) != selection else { return }
+                turn(to: selection)
+            }
+            .onChange(of: position) {
+                let group = paging.group(for: edition.page(at: position))
+                if group != selection { selection = group }
+            }
+        }
+    }
+
+    private func turn(to group: Int) {
+        zoomedPage = nil
+        position = edition.pages[paging.pages(in: group).lowerBound]
+    }
+
+    private func spread(_ group: Int, isCurrent: Bool) -> some View {
         HStack(spacing: MDHSpacing.space2) {
             ForEach(paging.pages(in: group), id: \.self) { page in
                 if printed {
-                    PrintedQuranPage(page: page)
+                    printedLeaf(page, isCurrent: isCurrent)
                 } else {
                     QuranTextPage(edition: edition, page: page, scale: scale, position: $position,
-                                  isCurrent: group == selection)
+                                  isCurrent: isCurrent)
                 }
             }
         }
@@ -213,6 +232,15 @@ private struct QuranPager: View {
         .frame(maxWidth: paging.spreads ? ReadingMeasure.spread : ReadingMeasure.single)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(MDHColor.paper)
+        .contentShape(Rectangle())
+        .simultaneousGesture(TapGesture().onEnded(tap))
+    }
+
+    private func printedLeaf(_ page: Int, isCurrent: Bool) -> some View {
+        PrintedQuranPage(page: page, isCurrent: isCurrent) { isZoomed in
+            if isZoomed { zoomedPage = page }
+            else if zoomedPage == page { zoomedPage = nil }
+        }
     }
 }
 
@@ -269,27 +297,115 @@ private struct QuranTextPage: View {
 
 private struct PrintedQuranPage: View {
     let page: Int
-    @State private var image: UIImage?
-    @State private var loading = true
+    let isCurrent: Bool
+    let onZoomChanged: (Bool) -> Void
+
+    private static let images: NSCache<NSNumber, UIImage> = {
+        let cache = NSCache<NSNumber, UIImage>()
+        cache.countLimit = 6
+        return cache
+    }()
+
+    private var image: UIImage? {
+        let key = NSNumber(value: page)
+        if let cached = Self.images.object(forKey: key) { return cached }
+        guard let data = QuranAssets.pageImage(page), let image = UIImage(data: data) else { return nil }
+        Self.images.setObject(image, forKey: key)
+        return image
+    }
 
     var body: some View {
         Group {
             if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .accessibilityLabel(Text("Page \(page + 1)"))
-            } else if loading {
-                ProgressView()
+                QuranPrintedImage(image: image, page: page, isCurrent: isCurrent, onZoomChanged: onZoomChanged)
             } else {
                 ContentUnavailableView("The printed page could not be loaded", systemImage: "book.closed")
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task(id: page) {
-            image = QuranAssets.pageImage(page).flatMap { UIImage(data: $0) }
-            loading = false
+    }
+}
+
+private struct QuranPrintedImage: View {
+    let image: UIImage
+    let page: Int
+    let isCurrent: Bool
+    let onZoomChanged: (Bool) -> Void
+    @State private var scale: CGFloat = 1
+    @State private var offset: CGSize = .zero
+    @GestureState private var pinch: MagnifyGesture.Value?
+    @GestureState private var drag: CGSize = .zero
+
+    var body: some View {
+        GeometryReader { geometry in
+            let viewport = geometry.size
+            let fit = min(viewport.width / image.size.width, viewport.height / image.size.height)
+            let fitted = CGSize(width: image.size.width * fit, height: image.size.height * fit)
+            let zoom = zoomLevel(for: pinch)
+            let pan = panned(to: zoom, anchor: pinch?.startAnchor, in: viewport)
+            let visible = bounded(CGSize(width: pan.width + drag.width, height: pan.height + drag.height),
+                                  zoom: zoom, fitted: fitted, viewport: viewport)
+            Image(uiImage: image)
+                .resizable()
+                .frame(width: fitted.width, height: fitted.height)
+                .scaleEffect(zoom)
+                .offset(visible)
+                .frame(width: viewport.width, height: viewport.height)
+                .contentShape(Rectangle())
+                .clipped()
+                .accessibilityLabel(Text("Page \(page + 1)"))
+                .accessibilityValue(Text(Double(zoom), format: .percent.precision(.fractionLength(0))))
+                .simultaneousGesture(MagnifyGesture()
+                    .updating($pinch) { value, state, _ in state = value }
+                    .onEnded { value in
+                        let zoom = zoomLevel(for: value)
+                        let next = zoom < 1.2 ? 1 : zoom
+                        offset = bounded(panned(to: next, anchor: value.startAnchor, in: viewport),
+                                         zoom: next, fitted: fitted, viewport: viewport)
+                        scale = next
+                        onZoomChanged(isCurrent && next > 1)
+                    })
+                .simultaneousGesture(DragGesture(minimumDistance: MDHSpacing.space2)
+                    .updating($drag) { value, state, _ in
+                        if scale > 1 && pinch == nil { state = value.translation }
+                    }
+                    .onEnded { value in
+                        if scale > 1 && pinch == nil {
+                            offset = bounded(CGSize(width: offset.width + value.translation.width,
+                                                    height: offset.height + value.translation.height),
+                                             zoom: scale, fitted: fitted, viewport: viewport)
+                        }
+                    }, including: scale > 1 ? .all : .none)
+                .highPriorityGesture(TapGesture(count: 2).onEnded { resetZoom() },
+                                     including: scale > 1 ? .all : .none)
         }
+        .onChange(of: isCurrent) {
+            if !isCurrent { resetZoom() }
+        }
+        .onDisappear { onZoomChanged(false) }
+    }
+
+    private func resetZoom() {
+        scale = 1
+        offset = .zero
+        onZoomChanged(false)
+    }
+
+    private func zoomLevel(for gesture: MagnifyGesture.Value?) -> CGFloat {
+        min(4, max(1, scale * (gesture?.magnification ?? 1)))
+    }
+
+    private func panned(to zoom: CGFloat, anchor: UnitPoint?, in viewport: CGSize) -> CGSize {
+        guard let anchor else { return offset }
+        let ratio = zoom / scale
+        return CGSize(width: offset.width * ratio + (anchor.x - 0.5) * viewport.width * (1 - ratio),
+                      height: offset.height * ratio + (anchor.y - 0.5) * viewport.height * (1 - ratio))
+    }
+
+    private func bounded(_ value: CGSize, zoom: CGFloat, fitted: CGSize, viewport: CGSize) -> CGSize {
+        let x = max(0, (fitted.width * zoom - viewport.width) / 2)
+        let y = max(0, (fitted.height * zoom - viewport.height) / 2)
+        return CGSize(width: min(x, max(-x, value.width)), height: min(y, max(-y, value.height)))
     }
 }
 

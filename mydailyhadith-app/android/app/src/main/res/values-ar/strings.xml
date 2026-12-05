@@ -41,6 +41,7 @@
     <string name="edit">"تعديل"</string>
     <string name="english_data_updated">"البيانات الإنجليزية %1$s، حُدّثت في %2$s"</string>
     <string name="english_translation">"الترجمة الإنجليزية"</string>
+    <string name="exit_full_screen">"الخروج من ملء الشاشة"</string>
     <string name="explanation">"الشرح"</string>
     <string name="filters">"التصفية"</string>
     <string name="folder_empty">"أضف أحاديث إلى هذا المجلد بزر «المجلدات» أسفل أي حديث."</string>
@@ -50,6 +51,7 @@
     <string name="fonts">"الخطوط"</string>
     <string name="french_data_updated">"البيانات الفرنسية %1$s، حُدّثت في %2$s"</string>
     <string name="french_fallback">"لا تتوفر في المصدر بعدُ ترجمة فرنسية لهذا الحديث."</string>
+    <string name="full_screen">"ملء الشاشة"</string>
     <string name="good">"حسن"</string>
     <string name="grade">"الدرجة"</string>
     <string name="hadeethenc_no">"HadeethEnc رقم %1$s"</string>
@@ -182,6 +184,4 @@
     <string name="widget_description">"حديث جديد كل يوم."</string>
     <string name="widget_instructions">"اضغط مطولًا على مساحة فارغة من الشاشة الرئيسية. افتح الأدوات، وابحث عن حديث اليوم، واسحب أداته إلى الشاشة الرئيسية."</string>
     <string name="your_note">"ملاحظتك"</string>
-    <string name="zoom_in">"تكبير"</string>
-    <string name="zoom_out">"تصغير"</string>
 </resources>

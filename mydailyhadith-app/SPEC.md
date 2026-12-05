@@ -171,10 +171,11 @@ The English and French rows contain Arabic and translated fields. For the 2,328 
 
 ### 5.12 Qur’an reader
 
-- The Qur’an tab opens the bundled Hafs edition on iOS and Android. Reading uses the Tanzil Uthmani text and the same 604 Madani page boundaries as the printed reader. The printed view uses the official Uthman Taha Madani pages from the King Fahd Complex.
+- The Qur’an tab opens the official Uthman Taha Madani pages from the King Fahd Complex by default. Reading options also offers Tanzil Uthmani text with the same 604 page boundaries.
 - Contents jumps to any surah, juz or Madani page. The app stores the last ayah offset and reading preferences locally. Both views use this location when switching layouts.
-- Swipe one page at a time on a phone. Wide windows show the printed pairings, starting with Al-Fatihah on the right and the opening of Al-Baqarah on the left. Tapping the page shows or hides the controls. Previous and Next are also available as buttons.
-- The text view scales with accessibility settings and supports Arabic screen-reader pronunciation. The printed view has pan and zoom. Screen readers use the text view, and reduced-motion settings suppress the page tilt.
+- Swipe horizontally to turn the page. In Printed Madani, the edge curls as the page follows the gesture. Wide windows show the printed pairings, starting with Al-Fatihah on the right and the opening of Al-Baqarah on the left. On iOS, one leaf turns across the centre of the spread. Tap a page to show or hide the reading controls. Previous and Next remain available as accessibility actions.
+- **Full screen** hides app navigation and system bars in both reading views. Tap a page to reveal the reading controls and use **Exit full screen** to return to the app at the same ayah.
+- Pinch a printed page to zoom and drag to pan while enlarged. Pinch in or double-tap an enlarged page to return to page fit and resume swiping. The text view scales with accessibility settings and supports Arabic screen-reader pronunciation. Screen readers use the text view, and reduced-motion settings suppress the curl.
 - Both assets and notices are bundled. The build verifies the Qur’an text and page data independently of the hadith database. Source and packaging notes are in `data/quran/README.md`.
 
 ## 6. Out of scope for v1

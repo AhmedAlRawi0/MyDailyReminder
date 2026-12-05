@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 internal data class QuranProgress(
     val position: Int = 0,
-    val printed: Boolean = false,
+    val printed: Boolean = true,
     val textScale: Float = 1f,
 )
 

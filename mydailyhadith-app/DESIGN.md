@@ -143,7 +143,7 @@ Each has a preview and guidelines in the design system artifact. App code builds
 
 A new hadith cross-fades in over 0.25 seconds. Sheets use the platform transition. Nothing bounces, loops or celebrates. With Reduce Motion, changes are instant.
 
-The Qur’an pager follows the drag and turns one page or spread at a time. A slight page tilt makes the turn follow the reader’s gesture. In Reduce Motion, the pages retain their upright shape. The printed page keeps its original colours and layout. The text view uses the app’s current paper and ink palette.
+The Qur’an pager follows the drag. In the printed view, iOS uses UIKit’s page curl and turns a single leaf across the spine in a facing-page layout. Android shades the underside along the moving edge of the page. Reduce Motion keeps the swipe and suppresses the curl. The reader uses one paper background for its controls and page margins. The printed artwork retains its original colours and layout.
 
 ## 10. App icon
 

@@ -7,8 +7,12 @@ struct RootView: View {
     @State private var todayPath: [AppRoute] = []
     @State private var searchPath: [AppRoute] = []
     @State private var savedPath: [AppRoute] = []
+    @State private var quranFullScreen = false
     /// Debug screenshots only: set when Start is tapped, so a forced onboarding can still close.
     @State private var startedThisRun = false
+    #if DEBUG
+    @State private var openedQuranFullScreenForScreenshot = false
+    #endif
 
     var body: some View {
         Group {
@@ -23,13 +27,23 @@ struct RootView: View {
         .tint(MDHColor.lapis)
         .preferredColorScheme(colorScheme)
         .modifier(RootLifecycle(tab: $tab, todayPath: $todayPath))
+        .onChange(of: tab) { if tab != .quran { quranFullScreen = false } }
+        #if DEBUG
+        .onAppear {
+            if !openedQuranFullScreenForScreenshot && UserDefaults.standard.bool(forKey: "MDHQuranFullScreen") {
+                openedQuranFullScreenForScreenshot = true
+                tab = .quran
+                quranFullScreen = true
+            }
+        }
+        #endif
     }
 
     @ViewBuilder private var navigation: some View {
         if #available(iOS 18, *) {
             TabView(selection: $tab) {
                 Tab("Today", systemImage: "sun.horizon", value: AppTab.today) { today }
-                Tab("Qur’an", systemImage: "book", value: AppTab.quran) { QuranReader() }
+                Tab("Qur’an", systemImage: "book", value: AppTab.quran) { quran }
                 Tab("Search", systemImage: "magnifyingglass", value: AppTab.search) { search }
                 Tab("Saved", systemImage: "bookmark", value: AppTab.saved) { saved }
                 Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { settings }
@@ -38,7 +52,7 @@ struct RootView: View {
         } else {
             TabView(selection: $tab) {
                 today.tabItem { Label("Today", systemImage: "sun.horizon") }.tag(AppTab.today)
-                QuranReader().tabItem { Label("Qur’an", systemImage: "book") }.tag(AppTab.quran)
+                quran.tabItem { Label("Qur’an", systemImage: "book") }.tag(AppTab.quran)
                 search.tabItem { Label("Search", systemImage: "magnifyingglass") }.tag(AppTab.search)
                 saved.tabItem { Label("Saved", systemImage: "bookmark") }.tag(AppTab.saved)
                 settings.tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
@@ -62,6 +76,10 @@ struct RootView: View {
 
     private var settings: some View { NavigationStack { SettingsView() } }
 
+    private var quran: some View {
+        QuranReader(fullScreen: false) { quranFullScreen = true }
+    }
+
     private var colorScheme: ColorScheme? {
         switch model.settings.appearance {
         case .system: nil
@@ -82,7 +100,11 @@ struct RootView: View {
 
     @ViewBuilder private var content: some View {
         Group {
-            if let error = model.loadError {
+            if quranFullScreen {
+                QuranReader(fullScreen: true) { quranFullScreen = false }
+                    .statusBarHidden(true)
+                    .persistentSystemOverlays(.hidden)
+            } else if let error = model.loadError {
                 ContentUnavailableView("The hadiths could not be loaded", systemImage: "exclamationmark.triangle",
                                        description: Text(verbatim: error))
             } else {

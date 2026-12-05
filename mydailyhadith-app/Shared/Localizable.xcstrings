@@ -881,6 +881,22 @@
         }
       }
     },
+    "Exit full screen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخروج من ملء الشاشة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter le plein écran"
+          }
+        }
+      }
+    },
     "Explanation": {
       "localizations": {
         "ar": {
@@ -979,6 +995,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Données françaises %1$@, mises à jour le %2$@"
+          }
+        }
+      }
+    },
+    "Full screen": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملء الشاشة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plein écran"
           }
         }
       }
@@ -2550,38 +2582,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعذّر تحميل صفحة المصحف"
-          }
-        }
-      }
-    },
-    "Zoom in": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandir"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تكبير"
-          }
-        }
-      }
-    },
-    "Zoom out": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réduire"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصغير"
           }
         }
       }

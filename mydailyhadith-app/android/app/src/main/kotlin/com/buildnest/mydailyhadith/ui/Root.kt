@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.buildnest.mydailyhadith.MainActivity
 import com.buildnest.mydailyhadith.OpenHadith
@@ -90,6 +93,22 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     val saved by repository.saved.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(Tab.today) }
     var quranControls by rememberSaveable { mutableStateOf(true) }
+    var quranFullScreen by rememberSaveable { mutableStateOf(false) }
+    val readingFullScreen = tab == Tab.quran && quranFullScreen
+    val hideNavigation = tab == Tab.quran && (readingFullScreen || !quranControls)
+    val window = (context as? MainActivity)?.window
+    if (readingFullScreen && window != null) {
+        DisposableEffect(window) {
+            val controller = WindowCompat.getInsetsController(window, window.decorView)
+            val previousBehavior = controller.systemBarsBehavior
+            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+            onDispose {
+                controller.show(WindowInsetsCompat.Type.systemBars())
+                controller.systemBarsBehavior = previousBehavior
+            }
+        }
+    }
     var routes by rememberSaveable(stateSaver = routesSaver) { mutableStateOf(emptyMap<String, List<Detail>>()) }
     val details = routes[tab.name].orEmpty()
     fun setDetails(value: List<Detail>, destination: Tab = tab) {
@@ -182,16 +201,19 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                 Scaffold(
                     containerColor = colors.paper,
                     bottomBar = {
-                        if (!rail && details.isEmpty() && settings.onboardingCompleted && (tab != Tab.quran || quranControls)) {
+                        if (!rail && details.isEmpty() && settings.onboardingCompleted && !hideNavigation) {
                             BottomNavigation(tab) { tab = it }
                         }
                     },
                 ) { padding ->
                     Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
-                        if (rail && (tab != Tab.quran || quranControls)) SideNavigation(tab) { tab = it }
+                        if (rail && !hideNavigation) SideNavigation(tab) { tab = it }
                         if (tab == Tab.quran && settings.onboardingCompleted) {
                             Box(Modifier.weight(1f).fillMaxSize()) {
-                                QuranReader(repository, language, quranControls) { quranControls = it }
+                                QuranReader(repository, language, quranControls, { quranControls = it }, readingFullScreen) {
+                                    quranFullScreen = it
+                                    quranControls = !it
+                                }
                             }
                         } else if (database == null) {
                             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
