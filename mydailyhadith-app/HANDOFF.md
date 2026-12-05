@@ -6,16 +6,18 @@ Read this, then `CLAUDE.md`, `SPEC.md` and `DESIGN.md`. Update **Status** and **
 
 - **iOS app: milestones 1–6 done** (SPEC section 9): data pipeline and core, Today and reader, widgets and daily reminder, search and topics, Saved/folders/notes/copy/share, French and Arabic, Settings, About, onboarding.
 - **Arabic-only collection and translated-only filter** are implemented on iOS and Android. The shared database is **33,652,736 bytes** (33.7 MB), with **3,582 hadiths**. Search and topics support the filter and a temporary reveal. Arabic-only hadiths are available in Saved and through direct links. The daily pool remains 751 hadiths, including 527 with French translations.
+- **Offline Qur’an reader** is implemented on iOS and Android. The Qur’an tab opens at the saved ayah and supports right-to-left paging, surah/juz/page navigation, Uthmani text with adjustable type, and the official printed Madani layout with zoom. The print pack is 55,319,885 bytes. `scripts/quran/build.py` verifies the source hashes, all 6,236 ayahs, and the 604 page boundaries. Source and build provenance are in `data/quran/README.md`. The iPhone and iPad app suites, Swift and Kotlin core tests, Android debug build and lint, and Android phone and tablet instrumented tests passed. Android emulator checks also covered page turns, zoom, and resuming at the same ayah after switching views and relaunching.
+- **Qur’an follow-up review** verified the PNG chunks and decoded image data for all 604 printed pages. Tablet spreads now open with Al-Fatihah on the right and Al-Baqarah on the left, and scrolling either page in a text spread can update the saved ayah. The iOS reading options show both modes directly, and the Android reader sheets have an explicit Done button. Simulator and emulator interaction checks covered right-to-left turns, zoom, and relaunch on all four dedicated devices, including saving progress from the left page on both tablets.
 - **App icon**: حديث in Ruqʿah (Aref Ruqaa), chosen by the owner.
 - **Arabic app name**: حديث اليوم under the icon (`Shared/InfoPlist.xcstrings`) and inside the Arabic interface (`MyDailyHadith` key in `Shared/Localizable.xcstrings`). The Arabic App Store name could not be set to it (taken by another developer), so the store name stays MyDailyHadith. The Arabic Play listing title is also حديث اليوم.
-- **TestFlight**: version 1.0.0, builds 1 and 2 were uploaded on 1 December 2026. **Build 3**, with native iPad support, was uploaded on 2 December 2026. **The next iOS upload must be build 4.**
+- **TestFlight**: **1.0.0 (5)** contains the offline Qur’an reader and is available to the internal Owners group. App Store Connect processed it on 5 December 2026 after the owner approved macOS distribution signing. English, French and Arabic testing notes are set. The archive is `.build/MyDailyHadith-1.0.0-5.xcarchive`. The next iOS upload uses build 6.
 - **App Store metadata uploaded** (1 December 2026) with `swift scripts/store/asc_metadata.swift --apply`: name, subtitle, description, keywords and promotional text in English, French and Arabic, and categories Reference and Education. The app's primary language is **English (Canada), `en-CA`**; the script puts the `fastlane/metadata/en-US` text there rather than adding a second English listing. Privacy and support URLs are prepared in the metadata files. Remaining store work includes setting the URLs, screenshots, age rating, price, content rights, review notes and copyright.
 - **Android milestone 7 is implemented.** It has a native Compose app, a Kotlin port of the shared rules, a resizable Glance widget and an optional daily reminder. The Arabic launcher label is حديث اليوم. Android ships the same verified database and widget data, keeps all three languages installed for offline switching, and has no INTERNET permission.
 - **Tablet layouts** are implemented for both apps. iPad has native portrait and landscape support and an adaptive tab bar. Android uses a navigation rail in wider windows. Search and Saved can keep a reader beside the list, and Arabic and its translation can sit side by side where both fit. Narrow windows and large text use a single column.
 - **Checks for the Arabic-only milestone** cover source equality for all 3,582 hadiths, 35 Swift core tests, 20 Kotlin core tests, 63 iOS tests on each dedicated simulator, and six Android instrumented tests on each dedicated emulator. Android debug assembly and lint pass. Hadith 3057 was checked in the reader, search, Saved, copy and share in all three languages on both phones and both tablets. The checks covered both switch states in English and French and confirmed Arabic always shows the full collection.
 - **Pixel emulator smoke checks** covered French fallback, Arabic right-to-left layout, saved folders and notes, image sharing, adding and opening the launcher widget, and a daily reminder that fired and opened its hadith.
-- **Google Play Alpha** has signed version 1.0.0, version code 1, staged in Publishing overview. It has release notes and listing text in English, French and Arabic, four phone screenshots per language, the app icon and a shared feature graphic. Store category and contact information, the ages 13+ audience, no ads, unrestricted app access, and the government, financial and health declarations are saved. Play also marks Content ratings and Advertising ID as actioned.
-- **Google Play submission** still needs the public privacy policy URL and the final Data safety save. The No data collected or shared answer is saved as a draft. Alpha availability is Canada and the feedback email is saved. MyDailyHadith needs its own tester list for a separate audience. See `docs/STORE-SETUP.md`.
+- **Google Play Alpha** has **1.0.0 (1)** live for testers and **1.0.0 (3)** in review. The Google Cloud service account uploaded version code 3 with the offline Qur’an reader and English, French and Arabic release notes. Play returned the matching bundle checksum and confirmed the review state. The next Android upload uses version code 4.
+- **Google Play testers**. Use the dedicated MyDailyHadith audience configured for Alpha. See `docs/STORE-SETUP.md` for the review, tester and declarations checklist.
 - **Web**: The landing site, privacy and support pages, and both readers use the mobile design tokens. The readers have a separate mosque display mode with fullscreen and auto-scroll at `/?display=1`. The existing Vercel frontend and shared Render API are the current production setup. A hosting migration is still a proposal.
 
 ## Git
@@ -51,7 +53,7 @@ cd android
 
 The dedicated AVDs are `MyDailyHadith_Pixel` (Pixel 9, port 5586) and `MyDailyHadith_Tablet` (Pixel Tablet, port 5588), both on Android 16. Check the console port is free before starting another instance. The Android data build uses the macOS Swift toolchain. Regenerate Android strings from the app directory with `python3 scripts/i18n/android.py` after editing a translation catalog. Gradle checks generated strings before building.
 
-**TestFlight upload**. Bump `CURRENT_PROJECT_VERSION` in `project.yml` first. Builds 1–3 are taken.
+**TestFlight upload**. Bump `CURRENT_PROJECT_VERSION` in `project.yml` first. Builds 1–5 are taken.
 
 ```sh
 xcodegen generate
@@ -69,7 +71,7 @@ xcodebuild -exportArchive -archivePath .build/MyDailyHadith.xcarchive \
 
 - Repository root `.env` (ASC key id and issuer, Play service-account path) and `.secrets/` (the `.p8` key and the Play JSON), copied from the owner's Yourline project. Git-ignored and also listed in `.git/info/exclude`. **Never print, copy, commit or send their contents.**
 - The App Store Connect API key works for REST calls (apps, bundle IDs, certificates, devices: all returned 200). **`xcodebuild -authenticationKeyPath` rejects it** ("Authentication failed"), so signing relies on the Xcode account. Store metadata uploads can use the REST API directly (Yourline's `../../quote-widget/scripts/store/asc.swift` shows how; port it).
-- App Store Connect: app record exists for `com.buildnest.mydailyhadith`; bundle IDs `com.buildnest.mydailyhadith` and `.widget`; App Group `group.com.buildnest.mydailyhadith`. The existing Play service account returned HTTP 403 for MyDailyHadith. The first Android bundle was uploaded in the signed-in browser.
+- App Store Connect: app record exists for `com.buildnest.mydailyhadith`; bundle IDs `com.buildnest.mydailyhadith` and `.widget`; App Group `group.com.buildnest.mydailyhadith`. The shared Play service account has access to MyDailyHadith. Version code 3 was uploaded through the Google Play Developer API.
 
 ## The rule, and how it is enforced
 
@@ -218,13 +220,15 @@ Steps:
 
 ## Next
 
+- On a physical phone and tablet, check the Qur’an reader in both views. On a tablet, verify that pages 1 and 2 face each other and that scrolling the left page in Reading view resumes on that page. Jump to a juz, switch views, and check zoom, large text, and starting in airplane mode. Have a fluent reader review the rendered marks and calligraphy.
+
 0. Check the new reading flow on a physical phone.
    - In English and French, confirm **Translated hadiths only** starts on in Settings › Reading. Search for `3057`, tap **Show them**, and open the result. Check the Arabic text, the missing-translation note and the Arabic HadeethEnc link. Save it, copy with reference, and open the text and image share previews.
    - Open `3057` from Saved with the switch on. Turn it off and search again. In French, also search for `1751` to check the labelled English fallback.
    - In Arabic, confirm Reading omits the switch and search finds `3057`. Open it from Saved and check copy and sharing.
-1. Deploy the landing-site pages and verify https://mydailyreminder.ca/privacy publicly. Save that URL in Play Console, then reopen the Data safety draft and save the verified answer.
+1. Deploy the landing-site privacy and support pages. On 2 December 2026, the public `/privacy` and `/support` URLs still served the landing page. Verify the published policy, save its URL in Play Console, then reopen the Data safety draft and save the verified answer.
 2. Create or select a dedicated MyDailyHadith tester list and add the testers’ Play countries if they are outside Canada. Verify content rights and use Publishing overview to submit the staged changes. After approval, share the opt-in link. This account needs 12 testers opted in for 14 consecutive days before applying for production access.
-3. Keep the Android upload key and signing properties backed up securely. Build 1 is already in Play; the next Android upload uses version code 2. The current AAB was built with `cd android && ./gradlew :core:test :app:bundleRelease :app:lintRelease`.
+3. Check the Play review for version code 3 in the closed Alpha track. Once available, share the opt-in link with the dedicated MyDailyHadith testers. The verified release bundle is `.build/MyDailyHadith-1.0.0-3.aab` and was built with `cd android && ./gradlew :app:bundleRelease`.
 4. For iOS production preparation, complete the store screenshots and any remaining App Store Connect requirements. App Store listing text is already uploaded.
 
 ## Waiting on the owner
@@ -235,4 +239,3 @@ Steps:
 - Whether to show `word_meanings` (definitions of difficult words) from the Arabic export, as a new reader section. It is not part of this feature.
 - Review the four new grade classes in `data/grade-classes.json`.
 - Fluent review of the French and Arabic interface (`Shared/Localizable.xcstrings`) and store text (`fastlane/`).
-- Play Console service-account access is optional for automating later releases. The signed-in Console is available for this release.

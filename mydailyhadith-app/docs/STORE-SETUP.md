@@ -93,10 +93,10 @@ The agent uploads text and screenshots with the App Store Connect API key in `.e
 
 Export compliance is answered in the build (`ITSAppUsesNonExemptEncryption = NO`), so App Store Connect won't ask.
 
-### A7. TestFlight (when the first build is uploaded)
+### A7. TestFlight
 
-- **TestFlight > Internal Testing > +**: create a group `Owner`, add yourself. Builds you archive from Xcode appear there.
-- Install TestFlight on your iPhone and accept the invite.
+- **1.0.0 (5)** is available to the internal **Owners** group. It adds the offline Qur’an reader and includes testing notes in English, French and Arabic. [TestFlight](https://appstoreconnect.apple.com/apps/6841739797/testflight/ios)
+- Install TestFlight on your iPhone or iPad and accept the invitation.
 
 ### A8. Notes for App Review (paste at submission)
 
@@ -117,16 +117,16 @@ Export compliance is answered in the build (`ITSAppUsesNonExemptEncryption = NO`
 
 ## Google Play
 
-### Current closed test handoff · December 2, 2026
+### Current closed test handoff · December 4, 2026
 
-Build **1.0.0 (1)** is uploaded to Closed testing – Alpha and staged in [Publishing overview](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/publishing). It is awaiting submission for review. The listing includes copy and four phone screenshots in all three languages, the icon and the shared feature graphic. Release notes, category, public contacts, ages 13 and over, and the applicable app declarations are saved. The content rating and Advertising ID show as actioned.
+Build **1.0.0 (1)** is published on Closed testing – Alpha. Build **1.0.0 (3)** adds the offline Qur’an reader and is in review on the same track. The Google Play Developer API confirmed the upload checksum and review state. The release includes notes in English, French and Arabic. The listing includes text and four phone screenshots in all three languages, the icon and the feature graphic. [Publishing overview](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/publishing)
 
 1. Deploy the privacy policy page and enter `https://mydailyreminder.ca/privacy` in [Privacy policy](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/privacy-policy).
 2. Open [Data safety](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/data-privacy-security). The draft answers that the app collects and shares no user data. Save it after the policy URL is live.
 3. Create or select a dedicated MyDailyHadith email list or Google Group in the [Alpha Testers tab](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/tracks/4700408544414940032?tab=testers). Canada is selected. Add countries for testers whose Play accounts are based elsewhere. The support email is already saved for feedback.
-4. Confirm that distribution meets [HadeethEnc’s republishing terms](https://hadeethenc.com/en/home), then submit the staged changes from Publishing overview. After approval, share the opt-in link. This account’s dashboard requires 12 testers continuously opted in for 14 days to apply for production access.
+4. Follow the Alpha review in Publishing overview. Once the build is available to testers, share the opt-in link with the dedicated audience. This account’s dashboard requires 12 testers continuously opted in for 14 days to apply for production access.
 
-The signed bundle is at `android/app/build/outputs/bundle/release/app-release.aab`. Gradle reads the upload key through ignored `android/keystore.properties` and the key is stored under the repository’s ignored `.secrets/`. Keep both backed up securely. The next upload uses version code 2. Existing service-account access is optional for future automation, since Play returned HTTP 403 for this app and the first bundle was uploaded in the signed-in Console.
+The signed version code 3 bundle is at `.build/MyDailyHadith-1.0.0-3.aab`. Gradle reads the upload key through the ignored `android/keystore.properties`. The key is stored under the repository’s ignored `.secrets/`. The next upload uses version code 4.
 
 ### G1. Create the app (now) — Play Console > Create app
 
@@ -142,15 +142,13 @@ The package name, `com.buildnest.mydailyhadith`, is fixed by the first uploaded 
 
 ### G2. Give the uploader access (now) — Play Console > Users and permissions
 
-The Yourline service account is reused; no new Google Cloud setup is needed.
+The existing Yourline Google Cloud service account can upload to MyDailyHadith. Play Console grants the account access per app.
 
 1. **Invite new users** (or open the existing entry for the service account if it is already listed).
 2. Email: the `client_email` in `.secrets/play-service-account.json` (it ends in `iam.gserviceaccount.com`). Ask the agent to print just that one field if you don't have it handy.
 3. **App permissions > Add app > MyDailyHadith**, tick:
-   - View app information and download bulk reports (read-only)
+   - View app information (read-only)
    - Release apps to testing tracks
-   - Manage testing tracks and edit tester lists
-   - Manage store presence
 4. Save or send the invite.
 
 Add **Release to production, exclude devices, and use Play App Signing** later, after the closed test.
