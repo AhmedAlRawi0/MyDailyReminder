@@ -1,0 +1,3 @@
+# Preserve the original line endings and spacing in downloaded source exports.
+source/*.xml -text -whitespace
+*.mushaf binary
