@@ -125,8 +125,10 @@ internal fun QuranReader(
 
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.paper)) {
         val fontScale = LocalDensity.current.fontScale
+        val portrait = maxHeight >= maxWidth
         val wide = maxWidth >= ReadingMeasure.minimumPassage * 2 + Spacing.space3
-        val paging = QuranPaging(edition.pages.size, wide && fontScale < 1.6f && !screenReader)
+        val paging = QuranPaging(edition.pages.size, wide && !portrait && fontScale < 1.6f && !screenReader)
+        val coversPortraitPage = printed && portrait && wide
         val group = paging.groupFor(page)
         Column(Modifier.fillMaxSize()) {
             if (showControls) {
@@ -163,7 +165,7 @@ internal fun QuranReader(
                     },
             )
         }
-        if (fullScreen && !showControls) {
+        if (fullScreen && !showControls && !coversPortraitPage) {
             Surface(
                 Modifier.align(Alignment.TopEnd).padding(Spacing.space3),
                 shape = RoundedCornerShape(Radius.radiusSm), color = colors.paper,
@@ -226,6 +228,10 @@ private fun QuranBook(
         val isZoomed = zoomedPage != null
         val paper = colors.paper
         val ink = colors.ink
+        val singlePrintedPage = printed && !paging.spreads
+        val width = if (paging.spreads) ReadingMeasure.spread else ReadingMeasure.single
+        val pageLayout = if (singlePrintedPage) Modifier.fillMaxSize()
+            else Modifier.widthIn(max = width).fillMaxSize().padding(horizontal = Spacing.space3)
 
         LaunchedEffect(target) {
             if (target != pager.settledPage) pager.scrollToPage(target)
@@ -253,8 +259,7 @@ private fun QuranBook(
                 contentAlignment = Alignment.TopCenter,
             ) {
                 Row(
-                    Modifier.widthIn(max = if (paging.spreads) ReadingMeasure.spread else ReadingMeasure.single)
-                        .fillMaxSize().padding(horizontal = Spacing.space3),
+                    pageLayout,
                     horizontalArrangement = Arrangement.spacedBy(Spacing.space2),
                 ) {
                     for (index in paging.pagesIn(group)) {

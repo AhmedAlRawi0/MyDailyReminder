@@ -21,55 +21,64 @@ struct QuranReader: View {
 
     var body: some View {
         GeometryReader { geometry in
-            if let edition = QuranAssets.edition {
-                let wide = geometry.size.width >= 2 * ReadingMeasure.minimumPassage + MDHSpacing.space3
-                let paging = QuranPaging(pageCount: edition.pages.count,
-                                         spreads: wide && !textSize.isAccessibilitySize && !voiceOver)
-                let page = edition.page(at: position)
-                let group = paging.group(for: page)
-                VStack(spacing: 0) {
-                    if controls || voiceOver { header(page: page, total: edition.pages.count) }
-
-                    QuranPager(edition: edition, paging: paging, printed: printed && !voiceOver,
-                               scale: scale, position: $position) {
-                        if !voiceOver { controls.toggle() }
-                    }
-                        .id(paging.spreads)
-                        .accessibilityAction(named: Text("Show reading controls")) { controls = true }
-                        .accessibilityActions {
-                            if group > 0 {
-                                Button("Previous") { position = edition.pages[paging.pages(in: group - 1).lowerBound] }
-                            }
-                            if group + 1 < paging.count {
-                                Button("Next") { position = edition.pages[paging.pages(in: group + 1).lowerBound] }
-                            }
-                        }
+            let portrait = geometry.size.height >= geometry.size.width
+            let wide = geometry.size.width >= 2 * ReadingMeasure.minimumPassage + MDHSpacing.space3
+            let edition = QuranAssets.edition
+            Group {
+                if let edition {
+                    let paging = QuranPaging(pageCount: edition.pages.count,
+                                             spreads: wide && !portrait && !textSize.isAccessibilitySize && !voiceOver)
+                    reader(edition: edition, paging: paging)
+                } else {
+                    ContentUnavailableView("The Qur’an could not be loaded", systemImage: "book.closed")
                 }
-                .sheet(item: $sheet) {
-                    switch $0 {
-                    case .contents:
-                        QuranContents(edition: edition) { position = $0; sheet = nil }
-                    case .options:
-                        options
-                    }
+            }
+            .overlay(alignment: .topTrailing) {
+                let coversPortraitPage = edition != nil && printed && portrait && wide
+                if fullScreen && !controls && !voiceOver && !coversPortraitPage {
+                    fullScreenButton(showsTitle: false)
+                        .background(MDHColor.paper, in: RoundedRectangle(cornerRadius: MDHRadius.radiusSm))
+                        .padding(MDHSpacing.space3)
                 }
-                .onAppear {
-                    if !edition.ayahs.indices.contains(position) { position = 0 }
-                }
-            } else {
-                ContentUnavailableView("The Qur’an could not be loaded", systemImage: "book.closed")
             }
         }
         .background { MDHColor.paper.ignoresSafeArea() }
-        .overlay(alignment: .topTrailing) {
-            if fullScreen && !controls && !voiceOver {
-                fullScreenButton(showsTitle: false)
-                    .background(MDHColor.paper, in: RoundedRectangle(cornerRadius: MDHRadius.radiusSm))
-                    .padding(MDHSpacing.space3)
-            }
-        }
         .toolbar(!fullScreen && (controls || voiceOver) ? .visible : .hidden, for: .tabBar)
         .onDisappear { controls = true }
+    }
+
+    private func reader(edition: QuranEdition, paging: QuranPaging) -> some View {
+        let page = edition.page(at: position)
+        let group = paging.group(for: page)
+        return VStack(spacing: 0) {
+            if controls || voiceOver { header(page: page, total: edition.pages.count) }
+
+            QuranPager(edition: edition, paging: paging, printed: printed && !voiceOver,
+                       scale: scale, position: $position) {
+                if !voiceOver { controls.toggle() }
+            }
+                .id(paging.spreads)
+                .accessibilityAction(named: Text("Show reading controls")) { controls = true }
+                .accessibilityActions {
+                    if group > 0 {
+                        Button("Previous") { position = edition.pages[paging.pages(in: group - 1).lowerBound] }
+                    }
+                    if group + 1 < paging.count {
+                        Button("Next") { position = edition.pages[paging.pages(in: group + 1).lowerBound] }
+                    }
+                }
+        }
+        .sheet(item: $sheet) {
+            switch $0 {
+            case .contents:
+                QuranContents(edition: edition) { position = $0; sheet = nil }
+            case .options:
+                options
+            }
+        }
+        .onAppear {
+            if !edition.ayahs.indices.contains(position) { position = 0 }
+        }
     }
 
     private func header(page: Int, total: Int) -> some View {
@@ -169,8 +178,8 @@ private struct QuranPager: View {
                 QuranBookCurl(selected: first, count: edition.pages.count, facing: paging.spreads,
                               zoomed: zoomedPage != nil, didTurn: { turn(to: paging.group(for: $0)) }) { page in
                     printedLeaf(page, isCurrent: paging.group(for: page) == current)
-                        .padding(.horizontal, MDHSpacing.space3)
-                        .frame(maxWidth: paging.spreads ? ReadingMeasure.spread / 2 : ReadingMeasure.single)
+                        .padding(.horizontal, paging.spreads ? MDHSpacing.space3 : 0)
+                        .frame(maxWidth: paging.spreads ? ReadingMeasure.spread / 2 : .infinity)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(MDHColor.paper)
                         .contentShape(Rectangle())
@@ -218,7 +227,9 @@ private struct QuranPager: View {
     }
 
     private func spread(_ group: Int, isCurrent: Bool) -> some View {
-        HStack(spacing: MDHSpacing.space2) {
+        let singlePrintedPage = printed && !paging.spreads
+        let width = paging.spreads ? ReadingMeasure.spread : ReadingMeasure.single
+        return HStack(spacing: MDHSpacing.space2) {
             ForEach(paging.pages(in: group), id: \.self) { page in
                 if printed {
                     printedLeaf(page, isCurrent: isCurrent)
@@ -228,8 +239,8 @@ private struct QuranPager: View {
                 }
             }
         }
-        .padding(.horizontal, MDHSpacing.space3)
-        .frame(maxWidth: paging.spreads ? ReadingMeasure.spread : ReadingMeasure.single)
+        .padding(.horizontal, singlePrintedPage ? 0 : MDHSpacing.space3)
+        .frame(maxWidth: singlePrintedPage ? .infinity : width)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(MDHColor.paper)
         .contentShape(Rectangle())
