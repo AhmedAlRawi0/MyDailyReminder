@@ -95,7 +95,7 @@ Export compliance is answered in the build (`ITSAppUsesNonExemptEncryption = NO`
 
 ### A7. TestFlight
 
-- **1.0.0 (6)** is available to the internal **Owners** group. It adds full-screen Madani reading, pinch to zoom and the native page curl, with testing notes in English, French and Arabic. [TestFlight](https://appstoreconnect.apple.com/apps/6841739797/testflight/ios)
+- **1.0.0 (7)** contains the single-page portrait Mushaf layout and is processing. **1.0.0 (6)** remains available to the internal **Owners** group. [TestFlight](https://appstoreconnect.apple.com/apps/6841739797/testflight/ios)
 - Install TestFlight on your iPhone or iPad and accept the invitation.
 
 ### A8. Notes for App Review (paste at submission)
@@ -119,14 +119,14 @@ Export compliance is answered in the build (`ITSAppUsesNonExemptEncryption = NO`
 
 ### Current closed test handoff · December 5, 2026
 
-Build **1.0.0 (3)** is published on Closed testing – Alpha. Build **1.0.0 (4)** adds full-screen Madani reading, pinch to zoom and a page-turn animation. It is in review on the same track. The Google Play Developer API confirmed the upload checksum and review state. The release includes notes in English, French and Arabic. The listing includes text and four phone screenshots in all three languages, the icon and the feature graphic. [Publishing overview](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/publishing)
+Build **1.0.0 (4)** is published on Closed testing – Alpha. Build **1.0.0 (5)** shows one Madani page on portrait tablets and keeps the facing pages in wide landscape windows. It is in review on the same track. The Google Play Developer API confirmed the upload checksum and review state. The release includes notes in English, French and Arabic. The listing includes text and four phone screenshots in all three languages, the icon and the feature graphic. [Publishing overview](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/publishing)
 
 1. Deploy the privacy policy page and enter `https://mydailyreminder.ca/privacy` in [Privacy policy](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/privacy-policy).
 2. Open [Data safety](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/app-content/data-privacy-security). The draft answers that the app collects and shares no user data. Save it after the policy URL is live.
 3. Create or select a dedicated MyDailyHadith email list or Google Group in the [Alpha Testers tab](https://play.google.com/console/developers/7970326050049451288/app/4972128309371682967/tracks/4700408544414940032?tab=testers). Canada is selected. Add countries for testers whose Play accounts are based elsewhere. The support email is already saved for feedback.
 4. Follow the Alpha review in Publishing overview. Once the build is available to testers, share the opt-in link with the dedicated audience. This account’s dashboard requires 12 testers continuously opted in for 14 days to apply for production access.
 
-The signed version code 4 bundle is at `.build/MyDailyHadith-1.0.0-4.aab`. Gradle reads the upload key through the ignored `android/keystore.properties`. The key is stored under the repository’s ignored `.secrets/`. The next upload uses version code 5.
+The signed version code 5 bundle is at `.build/MyDailyHadith-1.0.0-5.aab`. Gradle reads the upload key through the ignored `android/keystore.properties`. The key is stored under the repository’s ignored `.secrets/`. The next upload uses version code 6.
 
 ### G1. Create the app (now) — Play Console > Create app
 
