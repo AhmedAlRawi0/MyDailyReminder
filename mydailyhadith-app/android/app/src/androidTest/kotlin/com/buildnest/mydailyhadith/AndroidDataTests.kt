@@ -24,11 +24,33 @@ import java.time.LocalDate
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AndroidDataTests {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Test fun theFullQuranAndPrintedPagesAreBundled() {
+        val quran = AppRepository.get(context).quran
+        val edition = quran.edition
+        assertEquals(114, edition.chapters.size)
+        assertEquals(6236, edition.ayahs.size)
+        assertEquals(30, edition.juzs.size)
+        assertEquals(604, edition.pages.size)
+        assertEquals(7, edition.pages[1])
+        assertEquals(null, edition.ayahs[edition.chapters[8].start].bismillah)
+        assertNotNull(edition.ayahs[edition.chapters[1].start].bismillah)
+        assertEquals(edition.ayahs.indices.toList(), edition.pages.indices.flatMap(edition::ayahsOn))
+        assertNull(quran.image(-1))
+        assertNull(quran.image(edition.pages.size))
+        for (page in listOf(0, 2, 249, 603)) {
+            val bitmap = checkNotNull(quran.image(page))
+            assertEquals(1000, bitmap.width)
+            assertTrue(bitmap.height > bitmap.width)
+            bitmap.recycle()
+        }
+    }
 
     @Serializable
     private data class Export(val hadiths: List<SourceRecord>)

@@ -129,7 +129,7 @@ Each has a preview and guidelines in the design system artifact. App code builds
 | `ResultRow` | One search result | `dara-sm`, the full title with matches in `gold-tint`, the Arabic title, the source line. `surface`, `hairline`, `radius-md`. |
 | `Button` | Actions | Primary `lapis` (at most one per screen), secondary `surface` with `edge`, quiet `lapis` text, danger `danger` text. Pressed darkens, focus 2px `lapis` ring offset 2, disabled 45% opacity. Stack at accessibility sizes. |
 | `LanguageSwitch` | العربية, English, Français | Each option written in its own language. Selected: `surface` with `lapis` text and `edge` outline on the `surface-sunk` track. |
-| `TabBar` | Today, Search, Saved, Settings | Platform tab bar styled with tokens. Selected `lapis`, others `ink-muted`. |
+| `TabBar` | Today, Qur’an, Search, Saved, Settings | Platform tab bar styled with tokens. Selected `lapis`, others `ink-muted`. |
 | `Widget` | Home screen and Lock Screen | `paper` ground. Small: `dara-sm` with a `gold` rule, then the title (`widget-title-sm`, or `widget-title-ar` in Arabic). Medium: the title (`widget-title`, or `hadith-ar-compact`), then a footer of `dara-sm`, the grade and, when the line fits whole, " · " and the takhrij, in `caption`. Large: the Arabic title (`hadith-ar-compact`), the translated title (`hadith-compact`), and a two-line footer. Lock Screen: the title only, in the system font. Fixed sizes; only hadiths measured to fit whole (`SPEC.md` 5.6). |
 
 ## 8. Iconography
@@ -142,6 +142,8 @@ Each has a preview and guidelines in the design system artifact. App code builds
 ## 9. Motion
 
 A new hadith cross-fades in over 0.25 seconds. Sheets use the platform transition. Nothing bounces, loops or celebrates. With Reduce Motion, changes are instant.
+
+The Qur’an pager follows the drag and turns one page or spread at a time. A slight page tilt makes the turn follow the reader’s gesture. In Reduce Motion, the pages retain their upright shape. The printed page keeps its original colours and layout. The text view uses the app’s current paper and ink palette.
 
 ## 10. App icon
 

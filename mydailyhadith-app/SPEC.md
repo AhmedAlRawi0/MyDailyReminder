@@ -4,7 +4,7 @@ This spec is the source of truth for what gets built. `CLAUDE.md` covers how. `D
 
 ## 1. Product in one paragraph
 
-A free app for iPhone, iPad and Android with three parts: a daily hadith on the home screen (widgets and an optional daily reminder), a search for finding evidence on a subject, and a reader that shows each hadith in full with its explanation, benefits, grade and source. Every hadith comes from HadeethEnc and is shown exactly as received, in Arabic, English and French. No accounts, servers, ads or data collection. Saved data stays on the device.
+A free app for iPhone, iPad and Android with three parts: a daily hadith on the home screen (widgets and an optional daily reminder), a search for finding evidence on a subject, and a reader that shows each hadith in full with its explanation, benefits, grade and source. Every hadith comes from HadeethEnc and is shown exactly as received, in Arabic, English and French. No accounts, servers, ads or data collection. Saved data stays on the device. The Qur’an tab adds an offline Hafs Mushaf and resumes at the last reading position.
 
 ## 2. Decisions already made
 
@@ -168,6 +168,14 @@ The English and French rows contain Arabic and translated fields. For the 2,328 
 - iPad supports portrait and landscape, with platform tabs that can adapt to a sidebar. Android uses a navigation rail where the window has room for it.
 - In wide windows, Search and Saved keep the list open beside the selected hadith. Narrow windows present the reader as a single screen. The selected hadith follows the window as it changes size.
 - Today and the reader can place Arabic and the translation side by side when both are enabled and there is room for two readable columns. At accessibility text sizes or in a narrow pane, the passages stack. Arabic-only and translation-only reading stay in a single column.
+
+### 5.12 Qur’an reader
+
+- The Qur’an tab opens the bundled Hafs edition on iOS and Android. Reading uses the Tanzil Uthmani text and the same 604 Madani page boundaries as the printed reader. The printed view uses the official Uthman Taha Madani pages from the King Fahd Complex.
+- Contents jumps to any surah, juz or Madani page. The app stores the last ayah offset and reading preferences locally. Both views use this location when switching layouts.
+- Swipe one page at a time on a phone. Wide windows show the printed pairings, starting with Al-Fatihah on the right and the opening of Al-Baqarah on the left. Tapping the page shows or hides the controls. Previous and Next are also available as buttons.
+- The text view scales with accessibility settings and supports Arabic screen-reader pronunciation. The printed view has pan and zoom. Screen readers use the text view, and reduced-motion settings suppress the page tilt.
+- Both assets and notices are bundled. The build verifies the Qur’an text and page data independently of the hadith database. Source and packaging notes are in `data/quran/README.md`.
 
 ## 6. Out of scope for v1
 

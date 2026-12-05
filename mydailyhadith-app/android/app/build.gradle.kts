@@ -59,6 +59,7 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+        noCompress += "mushaf"
         localeFilters += listOf("en", "ar", "fr")
     }
 
@@ -72,6 +73,10 @@ val data = tasks.register<Exec>("verifyHadithData") {
     workingDir(shared)
     commandLine("sh", "scripts/data/build.sh")
 }
+val quran = tasks.register<Exec>("verifyQuranData") {
+    workingDir(shared)
+    commandLine("python3", "scripts/quran/build.py")
+}
 val testAssets = tasks.register<Sync>("stageHadithTestAssets") {
     dependsOn(data)
     from(shared.resolve("data/build/hadiths.json"))
@@ -80,7 +85,8 @@ val testAssets = tasks.register<Sync>("stageHadithTestAssets") {
 val testAssetConsumers = setOf("mergeDebugAndroidTestAssets", "lintAnalyzeDebugAndroidTest", "generateDebugAndroidTestLintModel")
 tasks.matching { it.name in testAssetConsumers }.configureEach { dependsOn(testAssets) }
 val assets = tasks.register<Sync>("stageHadithAssets") {
-    dependsOn(data)
+    dependsOn(data, quran)
+    from(shared.resolve("data/quran")) { include("quran.json", "madani.mushaf") }
     from(shared.resolve("data/build")) {
         include("hadith.sqlite", "widget-pool.json", "MANIFEST.json")
     }

@@ -13,6 +13,10 @@ FORMS = {
     "ar": ("zero", "one", "two", "few", "many", "other"),
 }
 NAMES = {
+    "Qur’an": "quran",
+    "Page %lld": "quran_page_number",
+    "Page %lld of %lld": "quran_page_progress",
+    "Juz %lld": "quran_juz_number",
     "%lld more hadiths match and have no English translation.": "more_hadiths_without_english",
     "%lld more hadiths match and have no French translation.": "more_hadiths_without_french",
     "Search and topics only show hadiths translated into your app language when this is on.": "translated_hadiths_only_help",

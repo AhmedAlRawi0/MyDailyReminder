@@ -34,10 +34,12 @@ The owner's Mac runs other projects and agents at the same time.
 | Build the data | `python3 scripts/data/convert.py && swift run --package-path tools/build-db build-db && python3 scripts/data/verify.py` |
 | Update the source data (owner-approved only) | `python3 scripts/data/fetch.py`, review its summary, then build the data |
 | Regenerate shared test vectors | `python3 scripts/vectors/generate_core.py` (after building the data) |
+| Verify the bundled Qur’an assets | `python3 scripts/quran/build.py` |
 | Core tests | `cd HadithCore && swift test` |
 | App Store listing text | `swift scripts/store/asc_metadata.swift` (plan), then `--apply` |
 | Generate tokens | `python3 scripts/design/generate.py` |
 | Pull new interface strings into the catalog (after a simulator build) | `scripts/i18n/sync.sh`, then translate the keys it lists |
+| Open the Qur’an tab for simulator screenshots | `... launch ... -MDHTab quran -MDHOnboarding NO` |
 | Run in another language (simulator) | `... launch ... -AppleLanguages "(ar)" -AppleLocale ar_SA` (or `(fr)`, `fr_FR`); `-MDHOnboarding NO` skips the welcome |
 | Redraw the app icon | `swift scripts/design/make_icon.swift` |
 | Widget gallery, worst cases at iPhone SE sizes (debug builds) | `xcrun simctl launch MyDailyHadith_iPhone com.buildnest.mydailyhadith -MDHWidgetGallery YES -MDHGalleryLanguage en` (or `ar`, `fr`) |

@@ -38,6 +38,14 @@ targets:
       - path: data/build/widget-pool.json
         buildPhase: resources
         optional: true
+      - path: data/quran/quran.json
+        buildPhase: resources
+      - path: data/quran/madani.mushaf
+        buildPhase: resources
+    preBuildScripts:
+      - name: Verify Qur’an assets
+        basedOnDependencyAnalysis: false
+        script: python3 "$PROJECT_DIR/scripts/quran/build.py"
     dependencies:
       - package: HadithCore
       - target: WidgetExtension

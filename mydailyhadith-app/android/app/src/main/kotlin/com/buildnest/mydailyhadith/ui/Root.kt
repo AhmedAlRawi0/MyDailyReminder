@@ -51,7 +51,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 private enum class Tab(val title: Int) {
-    today(R.string.today), search(R.string.search), saved(R.string.saved), settings(R.string.settings),
+    today(R.string.today), quran(R.string.quran), search(R.string.search), saved(R.string.saved), settings(R.string.settings),
 }
 
 @Serializable
@@ -89,6 +89,7 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     val settings by repository.settings.collectAsStateWithLifecycle()
     val saved by repository.saved.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(Tab.today) }
+    var quranControls by rememberSaveable { mutableStateOf(true) }
     var routes by rememberSaveable(stateSaver = routesSaver) { mutableStateOf(emptyMap<String, List<Detail>>()) }
     val details = routes[tab.name].orEmpty()
     fun setDetails(value: List<Detail>, destination: Tab = tab) {
@@ -181,14 +182,18 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                 Scaffold(
                     containerColor = colors.paper,
                     bottomBar = {
-                        if (!rail && details.isEmpty() && settings.onboardingCompleted) {
+                        if (!rail && details.isEmpty() && settings.onboardingCompleted && (tab != Tab.quran || quranControls)) {
                             BottomNavigation(tab) { tab = it }
                         }
                     },
                 ) { padding ->
                     Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
-                        if (rail) SideNavigation(tab) { tab = it }
-                        if (database == null) {
+                        if (rail && (tab != Tab.quran || quranControls)) SideNavigation(tab) { tab = it }
+                        if (tab == Tab.quran && settings.onboardingCompleted) {
+                            Box(Modifier.weight(1f).fillMaxSize()) {
+                                QuranReader(repository, language, quranControls) { quranControls = it }
+                            }
+                        } else if (database == null) {
                             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
                                 if (openedDatabase?.isFailure == true) {
                                     Label(stringResource(R.string.the_hadiths_could_not_be_loaded), modifier = Modifier.padding(Spacing.space4))
@@ -243,6 +248,7 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                                                         database, language, saved, null, ::setSaved, { navigate(Detail.Folder(it)) }, ::reader,
                                                         scroll = savedScroll, selectedHadith = selection,
                                                     )
+                                                    Tab.quran -> Unit // The book fills the available pane above.
                                                     Tab.settings -> SettingsScreen(language, settings, ::setSettings, navigate)
                                                 }
                                             }
@@ -311,6 +317,7 @@ private fun SideNavigation(tab: Tab, select: (Tab) -> Unit) {
 private fun TabIcon(item: Tab) {
     when (item) {
         Tab.today -> Icon(painterResource(R.drawable.ic_today), null)
+        Tab.quran -> Icon(painterResource(R.drawable.ic_quran), null)
         Tab.search -> Icon(Icons.Outlined.Search, null)
         Tab.saved -> Icon(painterResource(R.drawable.ic_bookmark), null)
         Tab.settings -> Icon(Icons.Outlined.Settings, null)

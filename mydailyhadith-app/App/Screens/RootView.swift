@@ -29,6 +29,7 @@ struct RootView: View {
         if #available(iOS 18, *) {
             TabView(selection: $tab) {
                 Tab("Today", systemImage: "sun.horizon", value: AppTab.today) { today }
+                Tab("Qur’an", systemImage: "book", value: AppTab.quran) { QuranReader() }
                 Tab("Search", systemImage: "magnifyingglass", value: AppTab.search) { search }
                 Tab("Saved", systemImage: "bookmark", value: AppTab.saved) { saved }
                 Tab("Settings", systemImage: "gearshape", value: AppTab.settings) { settings }
@@ -37,6 +38,7 @@ struct RootView: View {
         } else {
             TabView(selection: $tab) {
                 today.tabItem { Label("Today", systemImage: "sun.horizon") }.tag(AppTab.today)
+                QuranReader().tabItem { Label("Qur’an", systemImage: "book") }.tag(AppTab.quran)
                 search.tabItem { Label("Search", systemImage: "magnifyingglass") }.tag(AppTab.search)
                 saved.tabItem { Label("Saved", systemImage: "bookmark") }.tag(AppTab.saved)
                 settings.tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppTab.settings)
@@ -106,6 +108,7 @@ struct RootView: View {
                         }
                     }
                     if d.string(forKey: "MDHTab") == "saved" { tab = .saved }
+                    if d.string(forKey: "MDHTab") == "quran" { tab = .quran }
                     if d.string(forKey: "MDHTab") == "settings" { tab = .settings }
                     // `-MDHRenderShare <id>` writes that hadith's share image to Documents/share-<id>.png.
                     let share = d.integer(forKey: "MDHRenderShare")
@@ -156,7 +159,7 @@ private struct RootLifecycle: ViewModifier {
     }
 }
 
-enum AppTab: Hashable { case today, search, saved, settings }
+enum AppTab: Hashable { case today, quran, search, saved, settings }
 
 /// Where a navigation stack can go: the reader, or a HadeethEnc topic.
 enum AppRoute: Hashable {

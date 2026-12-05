@@ -48,6 +48,19 @@ internal fun contentLanguage(context: Context) = ContentLanguage.fromLanguageTag
 
 internal class AppRepository private constructor(context: Application) {
     val database by lazy { HadithDatabase.open(context) }
+    val quran by lazy { QuranAssets(context) }
+    private val quranFile = AtomicFile(File(context.noBackupFilesDir, "quran-progress.json"))
+    private val mutableQuran by lazy { MutableStateFlow(quranFile.load(QuranProgress())) }
+    val quranProgress by lazy { mutableQuran.asStateFlow() }
+
+    @Synchronized
+    fun changeQuranProgress(change: (QuranProgress) -> QuranProgress) {
+        val next = change(mutableQuran.value)
+        if (next != mutableQuran.value) {
+            quranFile.save(next)
+            mutableQuran.value = next
+        }
+    }
     private val settingsFile = AtomicFile(File(context.noBackupFilesDir, "settings.json"))
     private val savedFile = AtomicFile(File(context.noBackupFilesDir, "saved.json"))
     private val mutableSettings = MutableStateFlow(settingsFile.load(Settings()).normalized())
