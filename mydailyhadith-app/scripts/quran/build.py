@@ -13,6 +13,7 @@ SOURCES = {
 }
 PAGE_COUNT = 604
 VERSE_COUNT = 6236
+PRINTED_SIZE = (1300, 1859)
 
 
 def require(condition, message):
@@ -67,10 +68,12 @@ def verify_pages():
         offsets = struct.unpack(f">{PAGE_COUNT + 1}I", packed.read(header_size))
         require(offsets[0] == 0 and offsets[-1] == pack.stat().st_size - header_size,
                 "Printed pack boundaries do not match its size.")
-        for start, end in zip(offsets, offsets[1:]):
-            require(end > start, "Missing printed page.")
+        for page, (start, end) in enumerate(zip(offsets, offsets[1:]), 1):
+            require(end - start >= 24, f"Missing printed page {page}.")
             packed.seek(header_size + start)
-            require(packed.read(8) == b"\x89PNG\r\n\x1a\n", "Invalid printed page.")
+            header = packed.read(24)
+            require(header[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR", f"Invalid printed page {page}.")
+            require(struct.unpack(">2I", header[16:]) == PRINTED_SIZE, f"Printed page {page} has the wrong sheet size.")
     checksums = (ROOT / "madani.sha256").read_text().split()
     with pack.open("rb") as packed:
         digest = hashlib.sha256()

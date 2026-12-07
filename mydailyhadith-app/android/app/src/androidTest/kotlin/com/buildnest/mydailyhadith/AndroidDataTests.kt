@@ -44,10 +44,10 @@ class AndroidDataTests {
         assertEquals(edition.ayahs.indices.toList(), edition.pages.indices.flatMap(edition::ayahsOn))
         assertNull(quran.image(-1))
         assertNull(quran.image(edition.pages.size))
-        for (page in listOf(0, 2, 249, 603)) {
+        for (page in listOf(0, 2, 4, 5, 249, 603)) {
             val bitmap = checkNotNull(quran.image(page))
-            assertEquals(1000, bitmap.width)
-            assertTrue(bitmap.height > bitmap.width)
+            assertEquals("Page ${page + 1} width", 1300, bitmap.width)
+            assertEquals("Page ${page + 1} height", 1859, bitmap.height)
             bitmap.recycle()
         }
     }

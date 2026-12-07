@@ -13,6 +13,13 @@ let green: [(UInt8, UInt8, UInt8)] = [
 ]
 let palette = ink + green
 
+// The publisher uses the same paper size for every leaf. The art box can
+// extend toward the outer margin to include a marker, without changing the sheet.
+let sheet = CGRect(x: 0, y: 0, width: 382.677, height: 547.086)
+let rasterWidth = 1300
+let pixelsPerPoint = CGFloat(rasterWidth) / sheet.width
+let rasterHeight = Int(ceil(sheet.height * pixelsPerPoint))
+
 func bigEndian(_ value: UInt32) -> Data {
     var bytes = value.bigEndian
     return withUnsafeBytes(of: &bytes) { Data($0) }
@@ -87,20 +94,19 @@ func readExactly(_ count: Int) throws -> Data {
 func render(_ source: Data) -> Data? {
     guard let provider = CGDataProvider(data: source as CFData),
           let pdf = CGPDFDocument(provider), pdf.numberOfPages == 1, let page = pdf.page(at: 1) else { return nil }
-    let box = page.getBoxRect(.artBox)
-    let width = 1000
-    let height = Int((box.height / box.width * Double(width)).rounded())
-    guard box.width > 0, height > width, height < width * 2 else { return nil }
-    let target = CGRect(x: 0, y: 0, width: width, height: height)
+    let artwork = page.getBoxRect(.artBox)
+    guard page.rotationAngle == 0, page.getBoxRect(.mediaBox) == sheet,
+          !artwork.isEmpty, sheet.contains(artwork) else { return nil }
+    let target = CGRect(x: 0, y: 0, width: rasterWidth, height: rasterHeight)
     guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+          let context = CGContext(data: nil, width: rasterWidth, height: rasterHeight, bitsPerComponent: 8, bytesPerRow: 0,
                                   space: space, bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
     context.setFillColor(gray: 1, alpha: 1)
     context.fill(target)
-    context.scaleBy(x: Double(width) / box.width, y: Double(height) / box.height)
-    context.translateBy(x: -box.minX, y: -box.minY)
+    context.scaleBy(x: pixelsPerPoint, y: pixelsPerPoint)
+    context.clip(to: artwork)
     context.drawPDFPage(page)
-    return encodePage(context, width: width, height: height)
+    return encodePage(context, width: rasterWidth, height: rasterHeight)
 }
 
 while true {

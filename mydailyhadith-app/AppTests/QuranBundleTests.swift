@@ -16,10 +16,9 @@ struct QuranBundleTests {
         #expect(edition.pages.indices.flatMap(edition.ayahs(on:)) == Array(edition.ayahs.indices))
         #expect(QuranAssets.pageImage(-1) == nil)
         #expect(QuranAssets.pageImage(edition.pages.count) == nil)
-        for page in [0, 2, 249, 603] {
+        for page in [0, 2, 4, 5, 249, 603] {
             let image = try #require(QuranAssets.pageImage(page).flatMap { UIImage(data: $0) })
-            #expect(image.size.width == 1000)
-            #expect(image.size.height > image.size.width)
+            #expect(image.size == CGSize(width: 1300, height: 1859))
         }
     }
 }
