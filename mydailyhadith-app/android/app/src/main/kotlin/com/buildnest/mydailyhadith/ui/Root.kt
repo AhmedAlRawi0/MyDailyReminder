@@ -91,11 +91,14 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     val language = ContentLanguage.fromLanguageTag(locale.language)
     val settings by repository.settings.collectAsStateWithLifecycle()
     val saved by repository.saved.collectAsStateWithLifecycle()
+    val quranProgress = repository.quranProgress.collectAsStateWithLifecycle()
+    val quranAppearance by remember(quranProgress) { derivedStateOf { quranProgress.value.appearance } }
     var tab by rememberSaveable { mutableStateOf(Tab.today) }
-    var quranControls by rememberSaveable { mutableStateOf(true) }
     var quranFullScreen by rememberSaveable { mutableStateOf(false) }
     val readingFullScreen = tab == Tab.quran && quranFullScreen
-    val hideNavigation = tab == Tab.quran && (readingFullScreen || !quranControls)
+    val appearance = if (tab == Tab.quran && settings.onboardingCompleted && quranAppearance != Settings.Appearance.system) {
+        quranAppearance
+    } else settings.appearance
     val window = (context as? MainActivity)?.window
     if (readingFullScreen && window != null) {
         DisposableEffect(window) {
@@ -145,6 +148,8 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
         }
     }
 
+    LaunchedEffect(tab) { if (tab != Tab.quran) quranFullScreen = false }
+
     LaunchedEffect(open, database) {
         if (open != null && database != null) {
             val record = withContext(Dispatchers.IO) { database.hadith(open.id) }
@@ -187,7 +192,7 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
     BackHandler(details.isNotEmpty(), onBack = ::back)
     val layout = if (language == ContentLanguage.ar) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides layout) {
-        RootTheme(settings.appearance) {
+        RootTheme(appearance) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val fontScale = LocalDensity.current.fontScale
                 val rail = maxWidth >= 600.dp && maxHeight >= 320.dp && settings.onboardingCompleted
@@ -201,18 +206,17 @@ internal fun Root(repository: AppRepository, resumedDate: LocalDate, open: OpenH
                 Scaffold(
                     containerColor = colors.paper,
                     bottomBar = {
-                        if (!rail && details.isEmpty() && settings.onboardingCompleted && !hideNavigation) {
+                        if (!rail && details.isEmpty() && settings.onboardingCompleted && !readingFullScreen) {
                             BottomNavigation(tab) { tab = it }
                         }
                     },
                 ) { padding ->
                     Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
-                        if (rail && !hideNavigation) SideNavigation(tab) { tab = it }
+                        if (rail && !readingFullScreen) SideNavigation(tab) { tab = it }
                         if (tab == Tab.quran && settings.onboardingCompleted) {
                             Box(Modifier.weight(1f).fillMaxSize()) {
-                                QuranReader(repository, language, quranControls, { quranControls = it }, readingFullScreen) {
+                                QuranReader(repository, language, quranProgress.value, readingFullScreen) {
                                     quranFullScreen = it
-                                    quranControls = !it
                                 }
                             }
                         } else if (database == null) {

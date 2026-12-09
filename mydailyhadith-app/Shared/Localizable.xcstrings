@@ -2458,34 +2458,18 @@
         }
       }
     },
-    "Reading view": {
+    "Match app": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mode lecture"
+            "value": "Comme l’app"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عرض القراءة"
-          }
-        }
-      }
-    },
-    "Printed Madani": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mushaf de Médine"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مصحف المدينة"
+            "value": "مثل التطبيق"
           }
         }
       }
@@ -2522,12 +2506,40 @@
         }
       }
     },
-    "Madani pages from the King Fahd Complex": {
+    "Madani page layout from Quran.ws": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madani page layout from Quran.ws"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pages du Mushaf du Complexe du roi Fahd"
+            "value": "Mise en page du Mushaf de Médine par Quran.ws"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطيط صفحات مصحف المدينة من Quran.ws"
+          }
+        }
+      }
+    },
+    "Madani artwork from the King Fahd Complex": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Madani artwork from the King Fahd Complex"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planches du Mushaf de Médine du Complexe du roi Fahd"
           }
         },
         "ar": {
@@ -2538,18 +2550,68 @@
         }
       }
     },
-    "Show reading controls": {
+    "Ayahs": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayahs"
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher les commandes de lecture"
+            "value": "Versets"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إظهار أدوات القراءة"
+            "value": "الآيات"
+          }
+        }
+      }
+    },
+    "Arabic text or ayah reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arabic text or ayah reference"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte arabe ou référence du verset"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النص العربي أو رقم السورة والآية"
+          }
+        }
+      }
+    },
+    "No matching ayahs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching ayahs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun verset correspondant"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد آيات مطابقة"
           }
         }
       }
@@ -2614,6 +2676,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "الأجزاء"
+          }
+        }
+      }
+    },
+    "Hizbs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizbs"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأحزاب"
+          }
+        }
+      }
+    },
+    "Hizb %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizb %lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحزب %lld"
+          }
+        }
+      }
+    },
+    "Hizb number": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro du hizb"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم الحزب"
+          }
+        }
+      }
+    },
+    "No matching hizbs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun hizb correspondant"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد أحزاب مطابقة"
           }
         }
       }

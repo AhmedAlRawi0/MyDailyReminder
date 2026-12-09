@@ -1,10 +1,13 @@
 package com.buildnest.mydailyhadith
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.buildnest.mydailyhadith.core.ContentLanguage
 import com.buildnest.mydailyhadith.core.HadithFields
+import com.buildnest.mydailyhadith.core.QuranAyahSearch
+import com.buildnest.mydailyhadith.core.QuranEdition
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -17,39 +20,94 @@ import com.buildnest.mydailyhadith.core.TextNormalizer
 import com.buildnest.mydailyhadith.daily.WidgetData
 import com.buildnest.mydailyhadith.daily.renderWidget
 import com.buildnest.mydailyhadith.data.AppRepository
+import com.buildnest.mydailyhadith.data.QuranProgress
+import com.buildnest.mydailyhadith.data.QuranVectorPage
 import com.buildnest.mydailyhadith.data.SearchFilters
+import com.buildnest.mydailyhadith.data.localJson
 import com.buildnest.mydailyhadith.ui.Palettes
 import com.buildnest.mydailyhadith.ui.localizedDate
 import java.time.LocalDate
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AndroidDataTests {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    @Test fun theFullQuranAndPrintedPagesAreBundled() {
+    @Test fun theFullQuranAndLayoutAreBundled() {
         val quran = AppRepository.get(context).quran
         val edition = quran.edition
         assertEquals(114, edition.chapters.size)
         assertEquals(6236, edition.ayahs.size)
         assertEquals(30, edition.juzs.size)
+        assertEquals(60, edition.hizbs.size)
+        assertEquals(edition.juzs, edition.hizbs.filterIndexed { index, _ -> index % 2 == 0 })
+        assertEquals(695, edition.hizbs[11])
+        assertEquals(111, edition.pageAt(edition.hizbs[11]))
         assertEquals(604, edition.pages.size)
         assertEquals(7, edition.pages[1])
         assertEquals(null, edition.ayahs[edition.chapters[8].start].bismillah)
         assertNotNull(edition.ayahs[edition.chapters[1].start].bismillah)
         assertEquals(edition.ayahs.indices.toList(), edition.pages.indices.flatMap(edition::ayahsOn))
-        assertNull(quran.image(-1))
-        assertNull(quran.image(edition.pages.size))
-        for (page in listOf(0, 2, 4, 5, 249, 603)) {
-            val bitmap = checkNotNull(quran.image(page))
-            assertEquals("Page ${page + 1} width", 1300, bitmap.width)
-            assertEquals("Page ${page + 1} height", 1859, bitmap.height)
-            bitmap.recycle()
+        assertEquals(listOf(8, 8) + List(602) { 15 }, edition.layout.map { it.size })
+        assertEquals(3, edition.layout[603].count { it.kind == QuranEdition.Line.Kind.surah })
+        assertTrue(edition.layout[186].none { it.kind == QuranEdition.Line.Kind.bismillah })
+        context.assets.open("MadaniLayout-NOTICE.txt").close()
+    }
+
+    @Test fun liveLinesReconstructEveryTanzilAyah() {
+        val edition = AppRepository.get(context).quran.edition
+        val reconstructed = List(edition.ayahs.size) { StringBuilder() }
+        var fallbackCount = 0
+        for ((page, lines) in edition.layout.withIndex()) {
+            val runs = lines.flatMap { it.runs }
+            assertEquals(edition.ayahsOn(page).toList(), runs.filter { it.endsAyah }.map { it.ayah })
+            for (run in runs) {
+                assertEquals(run.start, reconstructed[run.ayah].length)
+                reconstructed[run.ayah].append(edition.text(run))
+            }
+            fallbackCount += lines.sumOf { line -> edition.pieces(line).count { it.needsFallback } }
         }
+        assertEquals(edition.ayahs.map { it.text }, reconstructed.map { it.toString() })
+        assertEquals(2, fallbackCount)
+    }
+
+    @Test fun everyPrintedPageHasItsOwnVerifiedAyahRegions() {
+        val source = AppRepository.get(context).quran
+        val edition = source.edition
+        for (page in edition.pages.indices) {
+            val leaf = source.vectors.page(page)
+            assertTrue(leaf.paths.all { !it.isEmpty })
+            assertEquals(edition.ayahsOn(page).toSet(), leaf.regions.map { it.ayah }.toSet())
+            assertTrue(leaf.regions.all {
+                it.bounds.left >= 0 && it.bounds.top >= 0 &&
+                    it.bounds.right <= QuranVectorPage.WIDTH && it.bounds.bottom <= QuranVectorPage.HEIGHT
+            })
+            assertEquals(null, leaf.ayahAt(Offset(-100f, -100f)))
+        }
+        val pageThree = source.vectors.page(2)
+        val region = pageThree.regions.first { edition.ayahs[it.ayah].number == 7 }
+        assertEquals(region.ayah, pageThree.ayahAt(region.bounds.center))
+    }
+
+    @Test fun ayahSearchFindsTheSameSourceFromTextOrReference() {
+        val search = QuranAyahSearch(AppRepository.get(context).quran.edition)
+        for (query in listOf("2:7", "٢:٧", "۲:۷")) {
+            assertEquals(listOf(13), search.matches(query))
+        }
+        assertTrue(13 in search.matches("ختم الله على قلوبهم"))
+        assertTrue(search.matches("2:999").isEmpty())
+        assertTrue(search.matches(" ").isEmpty())
+    }
+
+    @Test fun theSavedAyahSurvivesTheOldReadingViewSettings() {
+        val progress = localJson.decodeFromString<QuranProgress>(
+            """{"position":36,"printed":false,"textScale":1.6}""",
+        )
+        assertEquals(36, progress.position)
+        assertEquals(Settings.Appearance.system, progress.appearance)
     }
 
     @Serializable

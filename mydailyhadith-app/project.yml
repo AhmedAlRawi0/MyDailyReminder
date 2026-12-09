@@ -31,6 +31,8 @@ targets:
       - path: App
         excludes:
           - "**/README.md"
+          - "Fonts/DigitalKhattMadina.otf"
+          - "Fonts/DigitalKhattMadina-OFL.txt"
       - Shared
       - path: data/build/hadith.sqlite
         buildPhase: resources
@@ -40,7 +42,9 @@ targets:
         optional: true
       - path: data/quran/quran.json
         buildPhase: resources
-      - path: data/quran/madani.mushaf
+      - path: data/quran/madani.vector
+        buildPhase: resources
+      - path: data/quran/MadaniLayout-NOTICE.txt
         buildPhase: resources
     preBuildScripts:
       - name: Verify Qur’an assets

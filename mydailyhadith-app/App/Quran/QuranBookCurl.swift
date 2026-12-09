@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Turns individual leaves with UIKit, including the back of each leaf in a facing-page spread.
+/// Slides between facing pages in single-page mode and curls when turning to another spread.
 struct QuranBookCurl<Page: View>: UIViewControllerRepresentable {
     let selected: Int
     let count: Int
@@ -14,6 +14,7 @@ struct QuranBookCurl<Page: View>: UIViewControllerRepresentable {
         let spine: UIPageViewController.SpineLocation = facing ? .mid : .max
         let controller = UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal,
                                               options: [.spineLocation: spine.rawValue])
+        controller.overrideUserInterfaceStyle = context.environment.colorScheme == .dark ? .dark : .light
         controller.view.semanticContentAttribute = .forceLeftToRight
         controller.view.backgroundColor = UIColor(MDHColor.paper)
         controller.isDoubleSided = facing
@@ -22,6 +23,7 @@ struct QuranBookCurl<Page: View>: UIViewControllerRepresentable {
         controller.dataSource = coordinator
         controller.delegate = coordinator
         controller.setViewControllers(coordinator.visiblePages, direction: .reverse, animated: false)
+        if !facing { coordinator.installSpreadSlide(in: controller) }
         return controller
     }
 
@@ -30,6 +32,7 @@ struct QuranBookCurl<Page: View>: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIPageViewController, context: Context) {
         let coordinator = context.coordinator
         coordinator.update(self, context.environment)
+        controller.overrideUserInterfaceStyle = context.environment.colorScheme == .dark ? .dark : .light
         controller.view.backgroundColor = UIColor(MDHColor.paper)
         for gesture in controller.gestureRecognizers {
             if let pan = gesture as? UIPanGestureRecognizer {
@@ -50,14 +53,103 @@ struct QuranBookCurl<Page: View>: UIViewControllerRepresentable {
         }
     }
 
-    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
+    final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIGestureRecognizerDelegate {
+        @MainActor private struct Slide {
+            let overlay: UIView
+            let outgoing: UIView
+            let incoming: HostedPage
+            let direction: CGFloat
+
+            func move(_ distance: CGFloat) {
+                outgoing.transform = CGAffineTransform(translationX: direction * distance, y: 0)
+                incoming.view.transform = CGAffineTransform(translationX: direction * (distance - overlay.bounds.width), y: 0)
+            }
+        }
+
         private var book: QuranBookCurl?
         private var environment = EnvironmentValues()
+        private weak var controller: UIPageViewController?
+        private var slide: Slide?
         private(set) var isTurning = false
 
         func update(_ book: QuranBookCurl, _ environment: EnvironmentValues) {
             self.book = book
             self.environment = environment
+        }
+
+        func installSpreadSlide(in controller: UIPageViewController) {
+            self.controller = controller
+            let gesture = UIPanGestureRecognizer(target: self, action: #selector(moveAcrossSpread))
+            gesture.maximumNumberOfTouches = 1
+            gesture.delegate = self
+            for curl in controller.gestureRecognizers where curl is UIPanGestureRecognizer {
+                curl.require(toFail: gesture)
+            }
+            controller.view.addGestureRecognizer(gesture)
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let gesture = gestureRecognizer as? UIPanGestureRecognizer, !isTurning,
+                  let book, !book.zoomed else { return false }
+            let velocity = gesture.velocity(in: gesture.view)
+            guard abs(velocity.x) > abs(velocity.y) else { return false }
+            return spreadDestination(for: velocity.x) != nil
+        }
+
+        private func spreadDestination(for horizontalVelocity: CGFloat) -> Int? {
+            guard let book else { return nil }
+            let destination = book.selected + (horizontalVelocity > 0 ? 1 : -1)
+            guard (0..<book.count).contains(destination), destination / 2 == book.selected / 2 else { return nil }
+            return destination
+        }
+
+        @objc private func moveAcrossSpread(_ gesture: UIPanGestureRecognizer) {
+            guard let controller else { return }
+            let velocity = gesture.velocity(in: controller.view).x
+            if gesture.state == .began {
+                guard let destination = spreadDestination(for: velocity),
+                      let outgoing = controller.viewControllers?.first?.view.snapshotView(afterScreenUpdates: false)
+                else { return }
+                isTurning = true
+                let overlay = UIView(frame: controller.view.bounds)
+                overlay.clipsToBounds = true
+                overlay.backgroundColor = controller.view.backgroundColor
+                overlay.accessibilityElementsHidden = true
+                overlay.isUserInteractionEnabled = false
+                outgoing.frame = overlay.bounds
+                let incoming = host(destination)
+                controller.addChild(incoming)
+                incoming.view.frame = overlay.bounds
+                overlay.addSubview(outgoing)
+                overlay.addSubview(incoming.view)
+                controller.view.addSubview(overlay)
+                incoming.didMove(toParent: controller)
+                slide = Slide(overlay: overlay, outgoing: outgoing, incoming: incoming,
+                              direction: velocity > 0 ? 1 : -1)
+            }
+            guard let slide else { return }
+            let width = slide.overlay.bounds.width
+            let distance = min(width, max(0, gesture.translation(in: controller.view).x * slide.direction))
+            slide.move(distance)
+            if gesture.state == .ended || gesture.state == .cancelled {
+                let finish = gesture.state == .ended &&
+                    (distance > width * 0.35 || (distance > MDHSpacing.space3 && velocity * slide.direction > 425))
+                UIView.animate(withDuration: 0.2, delay: 0, options: .curveEaseOut) {
+                    slide.move(finish ? width : 0)
+                } completion: { _ in
+                    slide.incoming.willMove(toParent: nil)
+                    slide.incoming.view.removeFromSuperview()
+                    slide.incoming.removeFromParent()
+                    if finish {
+                        let index = slide.incoming.index
+                        controller.setViewControllers([self.host(index)], direction: .reverse, animated: false)
+                        self.book?.didTurn(index)
+                    }
+                    slide.overlay.removeFromSuperview()
+                    self.slide = nil
+                    self.isTurning = false
+                }
+            }
         }
 
         func view(for index: Int) -> AnyView {

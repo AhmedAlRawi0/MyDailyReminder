@@ -8,6 +8,7 @@ struct RootView: View {
     @State private var searchPath: [AppRoute] = []
     @State private var savedPath: [AppRoute] = []
     @State private var quranFullScreen = false
+    @AppStorage("quran.appearance") private var quranAppearance: Settings.Appearance = .system
     /// Debug screenshots only: set when Start is tapped, so a forced onboarding can still close.
     @State private var startedThisRun = false
     #if DEBUG
@@ -77,11 +78,12 @@ struct RootView: View {
     private var settings: some View { NavigationStack { SettingsView() } }
 
     private var quran: some View {
-        QuranReader(fullScreen: false) { quranFullScreen = true }
+        QuranReader(fullScreen: false, appearance: $quranAppearance) { quranFullScreen = true }
     }
 
     private var colorScheme: ColorScheme? {
-        switch model.settings.appearance {
+        let appearance = tab == .quran && quranAppearance != .system ? quranAppearance : model.settings.appearance
+        return switch appearance {
         case .system: nil
         case .day: .light
         case .night: .dark
@@ -101,7 +103,7 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         Group {
             if quranFullScreen {
-                QuranReader(fullScreen: true) { quranFullScreen = false }
+                QuranReader(fullScreen: true, appearance: $quranAppearance) { quranFullScreen = false }
                     .statusBarHidden(true)
                     .persistentSystemOverlays(.hidden)
             } else if let error = model.loadError {

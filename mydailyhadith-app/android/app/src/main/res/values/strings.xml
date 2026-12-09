@@ -14,7 +14,9 @@
     <string name="app_name">"MyDailyHadith"</string>
     <string name="appearance">"Appearance"</string>
     <string name="arabic_data_updated">"Arabic data %1$s, updated %2$s"</string>
+    <string name="arabic_text_or_ayah_reference">"Arabic text or ayah reference"</string>
     <string name="authentic">"Authentic"</string>
+    <string name="ayahs">"Ayahs"</string>
     <string name="back">"Back"</string>
     <string name="back_to_today">"Back to today"</string>
     <string name="benefits">"Benefits"</string>
@@ -65,13 +67,17 @@
         <item quantity="other">"%1$d hadiths mention “%2$s”"</item>
     </plurals>
     <string name="hadiths">"Hadiths"</string>
+    <string name="hizb_number">"Hizb number"</string>
+    <string name="hizbs">"Hizbs"</string>
     <string name="home_screen">"Home Screen"</string>
     <string name="icon_font_credit">"The app icon is set in Aref Ruqaa, also under the SIL Open Font License."</string>
     <string name="juz">"Juz"</string>
     <string name="language">"Language"</string>
     <string name="language_help">"On Android 13 and later, you can choose a language for this app. Earlier versions follow your device language."</string>
-    <string name="madani_pages_from_the_king_fahd_complex">"Madani pages from the King Fahd Complex"</string>
+    <string name="madani_artwork_from_the_king_fahd_complex">"Madani artwork from the King Fahd Complex"</string>
+    <string name="madani_page_layout_from_quran_ws">"Madani page layout from Quran.ws"</string>
     <string name="made_with_the_mydailyreminder_team">"Made with the MyDailyReminder team"</string>
+    <string name="match_app">"Match app"</string>
     <plurals name="more_hadiths_without_english">
         <item quantity="one">"%1$d more hadith matches and has no English translation."</item>
         <item quantity="other">"%1$d more hadiths match and have no English translation."</item>
@@ -89,6 +95,8 @@
     <string name="next_hadith">"Next hadith"</string>
     <string name="night">"Night"</string>
     <string name="no_hadith_for_this_day">"No hadith for this day"</string>
+    <string name="no_matching_ayahs">"No matching ayahs"</string>
+    <string name="no_matching_hizbs">"No matching hizbs"</string>
     <string name="note_privacy">"Only you can see this note. It is not included when you copy or share."</string>
     <string name="notification_permission_help">"Notifications are off for MyDailyHadith. You can turn them on in Settings."</string>
     <string name="onboarding_intro">"A hadith every day, and the whole collection when you need evidence. Every hadith exactly as HadeethEnc.com published it, with its source."</string>
@@ -98,17 +106,16 @@
     <string name="opens_the_hadith_with_its_explanation">"Opens the hadith with its explanation"</string>
     <string name="pages">"Pages"</string>
     <string name="previous">"Previous"</string>
-    <string name="printed_madani">"Printed Madani"</string>
     <string name="privacy">"Privacy"</string>
     <string name="privacy_policy">"Privacy policy"</string>
     <string name="qur_an_sources">"Qur’an sources"</string>
     <string name="quran">"Qur’an"</string>
+    <string name="quran_hizb_number">"Hizb %1$d"</string>
     <string name="quran_juz_number">"Juz %1$d"</string>
     <string name="quran_page_number">"Page %1$d"</string>
     <string name="quran_page_progress">"Page %1$d of %2$d"</string>
     <string name="reading">"Reading"</string>
     <string name="reading_options">"Reading options"</string>
-    <string name="reading_view">"Reading view"</string>
     <string name="remind_me_each_day">"Remind me each day"</string>
     <string name="reminder_description">"A notification at this time each day with the day's hadith."</string>
     <string name="remove_from_folder">"Remove from folder"</string>
@@ -136,7 +143,6 @@
     <string name="share_as_text">"Share as text"</string>
     <string name="share_hadeethenc_link">"Share HadeethEnc link"</string>
     <string name="share_image_failed">"The image could not be shared"</string>
-    <string name="show_reading_controls">"Show reading controls"</string>
     <string name="show_the_arabic">"Show the Arabic"</string>
     <string name="show_them">"Show them"</string>
     <string name="sil_open_font_license">"SIL Open Font License"</string>

@@ -1,0 +1,26 @@
+Madani Mushaf, 1441H Hafs edition
+
+The visible outlines derive from the King Fahd Glorious Quran Printing
+Complex's Madani Mushaf for the Hafs recitation. The Complex's page lists
+its terms for using the Mushaf artwork in software:
+https://qurancomplex.gov.sa/mushaf-printing
+
+The decomposed outlines and coordinate index are from Quran.ws,
+Quran SVG Elements, Hafs KFGQPC words, version 2.0.0.
+https://github.com/quran-ws/quran-svg-elements/releases/tag/v2.0.0
+https://github.com/quran-ws/quran-svg-elements/blob/v2.0.0/NOTICE.md
+
+Quran.ws releases its decomposition, labels and indexes under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The Quran.ws licence covers its own work. The artwork is attributed to
+the King Fahd Complex under the Complex's terms.
+
+MyDailyHadith converts the outlines and their affine transforms into a
+compressed vector representation and draws them in the app's ink colour.
+It omits marginal hizb marks and provides running headings and folios
+through the reader interface. Verse seals and inline signs are retained.
+The app links printed word positions to the corresponding Tanzil ayahs.
+
+Qur'an text for search, copy and accessibility: Tanzil Uthmani v1.1,
+distributed verbatim. Its notice is in quran.json and its terms are at
+https://tanzil.net/docs/Text_License.

@@ -59,7 +59,7 @@ android {
 
     androidResources {
         generateLocaleConfig = true
-        noCompress += "mushaf"
+        noCompress += "vector"
         localeFilters += listOf("en", "ar", "fr")
     }
 
@@ -86,7 +86,7 @@ val testAssetConsumers = setOf("mergeDebugAndroidTestAssets", "lintAnalyzeDebugA
 tasks.matching { it.name in testAssetConsumers }.configureEach { dependsOn(testAssets) }
 val assets = tasks.register<Sync>("stageHadithAssets") {
     dependsOn(data, quran)
-    from(shared.resolve("data/quran")) { include("quran.json", "madani.mushaf") }
+    from(shared.resolve("data/quran")) { include("quran.json", "madani.vector", "MadaniLayout-NOTICE.txt") }
     from(shared.resolve("data/build")) {
         include("hadith.sqlite", "widget-pool.json", "MANIFEST.json")
     }

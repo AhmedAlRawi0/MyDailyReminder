@@ -14,7 +14,9 @@
     <string name="app_name">"حديث اليوم"</string>
     <string name="appearance">"المظهر"</string>
     <string name="arabic_data_updated">"البيانات العربية %1$s، حُدّثت في %2$s"</string>
+    <string name="arabic_text_or_ayah_reference">"النص العربي أو رقم السورة والآية"</string>
     <string name="authentic">"صحيح"</string>
+    <string name="ayahs">"الآيات"</string>
     <string name="back">"رجوع"</string>
     <string name="back_to_today">"العودة إلى اليوم"</string>
     <string name="benefits">"الفوائد"</string>
@@ -73,13 +75,17 @@
         <item quantity="other">"%1$d حديث يذكر «%2$s»"</item>
     </plurals>
     <string name="hadiths">"الأحاديث"</string>
+    <string name="hizb_number">"رقم الحزب"</string>
+    <string name="hizbs">"الأحزاب"</string>
     <string name="home_screen">"الشاشة الرئيسية"</string>
     <string name="icon_font_credit">"أيقونة التطبيق مكتوبة بخط Aref Ruqaa، المرخَّص أيضًا برخصة SIL Open Font License."</string>
     <string name="juz">"الأجزاء"</string>
     <string name="language">"اللغة"</string>
     <string name="language_help">"في أندرويد 13 والإصدارات الأحدث، يمكنك اختيار لغة لهذا التطبيق. أما الإصدارات الأقدم فتستخدم لغة جهازك."</string>
-    <string name="madani_pages_from_the_king_fahd_complex">"صفحات مصحف المدينة من مجمع الملك فهد"</string>
+    <string name="madani_artwork_from_the_king_fahd_complex">"صفحات مصحف المدينة من مجمع الملك فهد"</string>
+    <string name="madani_page_layout_from_quran_ws">"تخطيط صفحات مصحف المدينة من Quran.ws"</string>
     <string name="made_with_the_mydailyreminder_team">"بالتعاون مع فريق MyDailyReminder"</string>
+    <string name="match_app">"مثل التطبيق"</string>
     <plurals name="more_hadiths_without_english">
         <item quantity="zero">"لا أحاديث أخرى تتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
         <item quantity="one">"حديث آخر يتطابق مع البحث بلا ترجمة إلى الإنجليزية."</item>
@@ -105,6 +111,8 @@
     <string name="next_hadith">"الحديث التالي"</string>
     <string name="night">"ليلي"</string>
     <string name="no_hadith_for_this_day">"لا حديث لهذا اليوم"</string>
+    <string name="no_matching_ayahs">"لا توجد آيات مطابقة"</string>
+    <string name="no_matching_hizbs">"لا توجد أحزاب مطابقة"</string>
     <string name="note_privacy">"لا يرى هذه الملاحظة غيرك، ولا تُضمَّن عند النسخ أو المشاركة."</string>
     <string name="notification_permission_help">"الإشعارات متوقفة لتطبيق «حديث اليوم». يمكنك تفعيلها من الإعدادات."</string>
     <string name="onboarding_intro">"حديث كل يوم، والموسوعة كاملة حين تبحث عن دليل. كل حديث كما نشرته موسوعة HadeethEnc.com، مع مصدره."</string>
@@ -114,17 +122,16 @@
     <string name="opens_the_hadith_with_its_explanation">"يفتح الحديث مع شرحه"</string>
     <string name="pages">"الصفحات"</string>
     <string name="previous">"السابق"</string>
-    <string name="printed_madani">"مصحف المدينة"</string>
     <string name="privacy">"الخصوصية"</string>
     <string name="privacy_policy">"سياسة الخصوصية"</string>
     <string name="qur_an_sources">"مصادر القرآن"</string>
     <string name="quran">"القرآن"</string>
+    <string name="quran_hizb_number">"الحزب %1$d"</string>
     <string name="quran_juz_number">"الجزء %1$d"</string>
     <string name="quran_page_number">"صفحة %1$d"</string>
     <string name="quran_page_progress">"صفحة %1$d من %2$d"</string>
     <string name="reading">"القراءة"</string>
     <string name="reading_options">"خيارات القراءة"</string>
-    <string name="reading_view">"عرض القراءة"</string>
     <string name="remind_me_each_day">"ذكّرني كل يوم"</string>
     <string name="reminder_description">"إشعار في هذا الوقت كل يوم بحديث اليوم."</string>
     <string name="remove_from_folder">"إزالة من المجلد"</string>
@@ -156,7 +163,6 @@
     <string name="share_as_text">"مشاركة كنص"</string>
     <string name="share_hadeethenc_link">"مشاركة رابط الموسوعة"</string>
     <string name="share_image_failed">"تعذّرت مشاركة الصورة"</string>
-    <string name="show_reading_controls">"إظهار أدوات القراءة"</string>
     <string name="show_the_arabic">"إظهار النص العربي"</string>
     <string name="show_them">"عرض النتائج"</string>
     <string name="sil_open_font_license">"رخصة SIL Open Font License"</string>

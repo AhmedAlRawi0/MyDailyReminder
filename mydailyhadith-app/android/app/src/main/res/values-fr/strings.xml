@@ -14,7 +14,9 @@
     <string name="app_name">"MyDailyHadith"</string>
     <string name="appearance">"Apparence"</string>
     <string name="arabic_data_updated">"Données arabes %1$s, mises à jour le %2$s"</string>
+    <string name="arabic_text_or_ayah_reference">"Texte arabe ou référence du verset"</string>
     <string name="authentic">"Authentique"</string>
+    <string name="ayahs">"Versets"</string>
     <string name="back">"Retour"</string>
     <string name="back_to_today">"Revenir à aujourd’hui"</string>
     <string name="benefits">"Enseignements"</string>
@@ -65,13 +67,17 @@
         <item quantity="other">"%1$d hadiths mentionnent « %2$s »"</item>
     </plurals>
     <string name="hadiths">"Hadiths"</string>
+    <string name="hizb_number">"Numéro du hizb"</string>
+    <string name="hizbs">"Hizbs"</string>
     <string name="home_screen">"Écran d’accueil"</string>
     <string name="icon_font_credit">"L’icône de l’app est composée en Aref Ruqaa, également sous SIL Open Font License."</string>
     <string name="juz">"Juz"</string>
     <string name="language">"Langue"</string>
     <string name="language_help">"À partir d’Android 13, vous pouvez choisir la langue de cette application. Les versions précédentes utilisent la langue de votre appareil."</string>
-    <string name="madani_pages_from_the_king_fahd_complex">"Pages du Mushaf du Complexe du roi Fahd"</string>
+    <string name="madani_artwork_from_the_king_fahd_complex">"Planches du Mushaf de Médine du Complexe du roi Fahd"</string>
+    <string name="madani_page_layout_from_quran_ws">"Mise en page du Mushaf de Médine par Quran.ws"</string>
     <string name="made_with_the_mydailyreminder_team">"Réalisé avec l’équipe MyDailyReminder"</string>
+    <string name="match_app">"Comme l’app"</string>
     <plurals name="more_hadiths_without_english">
         <item quantity="one">"%1$d autre hadith correspond, sans traduction anglaise."</item>
         <item quantity="other">"%1$d autres hadiths correspondent, sans traduction anglaise."</item>
@@ -89,6 +95,8 @@
     <string name="next_hadith">"Hadith suivant"</string>
     <string name="night">"Nuit"</string>
     <string name="no_hadith_for_this_day">"Aucun hadith pour ce jour"</string>
+    <string name="no_matching_ayahs">"Aucun verset correspondant"</string>
+    <string name="no_matching_hizbs">"Aucun hizb correspondant"</string>
     <string name="note_privacy">"Vous seul voyez cette note. Elle n’est pas incluse quand vous copiez ou partagez."</string>
     <string name="notification_permission_help">"Les notifications sont désactivées pour MyDailyHadith. Vous pouvez les activer dans Réglages."</string>
     <string name="onboarding_intro">"Un hadith chaque jour, et toute la collection lorsque vous cherchez une preuve. Chaque hadith tel que HadeethEnc.com l’a publié, avec sa source."</string>
@@ -98,17 +106,16 @@
     <string name="opens_the_hadith_with_its_explanation">"Ouvre le hadith avec son explication"</string>
     <string name="pages">"Pages"</string>
     <string name="previous">"Précédent"</string>
-    <string name="printed_madani">"Mushaf de Médine"</string>
     <string name="privacy">"Confidentialité"</string>
     <string name="privacy_policy">"Politique de confidentialité"</string>
     <string name="qur_an_sources">"Sources du Coran"</string>
     <string name="quran">"Coran"</string>
+    <string name="quran_hizb_number">"Hizb %1$d"</string>
     <string name="quran_juz_number">"Juz %1$d"</string>
     <string name="quran_page_number">"Page %1$d"</string>
     <string name="quran_page_progress">"Page %1$d sur %2$d"</string>
     <string name="reading">"Lecture"</string>
     <string name="reading_options">"Options de lecture"</string>
-    <string name="reading_view">"Mode lecture"</string>
     <string name="remind_me_each_day">"Me le rappeler chaque jour"</string>
     <string name="reminder_description">"Une notification chaque jour à cette heure, avec le hadith du jour."</string>
     <string name="remove_from_folder">"Retirer du dossier"</string>
@@ -136,7 +143,6 @@
     <string name="share_as_text">"Partager en texte"</string>
     <string name="share_hadeethenc_link">"Partager le lien HadeethEnc"</string>
     <string name="share_image_failed">"L’image n’a pas pu être partagée"</string>
-    <string name="show_reading_controls">"Afficher les commandes de lecture"</string>
     <string name="show_the_arabic">"Afficher l’arabe"</string>
     <string name="show_them">"Les afficher"</string>
     <string name="sil_open_font_license">"SIL Open Font License"</string>
